@@ -29,7 +29,8 @@ beforeEach(async () => {
   })
 })
 
-const line = (user = 'alice', id = 'L0') => doc(asUser(env, user), `families/F1/purchaseLines/${id}`)
+const line = (user = 'alice', id = 'L0') =>
+  doc(asUser(env, user), `families/F1/purchaseLines/${id}`)
 
 describe('S-106: member marks a line removed', () => {
   it('allows removed: true alone', async () => {

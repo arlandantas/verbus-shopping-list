@@ -1,4 +1,10 @@
-import { cycleTotalCents, cyclesFrom, groupByPurchase, knownMarkets } from '@/domain/history'
+import {
+  cycleTotalCents,
+  cyclesFrom,
+  groupByPurchase,
+  knownMarkets,
+  lineIdsToRemove,
+} from '@/domain/history'
 
 const p = (cycle: string, at: string, market: string | null, totalCents: number | null, n = 1) => ({
   id: `${cycle}-${at}`,
@@ -74,5 +80,39 @@ describe('S-066 AC1: groupByPurchase', () => {
   })
   it('returns nothing without lines or purchases', () => {
     expect(groupByPurchase([], [])).toEqual([])
+  })
+})
+
+describe('S-106: removed lines', () => {
+  const r = (id: string, purchaseId: string, priceCents: number | null, removed = false) => ({
+    id,
+    name: `n${id}`,
+    nameKey: `n${id}`,
+    purchaseId,
+    priceCents,
+    removed,
+  })
+  const purchases = [{ id: 'a', market: null, purchasedAt: new Date('2026-11-05T10:00:00Z') }]
+  it('keeps the original total but hides removed lines from list and count', () => {
+    const [g] = groupByPurchase([r('1', 'a', 500, true), r('2', 'a', 250)], purchases)
+    expect(g).toMatchObject({ totalCents: 750, itemCount: 1 })
+    expect(g!.lines.map((l) => l.id)).toEqual(['2'])
+  })
+  it('keeps the card (with total) when every line is removed', () => {
+    const [g] = groupByPurchase([r('1', 'a', 500, true)], purchases)
+    expect(g).toMatchObject({ id: 'a', totalCents: 500, itemCount: 0, lines: [] })
+  })
+  it('cycleTotalCents still counts removed lines', () => {
+    expect(cycleTotalCents([r('1', 'a', 500, true), r('2', 'a', 250)])).toBe(750)
+  })
+  it('lineIdsToRemove: only bought items, same nameKey, not yet removed', () => {
+    const lines = [
+      { ...r('1', 'a', 1), nameKey: 'leite' },
+      { ...r('2', 'a', 1, true), nameKey: 'leite' },
+      { ...r('3', 'a', 1), nameKey: 'arroz' },
+    ]
+    expect(lineIdsToRemove({ status: 'bought', nameKey: 'leite' }, lines)).toEqual(['1'])
+    expect(lineIdsToRemove({ status: 'pending', nameKey: 'leite' }, lines)).toEqual([])
+    expect(lineIdsToRemove({ status: 'bought', nameKey: 'ovo' }, lines)).toEqual([])
   })
 })

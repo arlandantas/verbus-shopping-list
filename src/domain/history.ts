@@ -73,20 +73,24 @@ export interface PurchaseGroup<L> {
 
 /** One group per purchase, newest first; lines of unknown purchases go last (partial cache). */
 export function groupByPurchase<
-  L extends { purchaseId: string; name: string; priceCents: number | null },
+  L extends { purchaseId: string; name: string; priceCents: number | null; removed?: boolean },
 >(
   lines: readonly L[],
   purchases: readonly { id: string; market: string | null; purchasedAt: Date }[],
 ): PurchaseGroup<L>[] {
-  const build = (id: string | null, rest: Partial<PurchaseGroup<L>>, mine: L[]) => ({
-    id,
-    purchasedAt: null,
-    market: null,
-    ...rest,
-    totalCents: mine.some((l) => l.priceCents !== null) ? cycleTotalCents(mine) : null,
-    itemCount: mine.length,
-    lines: sortByName(mine),
-  })
+  // ADR-0035: removed lines keep counting in the total but leave the list and the item count.
+  const build = (id: string | null, rest: Partial<PurchaseGroup<L>>, mine: L[]) => {
+    const visible = mine.filter((l) => !l.removed)
+    return {
+      id,
+      purchasedAt: null,
+      market: null,
+      ...rest,
+      totalCents: mine.some((l) => l.priceCents !== null) ? cycleTotalCents(mine) : null,
+      itemCount: visible.length,
+      lines: sortByName(visible),
+    }
+  }
   const known = new Set(purchases.map((p) => p.id))
   const groups = [...purchases]
     .sort((a, b) => b.purchasedAt.getTime() - a.purchasedAt.getTime())
@@ -100,4 +104,16 @@ export function groupByPurchase<
   const orphans = lines.filter((l) => !known.has(l.purchaseId))
   if (orphans.length > 0) groups.push(build(null, {}, orphans))
   return groups
+}
+
+/**
+ * Ids of the lines (already limited to the current cycle) a deleted item hides (ADR-0035): only
+ * items that were in the cart (`bought`); a pending item never reached the history.
+ */
+export function lineIdsToRemove(
+  item: { status: string; nameKey: string },
+  lines: readonly { id: string; nameKey: string; removed?: boolean }[],
+): string[] {
+  if (item.status !== 'bought') return []
+  return lines.filter((l) => l.nameKey === item.nameKey && !l.removed).map((l) => l.id)
 }

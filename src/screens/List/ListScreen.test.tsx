@@ -10,6 +10,7 @@ const toggleItemStatus = vi.hoisted(() => vi.fn())
 const setItemStatus = vi.hoisted(() => vi.fn())
 const itemsState = vi.hoisted(() => ({ items: [] as unknown[] }))
 const groupsState = vi.hoisted(() => ({ groups: [{ id: 'f1', name: 'Casa' }] }))
+vi.mock('@/hooks/useHistory', () => ({ useCycleLines: () => null }))
 vi.mock('@/data/items', () => ({ addItem, toggleItemStatus, setItemStatus }))
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({

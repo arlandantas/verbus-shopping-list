@@ -1,6 +1,6 @@
 import { disableNetwork, doc, enableNetwork, getDoc } from 'firebase/firestore'
 import { db } from '@/data/firebase'
-import { addItem, setItemPrice, setItemStatus, watchItems } from '@/data/items'
+import { addItem, deleteItem, setItemPrice, setItemStatus, watchItems } from '@/data/items'
 import { checkout } from '@/data/checkout'
 import { updatePurchaseLine, watchCycleLines } from '@/data/history'
 import type { Item, PurchaseLine } from '@/data/converters'
@@ -75,5 +75,33 @@ describe('S-067 AC6: offline', () => {
     await enableNetwork(db)
     await flush()
     expect(await total(familyId, leite.purchaseId)).toBe(1500)
+  })
+})
+
+describe('S-106: deleteItem marks lines removed', () => {
+  it('one batch: deletes the item and marks the given lines, totals untouched', async () => {
+    const { familyId, lines } = await seedPurchase()
+    const arroz = lines.find((l) => l.name === 'Arroz')!
+    const id = addItem(familyId, { name: 'Arroz', quantity: 1, unit: 'un' })
+    await flush()
+    deleteItem(familyId, id, [arroz.id])
+    await flush()
+    const after = await next<PurchaseLine[]>(
+      (cb, err) => watchCycleLines(familyId, '2026-11', cb, err),
+      (l) => l.some((x) => x.removed),
+    )
+    expect(after.find((l) => l.id === arroz.id)).toMatchObject({ removed: true, priceCents: 1000 })
+    expect(after.find((l) => l.name === 'Leite')!.removed).toBe(false)
+    expect(await total(familyId, arroz.purchaseId)).toBe(1000)
+    expect((await getDoc(doc(db, 'families', familyId, 'items', id))).exists()).toBe(false)
+  })
+
+  it('without lines just deletes the item', async () => {
+    const { familyId } = await setup()
+    const id = addItem(familyId, { name: 'Ovo', quantity: 1, unit: 'un' })
+    await flush()
+    deleteItem(familyId, id)
+    await flush()
+    expect((await getDoc(doc(db, 'families', familyId, 'items', id))).exists()).toBe(false)
   })
 })

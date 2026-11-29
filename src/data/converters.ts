@@ -190,6 +190,8 @@ export interface PurchaseLine {
   market: string | null
   markedBy: string | null
   purchasedAt: Date
+  /** ADR-0035: hidden from history lists, still counted in totals. */
+  removed: boolean
 }
 
 export const purchaseConverter: FirestoreDataConverter<Purchase> = {
@@ -230,6 +232,7 @@ export const purchaseLineConverter: FirestoreDataConverter<PurchaseLine> = {
       market: d.market ?? null,
       markedBy: d.markedBy ?? null,
       purchasedAt: toDate(d.purchasedAt) ?? new Date(),
+      removed: d.removed === true,
     }
   },
 }

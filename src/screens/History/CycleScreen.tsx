@@ -62,12 +62,17 @@ export function CycleScreen() {
   if (!family) return null
 
   const byPurchase = group === 'purchase'
-  const groups = sums.rows.map((r) => ({
-    name: r.name,
-    lines: sortByName(
-      (lines ?? []).filter((l) => (l.categoryName ?? strings.noCategory) === r.name),
-    ),
-  }))
+  // ADR-0035: removed lines stay in the sums/totals but not in the lists below.
+  const groups = sums.rows
+    .map((r) => ({
+      name: r.name,
+      lines: sortByName(
+        (lines ?? []).filter(
+          (l) => !l.removed && (l.categoryName ?? strings.noCategory) === r.name,
+        ),
+      ),
+    }))
+    .filter((g) => g.lines.length > 0)
   const loaded = purchases !== null && lines !== null
 
   return (

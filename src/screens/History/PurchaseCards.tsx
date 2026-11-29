@@ -2,6 +2,7 @@ import type { PurchaseLine } from '@/data/converters'
 import { groupByPurchase } from '@/domain/history'
 import { formatBRL } from '@/domain/price'
 import { strings } from '@/strings/pt-BR'
+import { historyRemoved } from '@/strings/historyRemoved'
 import { LineRow } from './LineRow'
 
 const parts = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })
@@ -44,6 +45,9 @@ export function PurchaseCards({ lines, purchases, pendingKeys, onAdd, onEdit }: 
             </p>
             {g.purchasedAt && (
               <p className="history-summary__note">{g.market ?? strings.history.noMarket}</p>
+            )}
+            {g.purchasedAt && g.itemCount === 0 && (
+              <p className="history-summary__note">{historyRemoved.allRemoved}</p>
             )}
             <ul className="history-list">
               {g.lines.map((l) => (

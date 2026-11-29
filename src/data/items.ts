@@ -215,6 +215,19 @@ export function toggleItemStatus(familyId: string, item: Pick<Item, 'id' | 'stat
   setItemStatus(familyId, item.id, item.status === 'bought' ? 'pending' : 'bought')
 }
 
-export function deleteItem(familyId: string, id: string): void {
-  fireAndForget(deleteDoc(doc(itemsCol(familyId), id)))
+/**
+ * Deletes the item and, in the same un-awaited batch, marks the given purchase lines `removed`
+ * (ADR-0035: hidden from history, totals unchanged).
+ */
+export function deleteItem(familyId: string, id: string, lineIds: readonly string[] = []): void {
+  if (lineIds.length === 0) {
+    fireAndForget(deleteDoc(doc(itemsCol(familyId), id)))
+    return
+  }
+  const batch = writeBatch(db)
+  batch.delete(doc(itemsCol(familyId), id))
+  for (const lineId of lineIds) {
+    batch.update(doc(db, 'families', familyId, 'purchaseLines', lineId), { removed: true })
+  }
+  fireAndForget(batch.commit())
 }

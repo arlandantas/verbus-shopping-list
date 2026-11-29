@@ -255,3 +255,29 @@ describe('S-066 AC3/AC4: group by purchase', () => {
     expect(screen.getByRole('radio', { name: strings.history.byPurchase })).toBeChecked()
   })
 })
+
+describe('S-106: removed lines', () => {
+  it('hides them from the lists but keeps month and purchase totals', () => {
+    h.purchases = [purchase('a', 'Atacadão', 5)]
+    h.lines = [
+      { ...line('arroz', 'Mercearia', 1000), purchaseId: 'a' },
+      { ...line('leite', 'Laticínios', 1300), purchaseId: 'a', removed: true },
+    ]
+    renderIt()
+    expect(screen.getAllByText(formatBRL(2300)).length).toBeGreaterThan(0)
+    expect(screen.getByText('arroz')).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Laticínios' })).toBeNull()
+    expect(screen.queryByText('leite')).toBeNull()
+  })
+
+  it('by purchase: card with all lines removed keeps its total and a note', () => {
+    h.purchases = [purchase('a', 'Atacadão', 5)]
+    h.lines = [{ ...line('leite', 'Laticínios', 1300), purchaseId: 'a', removed: true }]
+    localStorage.clear()
+    renderIt()
+    fireEvent.click(screen.getByRole('radio', { name: strings.history.byPurchase }))
+    expect(screen.queryByText('leite')).toBeNull()
+    expect(screen.getAllByText(formatBRL(1300)).length).toBeGreaterThan(0)
+    expect(screen.getByText('Itens removidos. O valor continua no total.')).toBeInTheDocument()
+  })
+})
