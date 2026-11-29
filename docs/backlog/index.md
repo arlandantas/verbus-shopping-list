@@ -146,7 +146,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
 | S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | done | S-118 |
 | S-129 | UX | (standby) Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
-| S-130 | UX | Dono remove membro do grupo (regras, confirmação) | todo | S-120, S-136 |
+| S-130 | UX | Dono remove membro do grupo (regras, confirmação) | done | S-120, S-136 |
 | S-131 | LISTMODELS | Lista-mestre com marca `essencial`: modelos Essencial, Completo e Churrasco (dados; spec 13/14, ADR-0033) | done | S-111 |
 | S-132 | LISTMODELS | Categorias sugeridas vêm da lista-mestre; `DEFAULT_CATEGORIES` vira legado | done | S-131 |
 | S-133 | LISTMODELS | Tela de sugestão: escolher Essencial/Completo/Churrasco; Bebê e Pet desmarcadas | done | S-131 |
