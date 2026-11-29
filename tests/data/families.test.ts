@@ -1,6 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '@/data/firebase'
-import type { Family, UserProfile } from '@/data/converters'
+import { familyConverter, type Family, type UserProfile } from '@/data/converters'
 import {
   AlreadyMember,
   GroupLimitReached,
@@ -207,11 +207,10 @@ describe('S-140: pricesEnabled', () => {
   it('AC1: converter reads absent as true and the stored value otherwise', async () => {
     await signUp('pri2')
     const { familyId } = await createFamily('A')
-    const got = (v: boolean | null) => v
     const seen: boolean[] = []
     await new Promise<void>((resolve) => {
       const off = watchFamily(familyId, (f) => {
-        if (f) seen.push(got(f.pricesEnabled) as boolean)
+        if (f) seen.push(f.pricesEnabled)
         off()
         resolve()
       })
@@ -226,6 +225,23 @@ describe('S-140: pricesEnabled', () => {
       })
     })
     expect(seen).toEqual([true, false])
+  })
+})
+
+describe('S-140 AC1: converter without the key', () => {
+  it('reads a family document lacking pricesEnabled as true', () => {
+    const snap = {
+      id: 'F',
+      data: () => ({
+        name: 'Casa',
+        members: ['u'],
+        ownerId: 'u',
+        inviteCode: 'ABCD2345',
+        createdAt: { toDate: () => new Date(0) },
+      }),
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    expect(familyConverter.fromFirestore(snap as any, {}).pricesEnabled).toBe(true)
   })
 })
 

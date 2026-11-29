@@ -17,7 +17,6 @@ const fam = vi.hoisted(() => ({
   groups: [{ id: 'f1' }] as { id: string }[],
   setActive: vi.fn(),
   on: true,
-  prices: true,
   owner: 'u1',
   rename: vi.fn(() => Promise.resolve()),
 }))
@@ -26,7 +25,6 @@ vi.mock('@/data/families', () => ({
   MAX_GROUPS_PER_USER: 10,
   createFamily: vi.fn(),
   setRecurringEnabled: vi.fn(() => Promise.resolve()),
-  setPricesEnabled: vi.fn(() => Promise.resolve()),
   renameFamily: fam.rename,
   joinFamilyByCode: vi.fn(),
   InviteNotFound: class extends Error {},
@@ -47,7 +45,6 @@ vi.mock('@/app/FamilyProvider', () => ({
       inviteCode: 'ABC123',
       members: ['u1', 'u2'],
       recurringEnabled: fam.on,
-      pricesEnabled: fam.prices,
     },
   }),
 }))
@@ -170,7 +167,6 @@ describe('FamilyScreen extra groups (S-091)', () => {
   beforeEach(() => {
     fam.groups = [{ id: 'f1' }]
     fam.setActive.mockClear()
-    fam.prices = true
   })
   it('S-091 AC1: shows create/join actions that open the existing forms', async () => {
     renderIt()
@@ -293,33 +289,5 @@ describe('FamilyScreen rename (S-118 AC4)', () => {
     fam.owner = 'u2'
     renderIt()
     expect(screen.queryByRole('button', { name: rowName })).not.toBeInTheDocument()
-  })
-  it('S-140 AC3: create form has the prices switch (default on); off sends false', async () => {
-    const { createFamily } = await import('@/data/families')
-    vi.mocked(createFamily).mockResolvedValueOnce({ familyId: 'f9', inviteCode: 'X' })
-    renderIt()
-    fireEvent.click(screen.getByRole('button', { name: strings.groups.createNew }))
-    const form = screen.getByLabelText(strings.family.nameLabel).closest('form')!
-    const sw = within(form).getByRole('switch', { name: strings.family.prices.label })
-    expect(sw).toBeChecked()
-    expect(within(form).getByText(strings.family.prices.explain)).toBeInTheDocument()
-    fireEvent.click(sw)
-    fireEvent.change(screen.getByLabelText(strings.family.nameLabel), { target: { value: 'Sem' } })
-    fireEvent.click(screen.getByRole('button', { name: strings.family.create }))
-    await waitFor(() =>
-      expect(createFamily).toHaveBeenCalledWith('Sem', {
-        recurringEnabled: true,
-        pricesEnabled: false,
-      }),
-    )
-  })
-  it('S-140 AC4: Grupo screen switch reflects the group and toggles optimistically', async () => {
-    fam.prices = false
-    const { setPricesEnabled } = await import('@/data/families')
-    renderIt()
-    const sw = screen.getByRole('switch', { name: strings.family.prices.label })
-    expect(sw).not.toBeChecked()
-    fireEvent.click(sw)
-    expect(setPricesEnabled).toHaveBeenCalledWith('f1', true)
   })
 })
