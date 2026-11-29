@@ -30,8 +30,8 @@ describe('S-150 strings mechanism', () => {
     expect(cb).toHaveBeenCalledTimes(1)
   })
 
-  it('AC1: unregistered locale falls back to pt-BR dictionary', () => {
-    setLocale('es')
+  it('AC1: unknown locale falls back to pt-BR dictionary', () => {
+    setLocale('xx' as 'es')
     expect(strings).toBe(ptBR)
   })
 

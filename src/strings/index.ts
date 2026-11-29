@@ -1,5 +1,6 @@
 import { LOCALES, type Locale } from '@/domain/locale'
 import { en } from './en'
+import { es } from './es'
 import { strings as ptBR } from './pt-BR'
 
 export { LOCALES, type Locale }
@@ -25,8 +26,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   es: 'Español',
 }
 
-// es registers here in S-152; until then it falls back to pt-BR.
-const dictionaries: Partial<Record<Locale, Strings>> = { 'pt-BR': ptBR, en }
+const dictionaries: Partial<Record<Locale, Strings>> = { 'pt-BR': ptBR, en, es }
 
 /** Locales that have a dictionary of their own. */
 export function registeredLocales(): Locale[] {

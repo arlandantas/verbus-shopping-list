@@ -25,6 +25,47 @@ const SAME_AS_PT = new Set([
   'history.total',
 ])
 
+/** es-only: Spanish cognates that legitimately equal pt-BR (S-152). */
+const SAME_AS_PT_ES = new Set([
+  'tags.title',
+  'tags.label.urgent',
+  'welcome.steps.2.title',
+  'overlay.cancel',
+  'overlay.confirm',
+  'login.signOutCancel',
+  'landing.inviteContinue',
+  'landing.mockItems.0',
+  'landing.mockItems.2',
+  'landing.mockWho',
+  'family.title',
+  'family.leave.cancel',
+  'family.rename.cancel',
+  'family.invite.code',
+  'family.invite.copyCode',
+  'family.invite.rotateCancel',
+  'install.action',
+  'install.androidFirefox.add',
+  'nav.label',
+  'nav.list',
+  'list.edit',
+  'markedBy.by',
+  'checkout.useMarket',
+  'checkout.marketHelper',
+  'history.monthsLabel',
+  'history.purchasesTitle',
+  'history.groupLabel',
+  'history.byPurchase',
+  'history.editFor',
+  'history.purchaseInfo',
+  'pantry.title',
+  'pantry.link',
+  'pantry.missing',
+  'item.confirm',
+  'item.cancel',
+  'categories.cancel',
+  'categories.confirm',
+])
+
 const SENTINELS = ['§A§', '§B§']
 type Fn = (...a: unknown[]) => unknown
 
@@ -47,6 +88,10 @@ const others = registeredLocales().filter((l) => l !== 'pt-BR')
 describe('S-151 dictionary parity', () => {
   it('AC2: en is registered', () => {
     expect(others).toContain('en')
+  })
+
+  it('S-152 AC1: es is registered', () => {
+    expect(others).toContain('es')
   })
 
   it('AC4: LOCALE_NAMES are fixed native names', () => {
@@ -113,7 +158,7 @@ describe('S-151 dictionary parity', () => {
           return typeof v === 'function' && String((v as Fn)('X', 1)) === String((s as Fn)('X', 1))
         })
         .map(([k]) => k)
-        .filter((k) => !SAME_AS_PT.has(k))
+        .filter((k) => !SAME_AS_PT.has(k) && !(locale === 'es' && SAME_AS_PT_ES.has(k)))
       expect(same).toEqual([])
     })
   })
