@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -49,9 +50,31 @@ export function AddItemBar({
 
   const parsed = useMemo(() => parseItemText(text), [text])
   const suggestions = useMemo(
-    () => (dismissed || !parsed ? [] : suggest(catalog, parsed.name, pendingKeys)),
-    [dismissed, parsed, catalog, pendingKeys],
+    () => (!parsed ? [] : suggest(catalog, parsed.name, pendingKeys)),
+    [parsed, catalog, pendingKeys],
   )
+  const blurTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(blurTimer.current), [])
+
+  // Lift the bar above the mobile keyboard and cap the list to the usable height (S-123).
+  const formRef = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    const vv = window.visualViewport
+    const el = formRef.current
+    if (!vv || !el) return
+    const sync = () => {
+      const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop)
+      el.style.setProperty('--kb-offset', `${kb}px`)
+      el.style.setProperty('--vv-height', `${vv.height}px`)
+    }
+    sync()
+    vv.addEventListener('resize', sync)
+    vv.addEventListener('scroll', sync)
+    return () => {
+      vv.removeEventListener('resize', sync)
+      vv.removeEventListener('scroll', sync)
+    }
+  }, [])
 
   const reset = () => {
     setText('')
@@ -60,11 +83,14 @@ export function AddItemBar({
     inputRef.current?.focus()
   }
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
+  const addNew = () => {
     if (blank) return
     onAdd(text.trim())
     reset()
+  }
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    addNew()
   }
 
   const pick = (entry: CatalogEntry) => {
@@ -84,54 +110,79 @@ export function AddItemBar({
     onPasteList(result)
   }
 
-  const open = suggestions.length > 0
+  const open = !dismissed && !blank
+  const rows = suggestions.length + 1
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       setDismissed(true)
       setActive(-1)
     } else if (open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       e.preventDefault()
-      const n = suggestions.length
+      const n = rows
       setActive((a) => (e.key === 'ArrowDown' ? (a + 1) % n : (a <= 0 ? n : a) - 1))
     } else if (open && e.key === 'Enter' && active >= 0 && active < suggestions.length) {
       e.preventDefault()
       pick(suggestions[active])
     }
+    // active === suggestions.length is the "add as new" row: Enter falls through to submit.
   }
 
   return (
-    <form onSubmit={submit} className="add-bar">
-      <div className="min-w-0 flex-1">
-        <TextField
-          ref={inputRef}
-          label={strings.list.addLabel}
-          hideLabel
-          role="combobox"
-          aria-expanded={open}
-          aria-controls={open ? listId : undefined}
-          aria-autocomplete="list"
-          aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
-          onKeyDown={onKeyDown}
-          onPaste={onPaste}
-          placeholder={strings.list.addPlaceholder}
-          value={text}
-          onChange={(e) => {
-            setText(e.target.value)
-            setDismissed(false)
-            setActive(-1)
-          }}
-          enterKeyHint="done"
-          autoComplete="off"
+    <form
+      ref={formRef}
+      onSubmit={submit}
+      className={`add-bar${open ? ' add-bar--open' : ''}`}
+      onFocus={() => {
+        clearTimeout(blurTimer.current)
+        setDismissed(false)
+      }}
+      onBlur={() => {
+        clearTimeout(blurTimer.current)
+        blurTimer.current = setTimeout(() => setDismissed(true), 150)
+      }}
+    >
+      {open && (
+        <Suggestions
+          id={listId}
+          entries={suggestions}
+          active={active}
+          typed={text.trim()}
+          onPick={pick}
+          onAddNew={addNew}
+        />
+      )}
+      <div className="add-bar__row">
+        <div className="min-w-0 flex-1">
+          <TextField
+            ref={inputRef}
+            label={strings.list.addLabel}
+            hideLabel
+            role="combobox"
+            aria-expanded={open}
+            aria-controls={open ? listId : undefined}
+            aria-autocomplete="list"
+            aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
+            onKeyDown={onKeyDown}
+            onPaste={onPaste}
+            placeholder={strings.list.addPlaceholder}
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value)
+              setDismissed(false)
+              setActive(-1)
+            }}
+            enterKeyHint="done"
+            autoComplete="off"
+          />
+        </div>
+        <IconButton
+          type="submit"
+          variant="filled"
+          icon="add"
+          label={strings.list.add}
+          disabled={blank}
         />
       </div>
-      <IconButton
-        type="submit"
-        variant="filled"
-        icon="add"
-        label={strings.list.add}
-        disabled={blank}
-      />
-      <Suggestions id={listId} entries={suggestions} active={active} onPick={pick} />
     </form>
   )
 }

@@ -76,21 +76,57 @@ body {
 .add-bar {
   position: fixed;
   inset-inline: 12px;
-  bottom: calc(var(--app-bottom-inset, 0px) + 8px);
+  bottom: calc(var(--app-bottom-inset, 0px) + 8px + var(--kb-offset, 0px));
   z-index: 15;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
   max-width: 28rem;
   margin-inline: auto;
-  padding: 4px 4px 4px 20px;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container-high);
   box-shadow: var(--md-sys-elevation-2);
 }
+.add-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 20px;
+}
 .add-bar:focus-within {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
+}
+.add-bar--open {
+  border-radius: 28px;
+  box-shadow: var(--md-sys-elevation-3);
+}
+.add-bar__list {
+  margin: 0;
+  padding: 8px 8px 0;
+  list-style: none;
+  overflow-y: auto;
+  max-height: min(40vh, calc(var(--vv-height, 100vh) - 120px));
+}
+.add-bar__option {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: var(--md-sys-color-on-surface);
+}
+.add-bar__option--active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+/* Bottom tabs step aside while typing so the bar sits at the thumb (S-123). */
+:root:has(.add-bar--open:focus-within) .app-shell__nav {
+  display: none;
+}
+:root:has(.add-bar--open:focus-within) {
+  --app-bottom-inset: env(safe-area-inset-bottom);
 }
 .add-bar .m3-field__box {
   min-height: 48px;

@@ -96,7 +96,7 @@ describe('S-060 AC1/AC2: bottom bar', () => {
     expect(btn).toBeEnabled()
   })
 
-  it('S-060 AC2: suggestions open upward with own scroll and show "feijão · 2 kg"', () => {
+  it('S-123 AC1: suggestions render inside the add-bar container, in flow', () => {
     const catalog = [
       {
         name: 'feijão',
@@ -109,12 +109,21 @@ describe('S-060 AC1/AC2: bottom bar', () => {
       },
     ]
     render(<AddItemBar onAdd={vi.fn()} catalog={catalog} />)
-    fireEvent.change(screen.getByLabelText(strings.list.addLabel), { target: { value: 'fei' } })
+    const input = screen.getByLabelText(strings.list.addLabel)
+    fireEvent.change(input, { target: { value: 'fei' } })
     const list = screen.getByRole('listbox')
-    expect(list).toHaveClass('bottom-full')
-    expect(list).not.toHaveClass('top-full')
-    expect(list).toHaveClass('overflow-y-auto')
-    expect(list.className).toMatch(/max-h-\[40vh\]/)
+    expect(list.closest('.add-bar')).not.toBeNull()
+    expect(list.className).not.toMatch(/absolute/)
     expect(screen.getByRole('option', { name: 'feijão · 2 kg' })).toBeInTheDocument()
+  })
+
+  it('S-123 AC2: "Adicionar como novo" row is always present with text and adds it', () => {
+    const onAdd = vi.fn()
+    render(<AddItemBar onAdd={onAdd} />)
+    const input = screen.getByLabelText(strings.list.addLabel)
+    expect(screen.queryByRole('listbox')).toBeNull()
+    fireEvent.change(input, { target: { value: 'xyz' } })
+    fireEvent.click(screen.getByRole('option', { name: 'Adicionar “xyz” como novo' }))
+    expect(onAdd).toHaveBeenCalledWith('xyz')
   })
 })

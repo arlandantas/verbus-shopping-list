@@ -86,3 +86,20 @@ test('ADR-0009: arrow keys + Enter pick a suggestion; Escape closes the list', a
   await field(page).press('Escape')
   await expect(field(page)).toHaveAttribute('aria-expanded', 'false')
 })
+
+test('S-123 AC1/AC2: suggestions live inside the add-bar; "add as new" row always present', async ({
+  page,
+}) => {
+  await seedFeijao(page)
+  await field(page).fill('fei')
+  const bar = page.locator('.add-bar')
+  await expect(bar.getByRole('listbox')).toBeVisible()
+  const addNew = option(page, 'Adicionar “fei” como novo')
+  await expect(addNew).toBeVisible()
+  expect((await addNew.boundingBox())!.height).toBeGreaterThanOrEqual(48)
+  await addNew.click()
+  await expect(row(page, 'fei')).toBeVisible()
+  await field(page).fill('zzz')
+  await expect(option(page, 'Adicionar “zzz” como novo')).toBeVisible()
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(1)
+})

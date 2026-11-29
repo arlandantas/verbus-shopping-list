@@ -138,6 +138,7 @@ export const strings = {
     edit: (name: string) => `Editar ${name}`,
     writeError: 'Não foi possível salvar a alteração. Tente novamente.',
     suggestionsLabel: 'Sugestões',
+    addAsNew: (text: string) => `Adicionar “${text}” como novo`,
     paste: {
       title: 'Colar lista',
       duplicate: 'Já está na lista',
