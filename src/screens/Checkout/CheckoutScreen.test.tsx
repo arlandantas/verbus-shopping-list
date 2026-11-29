@@ -8,7 +8,7 @@ import { CheckoutScreen } from './CheckoutScreen'
 const h = vi.hoisted(() => ({
   checkout: vi.fn(),
   setItemPrice: vi.fn(),
-  state: { items: null as unknown[] | null },
+  state: { items: null as unknown[] | null, extra: 0 },
 }))
 vi.mock('@/data/items', () => ({ setItemPrice: h.setItemPrice }))
 vi.mock('@/data/checkout', () => ({ checkout: h.checkout }))
@@ -21,6 +21,12 @@ vi.mock('@/hooks/useCategories', () => ({
 }))
 vi.mock('@/hooks/useHistory', () => ({
   usePurchases: () => [
+    ...Array.from({ length: h.state.extra }, (_, n) => ({
+      market: `Loja ${n}`,
+      purchasedAt: new Date(10 + n),
+      cycle: '2026-10',
+      itemCount: 1,
+    })),
     { market: 'Atacadão', purchasedAt: new Date(2), cycle: '2026-10', itemCount: 1 },
     { market: 'Feira', purchasedAt: new Date(1), cycle: '2026-10', itemCount: 1 },
   ],
@@ -47,6 +53,7 @@ const renderIt = (prices = true) => {
 }
 
 beforeEach(() => {
+  h.state.extra = 0
   h.checkout.mockReset()
   h.setItemPrice.mockReset()
   h.state.items = [
@@ -161,7 +168,27 @@ describe('S-046 AC2: checkout screen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Feira' }))
     expect(market).toHaveValue('Feira')
     fireEvent.change(market, { target: { value: 'Xyz' } })
-    expect(screen.getByRole('button', { name: strings.checkout.useMarket('Xyz') })).toBeVisible()
+    const use = screen.getByRole('button', { name: strings.checkout.useMarket('Xyz') })
+    fireEvent.click(use)
+    expect(market).toHaveValue('Xyz')
+  })
+
+  it('S-126 AC2: caps chips at 3 with many known markets', () => {
+    h.state.extra = 5
+    renderIt()
+    expect(screen.getAllByRole('button', { name: /Loja|Atacadão|Feira/ })).toHaveLength(3)
+  })
+
+  it('S-126 AC1: typed market is kept when prices are off; price null', () => {
+    h.state.items = [item('a', 'arroz', 'bought', 900)]
+    renderIt(false)
+    fireEvent.change(screen.getByLabelText(strings.checkout.marketLabel), {
+      target: { value: 'Mercadão' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: strings.checkout.finish }))
+    const [, bought, opts] = h.checkout.mock.calls[0]!
+    expect(opts.market).toBe('Mercadão')
+    expect(bought[0].priceCents).toBeNull()
   })
 
   it('redirects home when nothing is bought', () => {

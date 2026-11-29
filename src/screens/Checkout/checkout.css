@@ -27,7 +27,7 @@
   padding: 0;
   list-style: none;
 }
-.checkout__lines {
+.checkout__lines--expand {
   animation: checkout-expand 200ms ease-out;
 }
 @keyframes checkout-expand {
@@ -37,7 +37,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .checkout__lines {
+  .checkout__lines--expand {
     animation: none;
   }
 }

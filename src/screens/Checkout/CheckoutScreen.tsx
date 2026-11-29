@@ -111,7 +111,7 @@ export function CheckoutScreen() {
           />
         )}
       </div>
-      <ul className="checkout__lines">
+      <ul className={pricesOn ? 'checkout__lines checkout__lines--expand' : 'checkout__lines'}>
         {bought.map((i) => (
           <ListItem
             key={i.id}
