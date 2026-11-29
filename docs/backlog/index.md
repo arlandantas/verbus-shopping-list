@@ -133,7 +133,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-117 | UX | Despensa manual (sem retorno automático) + botão "Marcar todos como faltando"; ADR-0030 | done | S-105 |
 | S-118 | UX | Criador renomeia o grupo (regras + convite); ADR-0030 | done | S-108 |
 | S-119 | UX | Landing: novas funcionalidades (colar lista, vários grupos, Despensa) e rodapé "Desenvolvido por Arlan Dantas" | done | S-118 |
-| S-120 | UX | Sair de um grupo; se for o único membro, apagar o grupo; exige ADR e regras | todo | S-118 |
+| S-120 | UX | Sair de um grupo (dono passa ao mais antigo); último membro arquiva o grupo; exige ADR 0032 e regras | todo | S-118 |
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
 | S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
 | S-127 | UX | Preços/mercado como função ativável por grupo (como a Despensa); exige ADR e regras | todo | S-118 |
@@ -143,3 +143,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
 | S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | todo | S-118 |
 | S-129 | UX | (standby) Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
+| S-130 | UX | Dono remove membro do grupo (regras, confirmação) | todo | S-120 |
