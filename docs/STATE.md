@@ -10,12 +10,9 @@
 Deploy manual: `pnpm deploy` (hosting) e `pnpm exec firebase deploy --project prod --only firestore:rules`. Sem workflows no GitHub: `pnpm ci:local` é o CI (ADR-0031).
 
 ## Próximo passo
-Nada em andamento. O autor vai trazer feedbacks e melhorias; a ordem do que vem a seguir será definida com ele a partir deles.
-Feedback de 2026-11-28 virou S-121..S-130; S-121, S-123 e S-124 concluídas (commits locais, ainda não publicadas; `pnpm ci:local` pendente antes do deploy); S-120 já decidida (arquivar ao sair o último; S-130 dono remove membro); push (S-129) em standby (landing, hierarquia da lista, campo de item, finalizar compra, preços por grupo, seletor de grupos); próximas: S-125, depois S-127 → S-126, S-128, S-122.
-Modelos de lista sugerida (spec 13/14, ADR-0033): S-131 dados (Essencial/Completo da lista-mestre + Churrasco) → S-132 categorias sugeridas da lista-mestre e S-133 seletor de modelo na `/sugestao`. S-134 (ordem por mercado) é só ideia, `blocked` até discussão com o autor. ADR 0032 fica reservada a S-120.
-Fila já existente no backlog (`todo`):
-- S-120 sair/apagar grupo (exige ADR e regras) · S-106 item apagado fora do histórico (regras; decidir marcar x apagar linhas).
-- Pós-MVP, cada uma exige ADR: S-096 progresso, S-097 etiquetas, S-099 i18n pt/en/es, S-113 analytics, S-114 boas-vindas versionadas, E-MCP.
+Rodada V0.2 em andamento (roadmap em `docs/roadmap.md`). **Onda 1 concluída e validada** (commits locais, não publicados): S-131..S-133 (modelos Essencial/Completo/Churrasco), S-125 (chip ocultar no carrinho), S-128 (chip de grupos), S-135 (rodapé da sugestão). `pnpm ci:local` após a onda: tudo verde exceto 1 E2E (S-124 vs S-125), já corrigido e rodado isolado; suíte completa a reexecutar no fim da onda 2. Validação visual local: sugestão, chip, categorias (17 chips) ok; chip do seletor de grupos só por teste.
+**Onda 2 (regras, revisão adversarial):** S-120 (ADR 0032) → S-130 → S-127 → S-126 → S-106 (totais mantêm valor original). **Onda 3:** S-122 (landing em `/`, lista em `/lista`). **Onda 4 (ADR antes):** S-096, S-097, S-099 (decisões nas histórias). Standby: S-129, S-113, S-114, E-MCP, S-134.
+Regras de trabalho do autor: publicar (hosting e regras) só sob comando dele; validar no browser local antes do teste dele; E2E só no fim de cada onda.
 
 ## Decisões do autor
 - Ícone atual (carrinho branco sobre verde, `scripts/gen-icons.mjs`) é suficiente para a v1.
