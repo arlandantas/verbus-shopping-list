@@ -160,7 +160,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-134 | LISTMODELS | (ideia, não construir) Ordem de categorias por mercado ("ordem do meu mercado"); só discussão futura com o autor, sem arquivo de história | blocked | S-133 |
 | S-135 | UX | Sugestão: botões Adicionar/Começar vazia escondidos atrás da barra de abas (achado na validação da onda 1) | done | S-133 |
 | S-143 | UX | Histórico: remover uma linha de compra já finalizada (ação por linha; usa `removed` da S-106, totais mantêm valor; muda a spec 50 "Não há apagar linha") | blocked | S-106 |
-| S-146 | E-UX | Regras: `tag` opcional em `items` (enum ou null; legado sem chave; suíte adversarial; ADR-0038) | todo | S-139 |
+| S-146 | E-UX | Regras: `tag` opcional em `items` (enum ou null; legado sem chave; suíte adversarial; ADR-0038) | done | S-139 |
 | S-147 | E-UX | Etiqueta: `ITEM_TAGS`, conversor (ausente → null) e `setItemTag` parcial/offline | todo | S-146 |
 | S-148 | E-UX | Etiqueta: chip na linha e escolha única no sheet "Editar item" | todo | S-147 |
 | S-149 | E-UX | Regras: `locale` opcional no perfil `users` (enum ou null; só o dono; suíte adversarial; ADR-0039) | todo | S-136 |
