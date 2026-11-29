@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import './collapsible.css'
 
-/** M3 expandable list section: tonal rounded header (title, count, chevron in a circle); children sit in tonal rounded rows. */
+/** M3 expandable list section: tonal header band (rounded on top), children are square rows; the last one closes the card. */
 export function CollapsibleSection({
   title,
   count,

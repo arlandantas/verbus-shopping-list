@@ -159,9 +159,7 @@ test('S-074 AC4: "Outros itens já usados" opens and closes', async ({ page }) =
   await expect(header).toHaveAttribute('aria-expanded', 'true')
   await expect(others(page).getByRole('listitem').filter({ hasText: 'feijão' })).toBeVisible()
   const rowBox = others(page).getByRole('listitem').first()
-  expect(
-    await rowBox.evaluate((e) => parseFloat(getComputedStyle(e).borderTopLeftRadius)),
-  ).toBeGreaterThanOrEqual(16)
+  expect(await rowBox.evaluate((e) => parseFloat(getComputedStyle(e).borderTopLeftRadius))).toBe(0) // S-124 AC1: child rows are square (last one closes the card)
   expect(await rowBox.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(
     'rgba(0, 0, 0, 0)',
   )
