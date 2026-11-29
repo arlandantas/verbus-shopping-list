@@ -425,3 +425,19 @@ describe('S-104 AC1: stacked overlays restore body scroll in any close order', (
     expect(document.body.style.overflow).toBe('')
   })
 })
+
+describe('S-157 AC1: onClosed', () => {
+  it('fires once after the history entry unwinds, even when unmounted', async () => {
+    const onClosed = vi.fn()
+    const { rerender } = render(
+      <BottomSheet open title="T" onClose={vi.fn()} onClosed={onClosed}>
+        x
+      </BottomSheet>,
+    )
+    rerender(<div />)
+    expect(onClosed).not.toHaveBeenCalled()
+    await vi.waitFor(() => expect(onClosed).toHaveBeenCalledTimes(1))
+    await new Promise((r) => setTimeout(r, 50))
+    expect(onClosed).toHaveBeenCalledTimes(1)
+  })
+})

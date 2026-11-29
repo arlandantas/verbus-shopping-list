@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { act, fireEvent, render, waitFor, screen } from '@testing-library/react'
+import { useState } from 'react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import { strings } from '@/strings'
 import { GroupSwitcher } from './GroupSwitcher'
@@ -20,11 +21,22 @@ function Loc() {
   const action = (useLocation().state as { action?: string } | null)?.action
   return <p>aba grupo {action}</p>
 }
+function Host({ onClose }: { onClose: () => void }) {
+  const [open, setOpen] = useState(true)
+  return open ? (
+    <GroupSwitcher
+      onClose={() => {
+        onClose()
+        setOpen(false)
+      }}
+    />
+  ) : null
+}
 const renderIt = (onClose = vi.fn()) => {
   const view = render(
     <MemoryRouter initialEntries={['/']}>
       <Routes>
-        <Route path="/" element={<GroupSwitcher onClose={onClose} />} />
+        <Route path="/" element={<Host onClose={onClose} />} />
         <Route path="/grupo" element={<Loc />} />
       </Routes>
     </MemoryRouter>,
@@ -72,27 +84,11 @@ describe('GroupSwitcher', () => {
 
   it('S-090: double tap on create closes once and navigates once', async () => {
     const onClose = renderIt()
-    const add = vi.spyOn(window, 'addEventListener')
     const btn = screen.getByRole('button', { name: strings.groups.createNew })
     fireEvent.click(btn)
     fireEvent.click(btn)
     expect(onClose).toHaveBeenCalledTimes(1)
-    expect(add.mock.calls.filter(([t]) => t === 'popstate')).toHaveLength(1)
-    pop()
     await waitFor(() => expect(screen.getByText(/aba grupo/)).toBeInTheDocument())
-    add.mockRestore()
-  })
-
-  it('S-090: without a pop the fallback timer navigates once and drops the listener', async () => {
-    vi.useFakeTimers()
-    const remove = vi.spyOn(window, 'removeEventListener')
-    const onClose = renderIt()
-    fireEvent.click(screen.getByRole('button', { name: strings.groups.joinWithCode }))
-    onClose.view.unmount()
-    await act(() => vi.advanceTimersByTimeAsync(600))
-    expect(remove.mock.calls.filter(([t]) => t === 'popstate').length).toBeGreaterThan(0)
-    vi.useRealTimers()
-    remove.mockRestore()
   })
 
   it('S-090: Esc closes the sheet without navigating', () => {

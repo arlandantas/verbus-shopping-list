@@ -21,20 +21,23 @@ function unlockScroll() {
   if (--scrollLocks === 0) document.body.style.overflow = savedOverflow
 }
 /** Open overlays, bottom first. Each owns one history entry, so depth in history = stack order. */
-const stack: { token: number; close: () => void; pending: boolean }[] = []
+type Entry = { token: number; close: () => void; closed: () => void; pending: boolean }
+const stack: Entry[] = []
 
 /** Drops `token` and every overlay above it; returns how many history entries to unwind. */
-function release(token: number): { count: number; above: (() => void)[] } {
+function release(token: number): { count: number; dropped: Entry[] } {
   const at = stack.findIndex((o) => o.token === token)
-  if (at < 0) return { count: 0, above: [] }
+  if (at < 0) return { count: 0, dropped: [] }
   const dropped = stack.splice(at)
-  return { count: dropped.length, above: dropped.slice(1).map((o) => o.close) }
+  return { count: dropped.length, dropped }
 }
 
 export type OverlayProps = {
   open: boolean
   title: string
   onClose: () => void
+  /** Called once, after the overlay closed and its history entry was unwound (even if unmounted). */
+  onClosed?: () => void
   children: ReactNode
   actions?: ReactNode
 }
@@ -42,13 +45,15 @@ export type OverlayProps = {
 type Props = OverlayProps & { kind: 'sheet' | 'dialog' }
 
 /** Modal core shared by BottomSheet and Dialog: portal + manual focus (jsdom lacks showModal). */
-export function Overlay({ open, title, onClose, children, actions, kind }: Props) {
+export function Overlay({ open, title, onClose, onClosed, children, actions, kind }: Props) {
   const titleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
+  const closedRef = useRef(onClosed)
   const tokenRef = useRef(0)
   useEffect(() => {
     closeRef.current = onClose
+    closedRef.current = onClosed
   })
 
   useEffect(() => {
@@ -68,9 +73,15 @@ export function Overlay({ open, title, onClose, children, actions, kind }: Props
     if (revived) {
       revived.pending = false
       revived.close = () => closeRef.current()
+      revived.closed = () => closedRef.current?.()
     } else {
       token = tokenRef.current = ++overlaySeq
-      stack.push({ token, close: () => closeRef.current(), pending: false })
+      stack.push({
+        token,
+        close: () => closeRef.current(),
+        closed: () => closedRef.current?.(),
+        pending: false,
+      })
       history.pushState({ m3overlay: token }, '')
     }
     const onPop = (e: PopStateEvent) => {
@@ -79,10 +90,12 @@ export function Overlay({ open, title, onClose, children, actions, kind }: Props
       const landed = (e.state as { m3overlay?: number } | null)?.m3overlay ?? 0
       if (landed !== 0 && !stack.some((o) => o.token === landed)) return
       if (token <= landed) return
-      const { count, above } = release(token)
+      const { count, dropped } = release(token)
       if (count === 0) return
       closeRef.current()
-      above.forEach((close) => close())
+      dropped.slice(1).forEach((o) => o.close())
+      // Navigation already unwound the history.
+      dropped.forEach((o) => o.closed())
     }
     window.addEventListener('popstate', onPop)
 
@@ -93,10 +106,14 @@ export function Overlay({ open, title, onClose, children, actions, kind }: Props
         entry.pending = true
         queueMicrotask(() => {
           if (!entry.pending) return
-          const { count, above } = release(token)
+          const { count, dropped } = release(token)
+          if (count === 0) return
+          window.addEventListener('popstate', () => dropped.forEach((o) => o.closed()), {
+            once: true,
+          })
           if (count === 1) history.back()
-          else if (count > 1) history.go(-count)
-          above.forEach((close) => close())
+          else history.go(-count)
+          dropped.slice(1).forEach((o) => o.close())
         })
       }
       unlockScroll()

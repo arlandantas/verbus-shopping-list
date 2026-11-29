@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
@@ -50,27 +50,15 @@ export function FamilyScreen() {
     return a === 'create' || a === 'join' ? a : null
   })
   const [showMembers, setShowMembers] = useState(false)
-  const [confirmOut, setConfirmOut] = useState(false)
+  // One object per opened dialog, so a late onClosed of an earlier (cancelled) dialog can't sign out.
+  const [confirmOut, setConfirmOut] = useState<object | null>(null)
+  const confirmed = useRef(new WeakSet<object>())
   const [confirmLeave, setConfirmLeave] = useState(false)
   const [removing, setRemoving] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const online = useOnlineStatus()
   const t = strings.family
   const names = useMemberNames(family.status === 'ready' ? family.family.id : undefined)
-
-  /** Closes the dialog and signs out only after its history entry unwinds, else the login redirect gets undone. */
-  function confirmSignOut() {
-    let done = false
-    const run = () => {
-      if (done) return
-      done = true
-      window.removeEventListener('popstate', run)
-      void signOut()
-    }
-    window.addEventListener('popstate', run)
-    setTimeout(run, 500) // fallback if no history entry was unwound
-    setConfirmOut(false)
-  }
 
   async function confirmLeaveGroup() {
     if (family.status !== 'ready') return
@@ -208,7 +196,7 @@ export function FamilyScreen() {
           <IconButton
             icon="logout"
             label={strings.login.signOut}
-            onClick={() => setConfirmOut(true)}
+            onClick={() => setConfirmOut({})}
           />
         }
       />
@@ -243,8 +231,14 @@ export function FamilyScreen() {
           title={strings.login.signOutTitle}
           confirmLabel={strings.login.signOut}
           cancelLabel={strings.login.signOutCancel}
-          onClose={() => setConfirmOut(false)}
-          onConfirm={confirmSignOut}
+          onClose={() => setConfirmOut(null)}
+          onClosed={() => {
+            if (confirmed.current.has(confirmOut)) void signOut()
+          }}
+          onConfirm={() => {
+            confirmed.current.add(confirmOut)
+            setConfirmOut(null)
+          }}
         >
           {strings.login.signOutNote}
         </Dialog>
