@@ -4,10 +4,12 @@ import type { Category, Item } from '@/data/converters'
 import type { ItemPatch } from '@/data/items'
 import { Button } from '@/components/m3/Button'
 import { Checkbox } from '@/components/m3/Checkbox'
+import { TagPicker } from '@/components/TagPicker'
 import { MoneyField } from '@/components/m3/MoneyField'
 import { Select } from '@/components/m3/Select'
 import { TextField } from '@/components/m3/TextField'
 import { formatBRL, parsePriceBRL } from '@/domain/price'
+import type { ItemTag } from '@/domain/tags'
 import { UNITS, type Unit } from '@/domain/units'
 import { strings } from '@/strings/pt-BR'
 
@@ -27,7 +29,7 @@ interface Props {
   item: Item
   categories: readonly Category[]
   /** Called with only the changed fields (possibly empty). */
-  onSave: (patch: ItemPatch) => void
+  onSave: (patch: ItemPatch, tagChange?: { tag: ItemTag | null }) => void
   onCancel: () => void
   /** Asks to delete; the confirmation lives in the parent. */
   onDelete: () => void
@@ -50,6 +52,7 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
   const [price, setPrice] = useState(
     item.priceCents == null ? '' : formatBRL(item.priceCents).replace(/^R\$\s*/, ''),
   )
+  const [tag, setTag] = useState<ItemTag | null>(item.tag)
   const parsed = parseQuantity(quantity)
   const parsedPrice = parsePriceBRL(price)
   const nameEmpty = name.trim() === ''
@@ -68,7 +71,8 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
     if (recurring !== item.recurring) patch.recurring = recurring
     if (pricesOn && parsedPrice.cents !== item.priceCents) patch.priceCents = parsedPrice.cents
     if (inCart !== bought) patch.status = inCart ? 'bought' : 'pending'
-    onSave(patch)
+    if (tag !== item.tag) onSave(patch, { tag })
+    else onSave(patch)
   }
 
   return (
@@ -115,6 +119,7 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
           ))}
         </Select>
       )}
+      <TagPicker value={tag} onChange={setTag} />
       <TextField
         label={strings.item.note}
         value={note}

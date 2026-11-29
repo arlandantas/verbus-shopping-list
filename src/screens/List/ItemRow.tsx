@@ -6,6 +6,7 @@ import { formatBRL } from '@/domain/price'
 import { Checkbox } from '@/components/m3/Checkbox'
 import { IconButton } from '@/components/m3/IconButton'
 import { ListItem } from '@/components/m3/ListItem'
+import { TagChip } from '@/components/TagChip'
 import { MarkedBy } from '@/components/MarkedBy'
 import { strings } from '@/strings/pt-BR'
 
@@ -38,7 +39,12 @@ export function ItemRow({
       struck={bought}
       onClick={() => onToggle(item)}
       leading={<Checkbox label={item.name} hideLabel checked={bought} onChange={() => undefined} />}
-      headline={item.name}
+      headline={
+        <>
+          {item.name}
+          {item.tag && <TagChip tag={item.tag} />}
+        </>
+      }
       supporting={parts.map((p, i) => (
         <Fragment key={i}>
           {i > 0 && ' · '}

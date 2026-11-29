@@ -4,7 +4,7 @@ import './m3.css'
 
 type Props = {
   leading?: ReactNode
-  headline: string
+  headline: ReactNode
   supporting?: ReactNode
   trailing?: ReactNode
   struck?: boolean

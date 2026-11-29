@@ -1,5 +1,7 @@
 import { devices, expect, test, type Page } from '@playwright/test'
 import { skipWelcome } from './support/welcome'
+import { twoMembers } from './support/members'
+import { tags } from '../../src/strings/tags'
 import { strings } from '../../src/strings/pt-BR'
 import { clearEmulators, deleteAllItems, seedCategory } from './support/emulator'
 
@@ -225,4 +227,15 @@ test('S-057 AC7: a renamed recurring item shows the new name in the Despensa, th
   const recurring = page.getByRole('list', { name: strings.pantry.listLabel })
   await expect(recurring.getByRole('listitem').filter({ hasText: 'arroz integral' })).toBeVisible()
   await expect(recurring.getByRole('listitem')).toHaveCount(1)
+})
+
+test('S-148 AC6: tagging an item as Urgente shows the chip, live in another member', async ({
+  browser,
+}) => {
+  const { ana, beto } = await twoMembers(browser, ['feijão'])
+  await ana.getByRole('button', { name: strings.list.edit('feijão') }).click()
+  await ana.getByRole('radio', { name: tags.label.urgent }).click()
+  await ana.getByRole('button', { name: strings.item.save }).click()
+  await expect(row(ana, 'feijão').getByText(tags.label.urgent)).toBeVisible()
+  await expect(row(beto, 'feijão').getByText(tags.label.urgent)).toBeVisible()
 })

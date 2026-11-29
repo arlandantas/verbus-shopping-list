@@ -1,15 +1,20 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import type { Item } from '@/data/converters'
-import { deleteItem, updateItemDetails } from '@/data/items'
+import { deleteItem, setItemTag, updateItemDetails } from '@/data/items'
 import { strings } from '@/strings/pt-BR'
 import { EditItemSheet } from './EditItemSheet'
 
 vi.mock('@/app/FamilyProvider', () => ({ useFamily: () => ({ family: null }) }))
-vi.mock('@/data/items', () => ({ updateItemDetails: vi.fn(), deleteItem: vi.fn() }))
+vi.mock('@/data/items', () => ({
+  updateItemDetails: vi.fn(),
+  deleteItem: vi.fn(),
+  setItemTag: vi.fn(),
+}))
 beforeEach(() => {
   vi.mocked(updateItemDetails).mockClear()
   vi.mocked(deleteItem).mockClear()
+  vi.mocked(setItemTag).mockClear()
 })
 
 const item: Item = {
@@ -140,5 +145,36 @@ describe('S-057 AC5: Apagar asks for confirmation', () => {
     )
     expect(deleteItem).toHaveBeenCalledWith('f1', 'i1')
     expect(onClose).toHaveBeenCalled()
+  })
+})
+
+describe('S-148 AC2/AC3: tag choice in the sheet', () => {
+  const radio = (name: string) => screen.getByRole('radio', { name })
+  it('opens with the current tag checked', () => {
+    open({ tag: 'urgent' })
+    expect(radio('Urgente')).toBeChecked()
+  })
+  it('choosing Desejo and saving calls setItemTag', () => {
+    open()
+    fireEvent.click(radio('Desejo'))
+    fireEvent.click(save())
+    expect(setItemTag).toHaveBeenCalledWith('f1', 'i1', 'wish')
+  })
+  it('choosing Sem etiqueta writes null', () => {
+    open({ tag: 'wish' })
+    fireEvent.click(radio('Sem etiqueta'))
+    fireEvent.click(save())
+    expect(setItemTag).toHaveBeenCalledWith('f1', 'i1', null)
+  })
+  it('cancel writes nothing', () => {
+    open()
+    fireEvent.click(radio('Desejo'))
+    fireEvent.click(screen.getByRole('button', { name: strings.item.cancel }))
+    expect(setItemTag).not.toHaveBeenCalled()
+  })
+  it('saving without changing the tag does not call setItemTag', () => {
+    open({ tag: 'essential' })
+    fireEvent.click(save())
+    expect(setItemTag).not.toHaveBeenCalled()
   })
 })
