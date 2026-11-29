@@ -22,7 +22,7 @@ function emulatorWarning(): Plugin {
       sock.once('connect', () => sock.destroy())
       sock.once('error', () =>
         config.logger.warn(
-          '[verbus] VITE_USE_EMULATOR=true but the Auth emulator (localhost:${AUTH_PORT}) is not running; login will fail. Use `pnpm dev:local`.',
+          `[verbus] VITE_USE_EMULATOR=true but the Auth emulator (localhost:${AUTH_PORT}) is not running; login will fail. Use \`pnpm dev:local\`.`,
         ),
       )
     },
