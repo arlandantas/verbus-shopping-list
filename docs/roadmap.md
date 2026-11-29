@@ -15,7 +15,7 @@
 | V0.1 | NFC-e (começando pelo RN) — só após aprovação do usuário | 90 | não iniciado |
 | Futuro | Vários grupos por usuário (E-LISTS, feito: S-087..S-092); MCP para agentes de IA (E-MCP) | 00 | E-LISTS done; E-MCP pendente; S-120 (sair/apagar grupo) é a próxima história |
 | V0.2 | Onda 1 (2026-11-28): modelos de lista S-131..S-133, lista ocultos S-125, seletor de grupos S-128 | 12, 13, 14, 20 | concluída (não publicada) |
-| V0.2 | Onda 2 (regras, revisão adversarial): S-120 sair/arquivar grupo, S-130 dono remove membro, S-127 preços por grupo, S-126 finalizar compra, S-106 apagado fora do histórico (totais mantêm valor) | 10, 50, 60, 70 | planejado |
+| V0.2 | Onda 2 (regras, revisão adversarial): S-120 sair/arquivar grupo, S-130 dono remove membro, S-127 preços por grupo, S-126 finalizar compra, S-106 apagado fora do histórico (totais mantêm valor) | 10, 50, 60, 70 | concluída (S-106 só a base; S-143 bloqueada), não publicada |
 | V0.2 | Onda 3: S-122 landing logada em `/`, lista em `/lista` (start_url `/lista`) | 12 | concluída (não publicada) |
 | V0.2 | Onda 4 (ADR-0037..0039): S-096 progresso (conta itens); S-097 etiquetas = S-146 regras → S-147 dados → S-148 UI; S-099 i18n = S-149 regras → S-150 mecanismo → S-151 en → S-152 es → S-153 perfil/seletor → S-154 datas. S-146/S-149 com revisão adversarial | 05, 10, 20, 70 | concluída em commits locais (2026-11-29), não publicada |
 | Standby | S-129 push, S-113 analytics, S-114 boas-vindas versionadas, E-MCP, S-134 ordem por mercado | — | sem data |
