@@ -4,11 +4,13 @@ import { FamilyProvider, useFamily } from '@/app/FamilyProvider'
 import type { Family, UserProfile } from '@/data/converters'
 
 let emitUser: (u: UserProfile | null) => void = () => undefined
-let emitGroups: (g: Family[]) => void = () => undefined
+let emitGroups: (g: Family[], meta?: { fromServer: boolean; ids: string[] }) => void = () =>
+  undefined
 let failGroups: () => void = () => undefined
 const watchMyGroups = vi.fn()
 const unsubscribeGroups = vi.fn()
 const ensureMemberProfile = vi.fn()
+const reconcile = vi.fn(() => Promise.resolve())
 
 vi.mock('@/app/AuthProvider', () => ({
   useAuth: () => ({ status: 'signedIn', user: { uid: 'u1', displayName: 'A', email: 'a@b.co' } }),
@@ -22,8 +24,16 @@ vi.mock('@/data/users', () => ({
 vi.mock('@/data/members', () => ({
   ensureMemberProfile: (...args: unknown[]) => ensureMemberProfile(...args),
 }))
+vi.mock('@/data/leaveGroup', () => ({
+  reconcileGroupLedger: (...args: unknown[]) =>
+    (reconcile as (...a: unknown[]) => unknown)(...args),
+}))
 vi.mock('@/data/families', () => ({
-  watchMyGroups: (uid: string, cb: (g: Family[]) => void, onError?: () => void) => {
+  watchMyGroups: (
+    uid: string,
+    cb: (g: Family[], meta?: { fromServer: boolean; ids: string[] }) => void,
+    onError?: () => void,
+  ) => {
     watchMyGroups(uid)
     emitGroups = cb
     failGroups = onError ?? (() => undefined)
@@ -39,6 +49,7 @@ function Probe() {
       <p>{`groups:${state.groups.map((g) => g.id).join(',')}`}</p>
       <button onClick={() => state.setActiveGroup('g2')}>switch-g2</button>
       <button onClick={() => state.setActiveGroup('g1')}>switch-g1</button>
+      <button onClick={() => state.forgetGroup('g2')}>forget-g2</button>
       {state.status === 'error' && <button onClick={state.retry}>retry</button>}
     </>
   )
@@ -73,6 +84,7 @@ function setup(user: UserProfile | null, groups: Family[]) {
 beforeEach(() => {
   localStorage.clear()
   ensureMemberProfile.mockClear()
+  reconcile.mockClear()
 })
 
 describe('FamilyProvider', () => {
@@ -159,5 +171,28 @@ describe('FamilyProvider', () => {
     act(() => screen.getByText('retry').click())
     expect(watchMyGroups).toHaveBeenCalledTimes(2)
     expect(screen.getByText('loading:-')).toBeInTheDocument()
+  })
+
+  it('S-138 AC5: forgetting the left group moves to the next and clears the stored key', () => {
+    localStorage.setItem('activeGroup:u1', 'g2')
+    setup(profile(), [group('g1', 0), group('g2', 1)])
+    expect(screen.getByText('ready:g2')).toBeInTheDocument()
+    act(() => screen.getByText('forget-g2').click())
+    act(() => emitGroups([group('g1', 0)]))
+    expect(screen.getByText('ready:g1')).toBeInTheDocument()
+    expect(localStorage.getItem('activeGroup:u1')).toBeNull()
+    act(() => emitGroups([]))
+    expect(screen.getByText('none:-')).toBeInTheDocument()
+  })
+
+  it('S-138 AC6: reconciles once per session, only from a server snapshot', () => {
+    setup(profile(), [group('g1')])
+    expect(reconcile).not.toHaveBeenCalled()
+    act(() => emitGroups([group('g1')], { fromServer: false, ids: ['g1'] }))
+    expect(reconcile).not.toHaveBeenCalled()
+    act(() => emitGroups([group('g1')], { fromServer: true, ids: ['g1'] }))
+    act(() => emitGroups([group('g1')], { fromServer: true, ids: ['g1'] }))
+    expect(reconcile).toHaveBeenCalledTimes(1)
+    expect(reconcile).toHaveBeenCalledWith('u1', ['g1'])
   })
 })

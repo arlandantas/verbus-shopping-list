@@ -5,6 +5,11 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { FamilyScreen } from './FamilyScreen'
 import { strings } from '@/strings/pt-BR'
 
+vi.mock('@/data/leaveGroup', () => ({
+  leaveGroup: vi.fn(),
+  reconcileGroupLedger: vi.fn(),
+}))
+
 const h = vi.hoisted(() => ({ signOut: vi.fn() }))
 vi.mock('@/data/auth', () => ({ signOut: h.signOut }))
 const fam = vi.hoisted(() => ({

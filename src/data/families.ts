@@ -164,13 +164,16 @@ export async function joinFamilyByCode(rawCode: string): Promise<{ familyId: str
   return { familyId }
 }
 
+/** `fromServer`: snapshot is not from cache; `ids`: every group doc in it, even pending ones. */
+export type GroupsMeta = { fromServer: boolean; ids: string[] }
+
 /**
  * Live list of the user's groups (`members array-contains uid`), oldest first. Sorted on the
  * client: array-contains + orderBy would need a composite index.
  */
 export function watchMyGroups(
   uid: string,
-  cb: (groups: Family[]) => void,
+  cb: (groups: Family[], meta?: GroupsMeta) => void,
   onError?: () => void,
 ): Unsubscribe {
   const q = query(
@@ -191,7 +194,7 @@ export function watchMyGroups(
         })
         .map((d) => d.data({ serverTimestamps: 'estimate' }))
         .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
-      cb(groups)
+      cb(groups, { fromServer: !snap.metadata.fromCache, ids: snap.docs.map((d) => d.id) })
     },
     () => onError?.(),
   )

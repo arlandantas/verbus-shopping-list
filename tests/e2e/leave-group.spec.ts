@@ -1,0 +1,62 @@
+import { devices, expect, test, type Page } from '@playwright/test'
+import { strings } from '../../src/strings/pt-BR'
+import { skipWelcome } from './support/welcome'
+import { clearEmulators } from './support/emulator'
+
+test.use({ ...devices['Pixel 7'] })
+test.beforeEach(async () => {
+  await clearEmulators()
+})
+
+const PASSWORD = 'secret123'
+const t = strings.family.leave
+
+async function signUpWithGroup(page: Page, email: string, group: string) {
+  await page.goto('/entrar')
+  await page.getByLabel(strings.login.email).fill(email)
+  await page.getByLabel(strings.login.password).fill(PASSWORD)
+  await page.getByRole('button', { name: strings.login.signUp }).click()
+  await page.getByLabel(strings.family.nameLabel).fill(group)
+  await page.getByRole('button', { name: strings.family.create }).click()
+  await skipWelcome(page)
+}
+
+async function leaveFromGroupScreen(page: Page) {
+  await page.goto('/grupo')
+  await page.getByRole('button', { name: t.row }).click()
+  return page.getByRole('dialog', { name: t.title })
+}
+
+test('S-138 AC7: in two groups, leaving one lands in the other', async ({ page, browser }) => {
+  await signUpWithGroup(page, 'ana@example.com', 'Casa')
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: 'http://127.0.0.1:4173' })
+  const b = await ctx.newPage()
+  await signUpWithGroup(b, 'beto@example.com', 'Outra')
+  await b.goto('/grupo')
+  const code = (await b.getByTestId('invite-code').textContent()) ?? ''
+
+  await page.goto(`/convite/${code}`)
+  await page.getByRole('button', { name: strings.invite.confirm }).click()
+  await skipWelcome(page)
+  await expect(page.getByRole('heading', { name: 'Outra' })).toBeVisible()
+
+  const dlg = await leaveFromGroupScreen(page)
+  await expect(dlg.getByText(t.others)).toBeVisible()
+  await dlg.getByRole('button', { name: t.confirm }).click()
+  await expect(page.getByRole('heading', { name: 'Casa', level: 1 })).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Casa', level: 1 })).toBeVisible()
+  await ctx.close()
+})
+
+test('S-138 AC7: the only member leaves, confirms the archive notice and sees create/join', async ({
+  page,
+}) => {
+  await signUpWithGroup(page, 'ana@example.com', 'Casa')
+  const dlg = await leaveFromGroupScreen(page)
+  await expect(dlg.getByText(t.lastMember)).toBeVisible()
+  await dlg.getByRole('button', { name: t.confirm }).click()
+  await expect(page.getByLabel(strings.family.nameLabel)).toBeVisible()
+  await expect(page.getByRole('button', { name: strings.family.create })).toBeVisible()
+})

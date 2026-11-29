@@ -4,6 +4,11 @@ import { MemoryRouter } from 'react-router'
 import { FamilyScreen } from './FamilyScreen'
 import { strings } from '@/strings/pt-BR'
 
+vi.mock('@/data/leaveGroup', () => ({
+  leaveGroup: vi.fn(),
+  reconcileGroupLedger: vi.fn(),
+}))
+
 vi.mock('@/data/auth', () => ({ signOut: vi.fn() }))
 vi.mock('@/data/families', () => ({
   MAX_GROUPS_PER_USER: 10,

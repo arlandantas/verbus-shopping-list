@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { useAuth } from '@/app/AuthProvider'
 import type { Family, UserProfile } from '@/data/converters'
 import { watchMyGroups } from '@/data/families'
+import { reconcileGroupLedger } from '@/data/leaveGroup'
 import { ensureMemberProfile } from '@/data/members'
 import { watchUser } from '@/data/users'
 
@@ -10,6 +11,8 @@ export type FamilyState = {
   groups: Family[]
   /** Switches the active group and remembers it on this device. */
   setActiveGroup: (id: string) => void
+  /** Forgets the remembered choice of `id` (after leaving it) so the next group takes over. */
+  forgetGroup: (id: string) => void
 } & (
   | { status: 'loading'; family: null }
   | { status: 'none'; family: null }
@@ -20,6 +23,7 @@ export type FamilyState = {
 const NO_GROUPS = {
   groups: [] as Family[],
   setActiveGroup: () => undefined,
+  forgetGroup: () => undefined,
 }
 const LOADING: FamilyState = { ...NO_GROUPS, status: 'loading', family: null }
 const FamilyContext = createContext<FamilyState>(LOADING)
@@ -44,6 +48,7 @@ export function FamilyProvider({ children }: { children: ReactNode }) {
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const ensured = useRef(new Set<string>())
+  const reconciled = useRef(false)
 
   useEffect(() => {
     if (!uid) return
@@ -52,7 +57,20 @@ export function FamilyProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!uid) return
-    return watchMyGroups(uid, setGroups, () => setFailed(true))
+    return watchMyGroups(
+      uid,
+      (list, meta) => {
+        setGroups(list)
+        // Once per session, and only from a server snapshot: a partial cache must not drop ids.
+        if (meta?.fromServer && !reconciled.current) {
+          reconciled.current = true
+          void reconcileGroupLedger(uid, meta.ids).catch((e: unknown) =>
+            console.warn('ledger reconcile failed', e),
+          )
+        }
+      },
+      () => setFailed(true),
+    )
   }, [uid, attempt])
 
   const displayName = profile?.displayName ?? ''
@@ -87,9 +105,21 @@ export function FamilyProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  const forgetGroup = (id: string) => {
+    if (preferred === id) setPreferred(null)
+    if (uid && readStored(uid) === id) {
+      try {
+        localStorage.removeItem(storageKey(uid))
+      } catch {
+        // storage unavailable: nothing remembered to forget
+      }
+    }
+  }
+
   const common = {
     groups: resolved ?? [],
     setActiveGroup,
+    forgetGroup,
   }
   let state: FamilyState = LOADING
   if (active === null) state = { ...common, status: 'none', family: null }

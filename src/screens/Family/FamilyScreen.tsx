@@ -3,9 +3,12 @@ import { useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
 import { signOut } from '@/data/auth'
+import { leaveGroup } from '@/data/leaveGroup'
 import { MAX_GROUPS_PER_USER, setRecurringEnabled } from '@/data/families'
 import { Dialog } from '@/components/m3/Dialog'
 import { Button } from '@/components/m3/Button'
+import { Snackbar } from '@/components/m3/Snackbar'
+import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { Icon } from '@/components/m3/Icon'
 import { IconButton } from '@/components/m3/IconButton'
 import { ListItem } from '@/components/m3/ListItem'
@@ -18,10 +21,14 @@ import { RecurringToggle } from './RecurringToggle'
 import { RenameGroup } from './RenameGroup'
 import { InviteCard } from './InviteCard'
 import { GroupRow } from './GroupRow'
+import { LeaveGroupDialog } from './LeaveGroupDialog'
 import { CreateForm } from './CreateForm'
 import { JoinForm } from './JoinForm'
 import { WELCOME_ROUTE } from '../Welcome/welcomeSeen'
 import '../auth.css'
+
+/** Oldest remaining member: who inherits ownership when `uid` leaves (ADR-0032). */
+const heirId = (members: string[], uid: string | undefined) => members.filter((m) => m !== uid)[0]
 
 export function FamilyScreen() {
   const family = useFamily()
@@ -39,6 +46,9 @@ export function FamilyScreen() {
   })
   const [showMembers, setShowMembers] = useState(false)
   const [confirmOut, setConfirmOut] = useState(false)
+  const [confirmLeave, setConfirmLeave] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+  const online = useOnlineStatus()
   const t = strings.family
   const names = useMemberNames(family.status === 'ready' ? family.family.id : undefined)
 
@@ -54,6 +64,18 @@ export function FamilyScreen() {
     window.addEventListener('popstate', run)
     setTimeout(run, 500) // fallback if no history entry was unwound
     setConfirmOut(false)
+  }
+
+  async function confirmLeaveGroup() {
+    if (family.status !== 'ready') return
+    const id = family.family.id
+    setConfirmLeave(false)
+    try {
+      await leaveGroup(id)
+      family.forgetGroup(id)
+    } catch {
+      setToast(t.leave.error)
+    }
   }
 
   let body
@@ -127,6 +149,10 @@ export function FamilyScreen() {
             {strings.groups.joinAnother}
           </Button>
         </div>
+        <Button variant="text" disabled={!online} onClick={() => setConfirmLeave(true)}>
+          {t.leave.row}
+        </Button>
+        {!online && <p className="auth-intro">{t.leave.offline}</p>}
         {!atLimit && action === 'create' && <CreateForm onCreated={done} />}
         {!atLimit && action === 'join' && <JoinForm onJoined={done} />}
       </>
@@ -154,6 +180,19 @@ export function FamilyScreen() {
         }
       />
       <div className="flex flex-col gap-4 p-4">{body}</div>
+      {confirmLeave && family.status === 'ready' && (
+        <LeaveGroupDialog
+          lastMember={family.family.members.length <= 1}
+          heir={
+            family.family.ownerId === user?.uid && family.family.members.length > 1
+              ? names?.[heirId(family.family.members, user?.uid)] || t.memberFallback
+              : null
+          }
+          onClose={() => setConfirmLeave(false)}
+          onConfirm={() => void confirmLeaveGroup()}
+        />
+      )}
+      {toast && <Snackbar message={toast} onDismiss={() => setToast(null)} />}
       {confirmOut && (
         <Dialog
           open

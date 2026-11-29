@@ -4,6 +4,11 @@ import { reportWriteError } from '@/data/writeErrors'
 import { App } from '@/app/App'
 import { strings } from '@/strings/pt-BR'
 
+vi.mock('@/data/leaveGroup', () => ({
+  leaveGroup: vi.fn(),
+  reconcileGroupLedger: vi.fn(),
+}))
+
 vi.mock('@/data/auth', () => ({
   watchAuth: (cb: (u: null) => void) => {
     cb(null)
