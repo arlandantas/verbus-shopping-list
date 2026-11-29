@@ -24,10 +24,9 @@ function ShareIcon() {
   )
 }
 
-const s = strings.install
-
 /** Steps for the current browser; null for the one-tap `beforeinstallprompt` case. */
 function steps(platform: ReturnType<typeof detectInstallPlatform>): ReactNode {
+  const s = strings.install
   switch (platform) {
     case 'ios-safari':
       return (
@@ -59,6 +58,7 @@ function steps(platform: ReturnType<typeof detectInstallPlatform>): ReactNode {
 
 /** In-flow card teaching how to install the app on the current browser; dismissal is remembered. */
 export function InstallHint() {
+  const s = strings.install
   const canPrompt = useSyncExternalStore(subscribeInstallPrompt, canPromptInstall)
   const [dismissed, setDismissed] = useState(false)
   if (dismissed || !shouldShowInstallHint(window, canPrompt)) return null

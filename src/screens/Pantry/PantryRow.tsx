@@ -4,8 +4,6 @@ import { ListItem } from '@/components/m3/ListItem'
 import type { PantryEntry } from '@/domain/pantry'
 import { strings } from '@/strings'
 
-const s = strings.pantry
-
 export function PantryRow({
   row,
   onToggle,
@@ -15,6 +13,7 @@ export function PantryRow({
   onToggle: (row: PantryEntry) => void
   onRemove: (row: PantryEntry) => void
 }) {
+  const s = strings.pantry
   const { entry, state } = row
   const stateIcon: IconName =
     state === 'missing' ? 'shopping_cart' : state === 'inCart' ? 'shopping_cart_checkout' : 'check'

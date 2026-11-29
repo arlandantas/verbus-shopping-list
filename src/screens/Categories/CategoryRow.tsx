@@ -7,8 +7,6 @@ import type { Category } from '@/data/converters'
 import { strings } from '@/strings'
 import { NameDialog } from './NameDialog'
 
-const t = strings.categories
-
 interface Props {
   category: Category
   onRename: (id: string, name: string) => void
@@ -18,6 +16,7 @@ interface Props {
 type Mode = 'view' | 'rename' | 'delete'
 
 export function CategoryRow({ category, onRename, onDelete }: Props) {
+  const t = strings.categories
   const [mode, setMode] = useState<Mode>('view')
   const { id, name, isDefault } = category
 

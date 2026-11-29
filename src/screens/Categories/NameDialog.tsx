@@ -4,8 +4,6 @@ import { Dialog } from '@/components/m3/Dialog'
 import { TextField } from '@/components/m3/TextField'
 import { strings } from '@/strings'
 
-const t = strings.categories
-
 interface Props {
   title: string
   label: string
@@ -16,6 +14,7 @@ interface Props {
 
 /** Create/rename dialog; name must have 1-40 characters. */
 export function NameDialog({ title, label, initial, onSave, onClose }: Props) {
+  const t = strings.categories
   const [draft, setDraft] = useState(initial)
   const [error, setError] = useState(false)
 

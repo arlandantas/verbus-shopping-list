@@ -9,9 +9,8 @@ import { strings } from '@/strings'
 import { parseInvite } from './parseInvite'
 import './landing.css'
 
-const t = strings.landing
-
 function InviteForm(): ReactNode {
+  const t = strings.landing
   const navigate = useNavigate()
   const [value, setValue] = useState('')
   const [error, setError] = useState<string | undefined>()
@@ -48,6 +47,7 @@ function InviteForm(): ReactNode {
 }
 
 function PhoneMock(): ReactNode {
+  const t = strings.landing
   return (
     <div className="landing-phone" aria-hidden="true">
       <div className="landing-phone__bar">{t.mockTitle}</div>
@@ -73,6 +73,7 @@ export interface LandingUser {
 
 /** Signed-in browser mode (ADR-0036): greeting + a single "open my list" CTA. */
 export function LandingScreen({ user }: { user?: LandingUser }): ReactNode {
+  const t = strings.landing
   const navigate = useNavigate()
   const [inviteOpen, setInviteOpen] = useState(false)
   const [revealTick, setRevealTick] = useState(0)

@@ -5,9 +5,8 @@ import { LIST_PATH } from '@/app/paths'
 import { InstallHint } from '@/components/InstallHint'
 import { strings } from '@/strings'
 
-const pantryTab: NavDestination = { to: '/despensa', label: strings.pantry.link, icon: 'kitchen' }
-
 function destinations(recurringEnabled: boolean): NavDestination[] {
+  const pantryTab: NavDestination = { to: '/despensa', label: strings.pantry.link, icon: 'kitchen' }
   return [
     { to: LIST_PATH, label: strings.nav.list, icon: 'checklist', also: ['/finalizar', '/item'] },
     ...(recurringEnabled ? [pantryTab] : []),

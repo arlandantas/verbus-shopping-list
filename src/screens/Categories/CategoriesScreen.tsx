@@ -11,9 +11,8 @@ import { CategoryRow } from './CategoryRow'
 import { NameDialog } from './NameDialog'
 import './categories.css'
 
-const t = strings.categories
-
 export function CategoriesScreen() {
+  const t = strings.categories
   const { family } = useFamily()
   const familyId = family?.id ?? ''
   const categories = useCategories(family?.id)
