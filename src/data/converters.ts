@@ -1,5 +1,6 @@
 import type { FirestoreDataConverter } from 'firebase/firestore'
 import type { Unit } from '@/domain/units'
+import { parseItemTag, type ItemTag } from '@/domain/tags'
 
 export interface UserProfile {
   displayName: string
@@ -104,6 +105,7 @@ export interface Item {
   markedBy: string | null
   markedAt: Date | null
   priceCents: number | null
+  tag: ItemTag | null
   createdBy: string
   createdAt: Date
   hasPendingWrites: boolean
@@ -141,6 +143,7 @@ export const itemConverter: FirestoreDataConverter<Item> = {
       markedBy: d.markedBy ?? null,
       markedAt: toDate(d.markedAt),
       priceCents: d.priceCents ?? null,
+      tag: parseItemTag(d.tag),
       createdBy: d.createdBy,
       createdAt: toDate(d.createdAt) ?? new Date(),
       hasPendingWrites: snap.metadata.hasPendingWrites,

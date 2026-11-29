@@ -25,6 +25,7 @@ const item = (id: string, nameKey: string, status: Item['status'], day: number):
   markedBy: null,
   markedAt: null,
   priceCents: null,
+  tag: null,
   createdBy: 'u',
   createdAt: new Date(2026, 9, day),
   hasPendingWrites: false,

@@ -20,6 +20,7 @@ const item: Item = {
   markedBy: null,
   markedAt: null,
   priceCents: null,
+  tag: null,
   createdBy: 'u',
   createdAt: new Date(),
   hasPendingWrites: false,

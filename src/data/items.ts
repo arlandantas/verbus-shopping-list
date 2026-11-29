@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore'
 import { auth, db } from '@/data/firebase'
 import { toNameKey } from '@/domain/nameKey'
+import type { ItemTag } from '@/domain/tags'
 import type { Unit } from '@/domain/units'
 import { itemConverter, type Item, type ItemStatus } from './converters'
 import { fireAndForget } from './writeErrors'
@@ -208,6 +209,11 @@ export function setItemStatus(familyId: string, id: string, status: ItemStatus):
 /** Only `priceCents`, valid in any status (ADR-0022). */
 export function setItemPrice(familyId: string, id: string, cents: number | null): void {
   fireAndForget(updateDoc(doc(itemsCol(familyId), id), { priceCents: cents }))
+}
+
+/** Only `tag`; `null` clears it (ADR-0038). */
+export function setItemTag(familyId: string, id: string, tag: ItemTag | null): void {
+  fireAndForget(updateDoc(doc(itemsCol(familyId), id), { tag }))
 }
 
 /** The single status flip shared by List and Mercado (ADR-0011): writes the inverse status. */
