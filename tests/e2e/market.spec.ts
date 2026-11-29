@@ -1,4 +1,5 @@
 import { devices, expect, test, type Page } from '@playwright/test'
+import { progress } from '../../src/strings/progress'
 import { strings } from '../../src/strings/pt-BR'
 import { setItemCategory } from './support/categorize'
 import { skipWelcome } from './support/welcome'
@@ -81,7 +82,7 @@ test('S-028 AC5: counter follows the marks; all checked shows the complete messa
   await box(page, /arroz/).click()
   await expect(page.getByText(strings.market.counter(1, 2))).toBeVisible()
   await box(page, /feijão/).click()
-  await expect(page.getByText(strings.market.counter(2, 2))).toBeVisible()
+  await expect(page.getByText(progress.allDone, { exact: true })).toBeVisible()
   await expect(page.getByText(strings.market.allDone)).toBeVisible()
 })
 

@@ -340,3 +340,25 @@ describe('S-128: group chip in the top bar', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 })
+
+describe('S-096: cart progress on the list', () => {
+  it('AC2: hidden on an empty list', () => {
+    itemsState.items = []
+    renderIt()
+    expect(screen.queryByRole('progressbar')).toBeNull()
+  })
+
+  it('AC5/AC6: reflects the items (no price dependence) and updates when they change', () => {
+    itemsState.items = [mk(), mk({ id: 'i2', name: 'leite', status: 'bought' })]
+    const { rerender } = renderIt()
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
+    itemsState.items = [mk({ status: 'bought' }), mk({ id: 'i2', name: 'leite', status: 'bought' })]
+    rerender(
+      <MemoryRouter>
+        <ListScreen />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
+    expect(screen.getByText('Tudo no carrinho')).toBeInTheDocument()
+  })
+})

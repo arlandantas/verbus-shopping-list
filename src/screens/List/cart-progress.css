@@ -1,0 +1,29 @@
+.cart-progress {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 8px 16px;
+  background: var(--md-sys-color-surface);
+}
+.cart-progress__text {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.cart-progress__track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--md-sys-color-surface-container-highest);
+}
+.cart-progress__fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--md-sys-color-primary);
+  transition: width 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-progress__fill {
+    transition: none;
+  }
+}

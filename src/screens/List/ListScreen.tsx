@@ -20,6 +20,7 @@ import type { PasteResult, PasteRow } from '@/domain/pasteList'
 import { strings } from '@/strings/pt-BR'
 import { GroupSwitcher } from './GroupSwitcher'
 import { AddItemBar } from './AddItemBar'
+import { CartProgress } from './CartProgress'
 import { ItemRow } from './ItemRow'
 import { PasteListSheet } from './PasteListSheet'
 import { useCatalog } from './useCatalog'
@@ -95,7 +96,6 @@ export function ListScreen() {
         title={family.name}
         titleLabel={strings.groups.switchLabel}
         onTitleClick={groups.length > 1 ? () => setSwitching(true) : undefined}
-        subtitle={list.length > 0 ? strings.market.counter(done, list.length) : undefined}
         actions={
           done > 0 ? (
             <Link to="/finalizar" className="m3-top-bar__action">
@@ -105,6 +105,7 @@ export function ListScreen() {
           ) : undefined
         }
       />
+      <CartProgress items={list} />
       {list.length > 0 && done === list.length && (
         <p className="px-4 pb-2 text-on-surface-variant">{strings.market.allDone}</p>
       )}
