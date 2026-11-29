@@ -4,6 +4,7 @@ import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
 import { signOut } from '@/data/auth'
 import { leaveGroup } from '@/data/leaveGroup'
+import { removeMember } from '@/data/removeMember'
 import { MAX_GROUPS_PER_USER, setRecurringEnabled } from '@/data/families'
 import { Dialog } from '@/components/m3/Dialog'
 import { Button } from '@/components/m3/Button'
@@ -22,6 +23,7 @@ import { RenameGroup } from './RenameGroup'
 import { InviteCard } from './InviteCard'
 import { GroupRow } from './GroupRow'
 import { LeaveGroupDialog } from './LeaveGroupDialog'
+import { RemoveMemberDialog } from './RemoveMemberDialog'
 import { CreateForm } from './CreateForm'
 import { JoinForm } from './JoinForm'
 import { WELCOME_ROUTE } from '../Welcome/welcomeSeen'
@@ -47,6 +49,7 @@ export function FamilyScreen() {
   const [showMembers, setShowMembers] = useState(false)
   const [confirmOut, setConfirmOut] = useState(false)
   const [confirmLeave, setConfirmLeave] = useState(false)
+  const [removing, setRemoving] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const online = useOnlineStatus()
   const t = strings.family
@@ -78,6 +81,18 @@ export function FamilyScreen() {
     }
   }
 
+  async function confirmRemove() {
+    if (family.status !== 'ready' || removing === null) return
+    const target = removing
+    setRemoving(null)
+    try {
+      await removeMember(family.family.id, target)
+    } catch {
+      setToast(t.leave.remove.error)
+    }
+  }
+
+  const isOwner = family.status === 'ready' && family.family.ownerId === user?.uid
   let body
   if (family.status === 'loading') {
     body = <Loading />
@@ -101,6 +116,16 @@ export function FamilyScreen() {
                 key={uid}
                 leading={<Icon name="group" />}
                 headline={names?.[uid] || t.memberFallback}
+                trailing={
+                  isOwner && uid !== user?.uid ? (
+                    <IconButton
+                      icon="close"
+                      label={t.leave.remove.action(names?.[uid] || t.memberFallback)}
+                      disabled={!online}
+                      onClick={() => setRemoving(uid)}
+                    />
+                  ) : undefined
+                }
               />
             ))}
           </ul>
@@ -190,6 +215,13 @@ export function FamilyScreen() {
           }
           onClose={() => setConfirmLeave(false)}
           onConfirm={() => void confirmLeaveGroup()}
+        />
+      )}
+      {removing !== null && (
+        <RemoveMemberDialog
+          name={names?.[removing] || t.memberFallback}
+          onClose={() => setRemoving(null)}
+          onConfirm={() => void confirmRemove()}
         />
       )}
       {toast && <Snackbar message={toast} onDismiss={() => setToast(null)} />}

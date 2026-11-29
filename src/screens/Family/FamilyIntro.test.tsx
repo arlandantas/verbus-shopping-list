@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { FamilyScreen } from './FamilyScreen'
 import { strings } from '@/strings/pt-BR'
 
+vi.mock('@/data/removeMember', () => ({ removeMember: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({
   leaveGroup: vi.fn(),
   reconcileGroupLedger: vi.fn(),

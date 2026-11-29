@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
   owner: 'u1',
 }))
 vi.mock('@/data/auth', () => ({ signOut: vi.fn() }))
+vi.mock('@/data/removeMember', () => ({ removeMember: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({ leaveGroup: h.leave }))
 vi.mock('@/app/AuthProvider', () => ({ useAuth: () => ({ user: { uid: 'u1' } }) }))
 vi.mock('@/data/families', () => ({

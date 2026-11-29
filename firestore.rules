@@ -141,6 +141,22 @@ service cloud.firestore {
             && !existsAfter(/databases/$(database)/documents/invites/$(before.inviteCode))));
     }
 
+    // S-130 / ADR-0032: the owner removes exactly one other member (order kept; only `members` changes,
+    // so ownerId/archived stay). The removed user cleans their ledger on next open (validLedgerChange).
+    function validRemoveMember(familyId) {
+      let before = resource.data;
+      let after = request.resource.data;
+      return isMember(familyId)
+        && request.auth.uid == before.ownerId
+        && before.get('archived', false) != true
+        && after.diff(before).affectedKeys().hasOnly(['members'])
+        && after.members is list
+        && after.members.size() == before.members.size() - 1
+        && before.members.removeAll(after.members).size() == 1
+        && before.members.removeAll(after.members)[0] != request.auth.uid
+        && after.members == before.members.removeAll(before.members.removeAll(after.members));
+    }
+
     // Invite rotation (S-077): member changes only inviteCode to a new invite created in the same batch.
     function validRotate(familyId) {
       let after = request.resource.data;
@@ -369,7 +385,8 @@ service cloud.firestore {
       allow read: if isSignedIn() && request.auth.uid in resource.data.members;
       allow create: if isSignedIn() && validFamilyCreate(request.resource.data, familyId);
       allow update: if validJoin(familyId) || validRotate(familyId) || validRecurringToggle(familyId)
-        || validRename(familyId) || validLeave(familyId);
+        || validRename(familyId) || validLeave(familyId)
+        || validRemoveMember(familyId);
       allow delete: if false;
 
       match /items/{itemId} {

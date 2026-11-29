@@ -60,3 +60,33 @@ test('S-138 AC7: the only member leaves, confirms the archive notice and sees cr
   await expect(page.getByLabel(strings.family.nameLabel)).toBeVisible()
   await expect(page.getByRole('button', { name: strings.family.create })).toBeVisible()
 })
+
+test('S-130 AC3: the owner removes a member, who loses the group', async ({ page, browser }) => {
+  await signUpWithGroup(page, 'ana@example.com', 'Casa')
+  await page.goto('/grupo')
+  const code = (await page.getByTestId('invite-code').textContent()) ?? ''
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: 'http://127.0.0.1:4173' })
+  const b = await ctx.newPage()
+  await signUpWithGroup(b, 'beto@example.com', 'Outra')
+  await b.goto(`/convite/${code}`)
+  await b.getByRole('button', { name: strings.invite.confirm }).click()
+  await skipWelcome(b)
+  await b.goto('/grupo')
+  await b.getByRole('button', { name: strings.family.members(2) }).click()
+  await expect(b.getByRole('button', { name: /^Remover / })).toHaveCount(0)
+
+  await page.reload()
+  await page.getByRole('button', { name: strings.family.members(2) }).click()
+  const r = strings.family.leave.remove
+  await page.getByRole('button', { name: /^Remover / }).click()
+  const dlg = page.getByRole('dialog')
+  await expect(dlg.getByText(r.rotateHint)).toBeVisible()
+  await dlg.getByRole('button', { name: r.confirm }).click()
+  await expect(page.getByRole('button', { name: strings.family.members(1) })).toBeVisible()
+
+  await b.reload()
+  await expect(b.getByRole('heading', { name: 'Outra', level: 1 })).toBeVisible()
+  await b.goto('/grupo')
+  await expect(b.getByRole('heading', { name: 'Casa', level: 1 })).toHaveCount(0)
+  await ctx.close()
+})
