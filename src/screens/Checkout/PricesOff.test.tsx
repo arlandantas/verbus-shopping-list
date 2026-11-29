@@ -1,3 +1,4 @@
+import { LIST_PATH } from '@/app/paths'
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
@@ -34,7 +35,7 @@ describe('S-142 AC1: prices off', () => {
     render(
       <MemoryRouter initialEntries={['/finalizar']}>
         <Routes>
-          <Route path="/" element={<p>home</p>} />
+          <Route path={LIST_PATH} element={<p>home</p>} />
           <Route path="/finalizar" element={<CheckoutScreen />} />
         </Routes>
       </MemoryRouter>,

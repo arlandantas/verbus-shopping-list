@@ -1,3 +1,4 @@
+import { LIST_PATH } from '@/app/paths'
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
@@ -20,7 +21,7 @@ function renderIt() {
     <MemoryRouter initialEntries={['/sugestao']}>
       <Routes>
         <Route path="/sugestao" element={<SuggestScreen />} />
-        <Route path="/" element={<p>lista page</p>} />
+        <Route path={LIST_PATH} element={<p>lista page</p>} />
       </Routes>
     </MemoryRouter>,
   )

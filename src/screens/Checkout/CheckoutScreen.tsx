@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { useFamily } from '@/app/FamilyProvider'
+import { LIST_PATH } from '@/app/paths'
 import { BackButton } from '@/components/BackButton'
 import { Button } from '@/components/m3/Button'
 import { Checkbox } from '@/components/m3/Checkbox'
@@ -37,7 +38,7 @@ export function CheckoutScreen() {
   if (!family || !items) return null
 
   const bought = items.filter((i) => i.status === 'bought')
-  if (bought.length === 0) return <Navigate to="/" replace />
+  if (bought.length === 0) return <Navigate to={LIST_PATH} replace />
   const text = (id: string, cents: number | null) =>
     edits[id] ?? (cents == null ? '' : formatBRL(cents).replace(/^R\$\s*/, ''))
   const parsed = bought.map((i) => parsePriceBRL(text(i.id, i.priceCents)))
@@ -66,12 +67,12 @@ export function CheckoutScreen() {
         ...(groupPrices ? {} : { withPrices: false }),
       },
     )
-    void navigate('/', { replace: true })
+    void navigate(LIST_PATH, { replace: true })
   }
 
   return (
     <main className="checkout">
-      <TopAppBar title={strings.checkout.title} navigation={<BackButton to="/" />} />
+      <TopAppBar title={strings.checkout.title} navigation={<BackButton to={LIST_PATH} />} />
       <div className="checkout__body">
         <p className="checkout__summary">{strings.checkout.summary(bought.length)}</p>
         {groupPrices && (

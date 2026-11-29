@@ -25,7 +25,7 @@ async function setup(page: Page, items: string[]) {
     .getByRole('navigation', { name: strings.nav.label })
     .getByRole('link', { name: strings.nav.list, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   const field = page.getByLabel(strings.list.addLabel)
   for (const name of items) {
     await field.fill(name)
@@ -40,7 +40,7 @@ const names = (page: Page) => page.getByRole('listitem').getByRole('checkbox')
 test('S-028 AC2: /mercado leads to the list', async ({ page }) => {
   await setup(page, ['arroz'])
   await page.goto('/mercado')
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await expect(box(page, 'arroz')).toBeVisible()
 })
 

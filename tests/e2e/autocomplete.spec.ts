@@ -23,7 +23,7 @@ async function setupFamily(page: Page) {
     .getByRole('navigation', { name: strings.nav.label })
     .getByRole('link', { name: strings.nav.list, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 }
 
 const field = (page: Page) => page.getByLabel(strings.list.addLabel)

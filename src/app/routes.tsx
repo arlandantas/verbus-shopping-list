@@ -4,6 +4,7 @@ import { useLocation } from 'react-router'
 import { useAuth } from '@/app/AuthProvider'
 import { FamilyProvider, useFamily } from '@/app/FamilyProvider'
 import { AppShell } from '@/app/AppShell'
+import { LIST_PATH } from '@/app/paths'
 import { InstallHint } from '@/components/InstallHint'
 import { CheckoutScreen } from '@/screens/Checkout/CheckoutScreen'
 import { CategoriesScreen } from '@/screens/Categories/CategoriesScreen'
@@ -56,8 +57,9 @@ function FamilyRoutes(): ReactNode {
     <Routes key={family.family?.id}>
       <Route
         path="/entrar"
-        element={<AfterLogin fallback={status === 'ready' ? '/' : '/grupo'} />}
+        element={<AfterLogin fallback={status === 'ready' ? LIST_PATH : '/grupo'} />}
       />
+      <Route path="/" element={<Navigate to={LIST_PATH} replace />} />
       <Route path="/convite/:code" element={<InviteScreen />} />
       {status === 'ready' ? (
         <Route element={<AppShell />}>
@@ -71,8 +73,8 @@ function FamilyRoutes(): ReactNode {
           />
           <Route path="/boas-vindas" element={<WelcomeScreen />} />
           <Route path="/sugestao" element={<SuggestScreen />} />
-          <Route path="/" element={<ListScreen />} />
-          <Route path="/mercado" element={<Navigate to="/" replace />} />
+          <Route path={LIST_PATH} element={<ListScreen />} />
+          <Route path="/mercado" element={<Navigate to={LIST_PATH} replace />} />
           <Route path="/finalizar" element={<CheckoutScreen />} />
           <Route path="/historico" element={<HistoryScreen />} />
           <Route path="/historico/:cycle" element={<CycleScreen />} />
@@ -80,14 +82,14 @@ function FamilyRoutes(): ReactNode {
             path="/despensa"
             element={
               family.family?.recurringEnabled === false ? (
-                <Navigate to="/" replace />
+                <Navigate to={LIST_PATH} replace />
               ) : (
                 <PantryScreen />
               )
             }
           />
           <Route path="/categorias" element={<CategoriesScreen />} />
-          <Route path="/item/:id" element={<Navigate to="/" replace />} />
+          <Route path="/item/:id" element={<Navigate to={LIST_PATH} replace />} />
         </Route>
       ) : (
         <Route
@@ -101,7 +103,10 @@ function FamilyRoutes(): ReactNode {
         />
       )}
       <Route path="/familia" element={<Navigate to="/grupo" replace />} />
-      <Route path="*" element={<Navigate to={status === 'ready' ? '/' : '/grupo'} replace />} />
+      <Route
+        path="*"
+        element={<Navigate to={status === 'ready' ? LIST_PATH : '/grupo'} replace />}
+      />
     </Routes>
   )
 }

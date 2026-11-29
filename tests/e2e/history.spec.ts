@@ -23,7 +23,7 @@ test('S-047 AC4: checkout then history shows the month read-only with correct su
   await ana.getByLabel(strings.checkout.priceFor('leite')).fill('3,50')
   await ana.getByLabel(strings.checkout.marketLabel).fill('Atacadão')
   await ana.getByRole('button', { name: strings.checkout.finish, exact: true }).click()
-  await expect(ana).toHaveURL(/\/$/)
+  await expect(ana).toHaveURL(/\/lista$/)
 
   await ana.getByRole('link', { name: strings.history.link, exact: true }).click()
   await expect(ana).toHaveURL(/\/historico$/)
@@ -59,7 +59,7 @@ test('S-048 AC3: re-adding a history line puts it back on the list; history is u
   await expect(row(ana, 'feijão')).toBeChecked()
   await ana.getByRole('link', { name: strings.checkout.link }).click()
   await ana.getByRole('button', { name: strings.checkout.finish, exact: true }).click()
-  await expect(ana).toHaveURL(/\/$/)
+  await expect(ana).toHaveURL(/\/lista$/)
 
   await ana.getByRole('link', { name: strings.history.link, exact: true }).click()
   await ana.getByRole('list', { name: strings.history.monthsLabel }).getByRole('link').click()
@@ -88,12 +88,12 @@ test('S-066 AC5: two purchases in a month show as cards; category sums still hol
   await ana.getByLabel(strings.checkout.priceFor('arroz')).fill('5,00')
   await ana.getByLabel(strings.checkout.marketLabel).fill('Mercado A')
   await ana.getByRole('button', { name: strings.checkout.finish, exact: true }).click()
-  await expect(ana).toHaveURL(/\/$/)
+  await expect(ana).toHaveURL(/\/lista$/)
   await row(ana, 'leite').click()
   await expect(row(ana, 'leite')).toBeChecked()
   await ana.getByRole('link', { name: strings.checkout.link }).click()
   await ana.getByRole('button', { name: strings.checkout.finish, exact: true }).click()
-  await expect(ana).toHaveURL(/\/$/)
+  await expect(ana).toHaveURL(/\/lista$/)
 
   await ana.getByRole('link', { name: strings.history.link, exact: true }).click()
   await ana.getByRole('list', { name: strings.history.monthsLabel }).getByRole('link').click()
@@ -124,7 +124,7 @@ test('S-068 AC4/AC5: edit a purchased line; other member sees it; offline works'
   await expect(row(ana, 'arroz')).toBeChecked()
   await ana.getByRole('link', { name: strings.checkout.link }).click()
   await ana.getByRole('button', { name: strings.checkout.finish, exact: true }).click()
-  await expect(ana).toHaveURL(/\/$/)
+  await expect(ana).toHaveURL(/\/lista$/)
 
   await beto.getByRole('link', { name: strings.history.link, exact: true }).click()
   await beto.getByRole('list', { name: strings.history.monthsLabel }).getByRole('link').click()

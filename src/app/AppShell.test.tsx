@@ -23,12 +23,12 @@ describe('AppShell recurrence (S-105 AC2)', () => {
     h.family = null
   })
   it('absent/legacy counts as on: Despensa tab present', () => {
-    at('/')
+    at('/lista')
     expect(screen.getByRole('link', { name: 'Despensa' })).toBeInTheDocument()
   })
   it('off: no Despensa tab', () => {
     h.family = { recurringEnabled: false }
-    at('/')
+    at('/lista')
     expect(screen.queryByRole('link', { name: 'Despensa' })).not.toBeInTheDocument()
     expect(
       screen.getByRole('navigation', { name: 'Principal' }).querySelectorAll('a'),
@@ -38,14 +38,14 @@ describe('AppShell recurrence (S-105 AC2)', () => {
 
 describe('AppShell', () => {
   it('S-053 AC1: renders outlet and the four tabs', () => {
-    at('/')
+    at('/lista')
     expect(screen.getByText('conteudo')).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Principal' })
     expect(nav.querySelectorAll('a')).toHaveLength(4)
   })
 
   it.each([
-    ['/', 'Lista'],
+    ['/lista', 'Lista'],
     ['/finalizar', 'Lista'],
     ['/despensa', 'Despensa'],
     ['/historico', 'Histórico'],

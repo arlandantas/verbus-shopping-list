@@ -79,7 +79,7 @@ test('S-090 AC2/AC5: switching groups changes Lista, Despensa and Histórico; su
   await page.getByLabel(strings.checkout.priceFor('arroz')).fill('5,00')
   await page.getByLabel(strings.checkout.marketLabel).fill('Atacadão')
   await page.getByRole('button', { name: strings.checkout.finish, exact: true }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 
   const b = await newPage(browser)
   const code = await signUpWithGroup(b, 'beto@example.com', 'Outra')

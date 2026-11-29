@@ -8,5 +8,5 @@ export async function setItemCategory(page: Page, itemName: string, label: strin
   await page.getByRole('button', { name: strings.list.edit(itemName) }).click()
   await page.getByRole('combobox', { name: strings.item.category }).selectOption({ label })
   await page.getByRole('button', { name: strings.item.save }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 }

@@ -152,7 +152,7 @@ test('S-070 AC3: every visible text meets contrast in light and dark across scre
   await page.getByRole('button', { name: strings.list.edit('feijão') }).click()
   await page.getByLabel(strings.item.recurring).check()
   await page.getByRole('button', { name: strings.item.save }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await page.getByRole('listitem').filter({ hasText: 'leite' }).click()
   await page.getByRole('button', { name: strings.market.hideInCart }).click()
   await expect(page.getByText(strings.market.hiddenRow(1))).toBeVisible()

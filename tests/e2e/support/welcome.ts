@@ -6,7 +6,7 @@ export async function skipWelcome(page: Page): Promise<void> {
   await expect(page).toHaveURL(/\/boas-vindas$/)
   await page.getByRole('button', { name: strings.welcome.skip }).click()
   const empty = page.getByRole('button', { name: strings.suggest.empty })
-  await Promise.race([empty.waitFor(), page.waitForURL(/\/$/)])
+  await Promise.race([empty.waitFor(), page.waitForURL(/\/lista$/)])
   if (await empty.isVisible()) await empty.click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 }

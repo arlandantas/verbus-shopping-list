@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
+import { LIST_PATH } from '@/app/paths'
 import { signOut } from '@/data/auth'
 import { leaveGroup } from '@/data/leaveGroup'
 import { removeMember } from '@/data/removeMember'
@@ -100,7 +101,7 @@ export function FamilyScreen() {
   } else if (family.status === 'ready') {
     body = (
       <>
-        <Button icon="shopping_cart" onClick={() => void navigate('/')}>
+        <Button icon="shopping_cart" onClick={() => void navigate(LIST_PATH)}>
           {t.goToList}
         </Button>
         <GroupRow

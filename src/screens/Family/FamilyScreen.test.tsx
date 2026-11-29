@@ -1,3 +1,4 @@
+import { LIST_PATH } from '@/app/paths'
 import '@testing-library/jest-dom/vitest'
 import { readFileSync } from 'node:fs'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -54,7 +55,7 @@ function renderIt(state?: unknown) {
     <MemoryRouter initialEntries={[{ pathname: '/grupo', state }]}>
       <Routes>
         <Route path="/grupo" element={<FamilyScreen />} />
-        <Route path="/" element={<p>lista page</p>} />
+        <Route path={LIST_PATH} element={<p>lista page</p>} />
         <Route path="/boas-vindas" element={<p>welcome page</p>} />
         <Route path="/categorias" element={<p>cats page</p>} />
       </Routes>

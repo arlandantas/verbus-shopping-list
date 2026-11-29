@@ -9,7 +9,7 @@ test.beforeEach(async () => {
 })
 
 const TABS = [
-  { name: strings.nav.list, url: /\/$/ },
+  { name: strings.nav.list, url: /\/lista$/ },
   { name: strings.pantry.link, url: /\/despensa$/ },
   { name: strings.history.link, url: /\/historico$/ },
   { name: strings.family.title, url: /\/grupo$/ },

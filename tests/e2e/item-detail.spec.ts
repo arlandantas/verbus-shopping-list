@@ -26,7 +26,7 @@ async function setupWithItem(page: Page, text = '3 kg feijão') {
     .getByRole('navigation', { name: strings.nav.label })
     .getByRole('link', { name: strings.nav.list, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await field(page).fill(text)
   await field(page).press('Enter')
   await expect(row(page, text.split(' ').pop()!)).toBeVisible()
@@ -46,7 +46,7 @@ test('S-021 AC1: edit button opens the sheet with current values; checkbox only 
   await page.getByRole('checkbox', { name: 'feijão' }).click()
   await openItem(page)
   await expect(sheet(page)).toBeVisible()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await expect(page.getByLabel(strings.item.name)).toHaveValue('feijão')
   await expect(qty(page)).toHaveValue('3')
   await expect(page.getByLabel(strings.item.unit)).toHaveValue('kg')
@@ -89,7 +89,7 @@ test('S-021 AC4: Apagar asks for confirmation and removes the item', async ({ pa
   await page.getByRole('button', { name: strings.item.confirm }).click()
   await expect(sheet(page)).toHaveCount(0)
   await expect(page.getByRole('listitem')).toHaveCount(0)
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 })
 
 test('S-021 AC5: offline save returns at once and persists after reconnect', async ({
@@ -114,7 +114,7 @@ test('S-021 AC5: offline save returns at once and persists after reconnect', asy
 test('S-021 AC6: /item/xyz leads to the Lista', async ({ page }) => {
   await setupWithItem(page)
   await page.goto('/item/nao-existe')
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await expect(field(page)).toBeVisible()
 })
 
@@ -143,7 +143,7 @@ test('S-043 AC3: category set on the item comes back through autocomplete', asyn
 test('S-043 AC4: free-text add does not ask for a category', async ({ page }) => {
   await setupWithItem(page, 'arroz')
   await expect(page.getByRole('combobox', { name: strings.item.category })).toHaveCount(0)
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await expect(row(page, 'arroz')).toBeVisible()
 })
 

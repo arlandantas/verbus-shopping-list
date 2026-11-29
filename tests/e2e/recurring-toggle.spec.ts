@@ -63,5 +63,5 @@ test('S-108 AC3: Grupo screen go-to-list, categories and toggle persistence', as
   await page.reload()
   await expect(sw(page)).not.toBeChecked()
   await page.getByRole('button', { name: strings.family.goToList }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 })

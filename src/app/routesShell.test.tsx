@@ -1,15 +1,19 @@
 import '@testing-library/jest-dom/vitest'
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useLocation } from 'react-router'
 import { AppRoutes } from '@/app/routes'
+import { LIST_PATH } from '@/app/paths'
 
-const fam = vi.hoisted(() => ({ status: 'none' as string }))
+const fam = vi.hoisted(() => ({ status: 'none' as string, auth: 'signedIn' as string, off: false }))
 vi.mock('@/app/AuthProvider', () => ({
-  useAuth: () => ({ status: 'signedIn', user: { uid: 'u' } }),
+  useAuth: () => ({ status: fam.auth, user: { uid: 'u' } }),
 }))
 vi.mock('@/app/FamilyProvider', () => ({
   FamilyProvider: ({ children }: { children: React.ReactNode }) => children,
-  useFamily: () => ({ status: fam.status, family: null }),
+  useFamily: () => ({
+    status: fam.status,
+    family: fam.off ? { id: 'f', recurringEnabled: false } : null,
+  }),
 }))
 vi.mock('@/data/auth', () => ({}))
 vi.mock('@/data/families', () => ({}))
@@ -23,6 +27,19 @@ vi.mock('@/screens/Categories/CategoriesScreen', () => ({ CategoriesScreen: () =
 vi.mock('@/screens/History/HistoryScreen', () => ({ HistoryScreen: () => null }))
 vi.mock('@/screens/History/CycleScreen', () => ({ CycleScreen: () => null }))
 vi.mock('@/screens/Login/LoginScreen', () => ({ LoginScreen: () => null }))
+vi.mock('@/screens/Landing/LandingScreen', () => ({ LandingScreen: () => null }))
+
+function Where() {
+  return <output data-testid="where">{useLocation().pathname}</output>
+}
+const at = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <AppRoutes />
+      <Where />
+    </MemoryRouter>,
+  )
+const where = () => screen.getByTestId('where').textContent
 
 const nav = () => screen.queryByRole('navigation', { name: 'Principal' })
 
@@ -31,6 +48,7 @@ describe('AppRoutes shell', () => {
     'S-053 AC2: no tabs without a ready family (%s)',
     (path) => {
       fam.status = 'none'
+      fam.auth = 'signedIn'
       render(
         <MemoryRouter initialEntries={[path]}>
           <AppRoutes />
@@ -42,7 +60,8 @@ describe('AppRoutes shell', () => {
 
   it('S-053 AC1: tabs on /grupo and / with a ready family', () => {
     fam.status = 'ready'
-    for (const path of ['/grupo', '/']) {
+    fam.auth = 'signedIn'
+    for (const path of ['/grupo', LIST_PATH]) {
       const { unmount } = render(
         <MemoryRouter initialEntries={[path]}>
           <AppRoutes />
@@ -62,5 +81,47 @@ describe('AppRoutes shell', () => {
     )
     expect(screen.getByText('convite')).toBeInTheDocument()
     expect(nav()).toBeNull()
+  })
+
+  it('S-144 AC1: /lista renders the list with the Lista tab active', () => {
+    fam.status = 'ready'
+    fam.auth = 'signedIn'
+    at('/lista')
+    expect(screen.getByText('lista')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Lista/ })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it.each(['/', '/mercado', '/item/x', '/qualquer', '/despensa'])(
+    'S-144 AC1: %s ends in /lista',
+    (path) => {
+      fam.status = 'ready'
+      fam.auth = 'signedIn'
+      fam.off = path === '/despensa'
+      at(path)
+      fam.off = false
+      expect(where()).toBe('/lista')
+    },
+  )
+
+  it('S-144 AC2: no group -> /lista ends in /grupo; signed out -> /entrar', () => {
+    fam.status = 'none'
+    fam.auth = 'signedIn'
+    const { unmount } = at('/lista')
+    expect(where()).toBe('/grupo')
+    unmount()
+    fam.auth = 'signedOut'
+    at('/lista')
+    expect(where()).toBe('/entrar')
+  })
+
+  it('S-144 AC4: /entrar signed in goes to /lista (ready) or /grupo', () => {
+    fam.auth = 'signedIn'
+    fam.status = 'ready'
+    const { unmount } = at('/entrar')
+    expect(where()).toBe('/lista')
+    unmount()
+    fam.status = 'none'
+    at('/entrar')
+    expect(where()).toBe('/grupo')
   })
 })

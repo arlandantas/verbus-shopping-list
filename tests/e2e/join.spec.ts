@@ -79,7 +79,7 @@ test('S-012 AC2: signed-out B opens the invite, logs in, returns, confirms and j
   await expect(b.getByRole('heading', { name: strings.welcome.steps[0].title })).toBeVisible()
   await skipWelcome(b)
   await b.goto('/boas-vindas') // seen: does not come back
-  await expect(b).toHaveURL(/\/$/)
+  await expect(b).toHaveURL(/\/lista$/)
   await expect(b.getByRole('heading', { name: 'Casa' })).toBeVisible()
   await b.context().close()
 })

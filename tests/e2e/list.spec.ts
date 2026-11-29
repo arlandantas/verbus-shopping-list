@@ -33,7 +33,7 @@ async function setupFamily(page: Page): Promise<string> {
     .getByRole('navigation', { name: strings.nav.label })
     .getByRole('link', { name: strings.nav.list, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   return code
 }
 

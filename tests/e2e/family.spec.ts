@@ -49,7 +49,7 @@ test('S-011 AC2: creating a family shows code and link, then / shows the name', 
     .getByRole('navigation', { name: strings.nav.label })
     .getByRole('link', { name: strings.nav.list, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await expect(page.getByRole('heading', { name: 'Casa' })).toBeVisible()
 })
 

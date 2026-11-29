@@ -25,7 +25,7 @@ async function signUpWithFamily(page: Page) {
     .getByRole('navigation', { name: strings.nav.label })
     .getByRole('link', { name: strings.nav.list, exact: true })
     .click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 }
 
 /** Adds "3 kg feijão" and marks it recurring in the detail screen. */
@@ -36,7 +36,7 @@ async function addRecurring(page: Page) {
   await page.getByRole('button', { name: strings.list.edit('feijão') }).click()
   await page.getByLabel(strings.item.recurring).check()
   await page.getByRole('button', { name: strings.item.save }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
 }
 
 const openPantry = async (page: Page) => {
@@ -51,7 +51,7 @@ async function recurringAtHome(page: Page) {
   await page.getByRole('button', { name: strings.list.edit('feijão') }).click()
   await page.getByRole('button', { name: strings.item.delete }).click()
   await page.getByRole('button', { name: strings.item.confirm }).click()
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/lista$/)
   await openPantry(page)
 }
 

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import { WELCOME_ROUTE } from '../Welcome/welcomeSeen'
 import { clearReturnTo } from '@/app/returnTo'
 import { useFamily } from '@/app/FamilyProvider'
+import { LIST_PATH } from '@/app/paths'
 import {
   AlreadyMember,
   GroupLimitReached,
@@ -120,7 +121,7 @@ export function InviteScreen() {
   return (
     <main className="auth-page">
       {body}
-      <Button variant="tonal" onClick={() => void navigate('/', { replace: true })}>
+      <Button variant="tonal" onClick={() => void navigate(LIST_PATH, { replace: true })}>
         {strings.invite.back}
       </Button>
     </main>

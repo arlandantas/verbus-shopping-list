@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
+import { LIST_PATH } from '@/app/paths'
 import { Button } from '@/components/m3/Button'
 import { Checkbox } from '@/components/m3/Checkbox'
 import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
@@ -42,13 +43,13 @@ export function SuggestScreen() {
     }
   }, [handled, groupId])
 
-  if (handled || skip || !uid || !groupId) return <Navigate to="/" replace />
+  if (handled || skip || !uid || !groupId) return <Navigate to={LIST_PATH} replace />
   if (!snap) return <p className="p-4">{strings.loading}</p>
 
   const t = strings.suggest
   const leave = () => {
     markSuggestHandled(uid, groupId)
-    void navigate('/', { replace: true })
+    void navigate(LIST_PATH, { replace: true })
   }
   const pick = (m: ListModel) => {
     setModelId(m.id)
