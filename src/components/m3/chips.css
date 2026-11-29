@@ -31,3 +31,8 @@
   padding: 0;
   list-style: none;
 }
+.m3-chip[aria-pressed='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: transparent;
+}

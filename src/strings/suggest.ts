@@ -7,4 +7,11 @@ export const suggest = {
   add: (n: number) => (n === 1 ? 'Adicionar 1 item' : `Adicionar ${n} itens`),
   count: (marked: number, total: number) => `${marked}/${total}`,
   markAll: (category: string) => `Marcar todos de ${category}`,
+  modelsLabel: 'Modelo de lista',
+  modelOption: (name: string, n: number) => `${name} (${n})`,
+  models: {
+    essencial: 'Cesta básica',
+    completo: 'Compra do mês',
+    churrasco: 'Para ~10 pessoas',
+  },
 } as const

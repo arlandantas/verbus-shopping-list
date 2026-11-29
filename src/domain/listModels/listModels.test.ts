@@ -1,6 +1,6 @@
 import { toNameKey } from '../nameKey'
 import { churrasco } from './churrasco'
-import { LIST_MODELS, CURRENT_MODEL, MASTER_CATEGORY_NAMES } from '.'
+import { LIST_MODELS, MASTER_CATEGORY_NAMES } from '.'
 import { completo, essencial } from './master'
 
 import { SPEC_COMPLETO, SPEC_ESSENCIAL } from './specFixture'
@@ -10,7 +10,6 @@ const counts = (m: { categories: { items: string[] }[] }) =>
 
 describe('S-131: list models', () => {
   it('AC1: Essencial has the 51 starred items in 13 categories', () => {
-    expect(CURRENT_MODEL).toBe(essencial)
     expect(essencial.categories).toHaveLength(13)
     expect(essencial.categories.map(({ name, items }) => ({ name, items }))).toEqual(SPEC_ESSENCIAL)
     expect(counts(essencial)).toBe(51)

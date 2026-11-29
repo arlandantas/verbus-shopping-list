@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { SuggestScreen } from './SuggestScreen'
-import { CURRENT_MODEL } from '@/domain/listModels'
+import { LIST_MODELS } from '@/domain/listModels'
 import { strings } from '@/strings/pt-BR'
 
 const h = vi.hoisted(() => ({ read: vi.fn(), add: vi.fn() }))
@@ -11,8 +11,9 @@ vi.mock('@/app/AuthProvider', () => ({ useAuth: () => ({ user: { uid: 'u1' } }) 
 vi.mock('@/app/FamilyProvider', () => ({ useFamily: () => ({ family: { id: 'g1' } }) }))
 
 const t = strings.suggest
-const total = CURRENT_MODEL.categories.flatMap((c) => c.items).length
-const first = CURRENT_MODEL.categories[0]!
+const [essencial, completo, churrasco] = LIST_MODELS
+const total = 47 // 51 minus Bebê (3) and Pet (1), which start unchecked
+const first = essencial!.categories[0]!
 
 function renderIt() {
   return render(
@@ -31,7 +32,55 @@ beforeEach(() => {
   h.read.mockReset().mockResolvedValue({ hasItems: false, categories: [] })
 })
 
+const pick = (name: string) =>
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${name} \\(`) }))
+
 describe('SuggestScreen', () => {
+  it('S-133 AC1/AC2: three models, Essencial active; Bebê and Pet start unchecked', async () => {
+    renderIt()
+    await screen.findByRole('button', { name: t.add(47) })
+    for (const m of LIST_MODELS) {
+      const n = m.categories.reduce((a, c) => a + c.items.length, 0)
+      expect(screen.getByRole('button', { name: t.modelOption(m.name, n) })).toBeInTheDocument()
+    }
+    expect(screen.getByRole('button', { name: /^Essencial \(/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(screen.getByRole('button', { name: /^Completo \(/ })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    expect(screen.getByRole('button', { name: /^Bebê/ })).toHaveTextContent(t.count(0, 3))
+    expect(screen.getByRole('button', { name: /^Pet/ })).toHaveTextContent(t.count(0, 1))
+  })
+
+  it('S-133 AC3: Completo has 17 categories, 166 items, and drops earlier edits', async () => {
+    renderIt()
+    await screen.findByRole('button', { name: t.add(47) })
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(first.name) }))
+    fireEvent.click(screen.getByRole('checkbox', { name: first.items[0]! }))
+    pick('Completo')
+    expect(completo!.categories).toHaveLength(17)
+    expect(screen.getByRole('button', { name: t.add(166) })).toBeInTheDocument()
+  })
+
+  it('S-133 AC4: Churrasco has 5 categories, all marked, 34 items', async () => {
+    renderIt()
+    await screen.findByRole('button', { name: t.add(47) })
+    pick('Churrasco')
+    expect(churrasco!.categories).toHaveLength(5)
+    expect(screen.getByRole('button', { name: t.add(34) })).toBeInTheDocument()
+  })
+
+  it('S-133 AC5: marcar todos de Bebê marks its 3 items', async () => {
+    renderIt()
+    await screen.findByRole('button', { name: t.add(47) })
+    fireEvent.click(screen.getByRole('button', { name: /^Bebê/ }))
+    fireEvent.click(screen.getByRole('checkbox', { name: t.markAll('Bebê') }))
+    expect(screen.getByRole('button', { name: t.add(50) })).toBeInTheDocument()
+  })
+
   it('S-111 AC2: all items start marked and the button counts them', async () => {
     renderIt()
     expect(await screen.findByRole('button', { name: t.add(total) })).toBeInTheDocument()

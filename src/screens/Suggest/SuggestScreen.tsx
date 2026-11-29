@@ -6,12 +6,14 @@ import { Button } from '@/components/m3/Button'
 import { Checkbox } from '@/components/m3/Checkbox'
 import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
 import { addSuggestedItems, readGroupSnapshot, type GroupSnapshot } from '@/data/suggested'
-import { CURRENT_MODEL } from '@/domain/listModels'
+import { Chip } from '@/components/m3/Chip'
+import { LIST_MODELS, type ListModel } from '@/domain/listModels'
 import { strings } from '@/strings/pt-BR'
 import { isSuggestHandled, markSuggestHandled } from '../Welcome/welcomeSeen'
 
-const model = CURRENT_MODEL
-const allNames = () => model.categories.flatMap((c) => c.items)
+const initialMarked = (m: ListModel) =>
+  new Set(m.categories.filter((c) => !c.startUnchecked).flatMap((c) => c.items))
+const size = (m: ListModel) => m.categories.reduce((n, c) => n + c.items.length, 0)
 
 /** /sugestao — offered once to who created (or joined an empty) group; skipped when the group already has items (S-111). */
 export function SuggestScreen() {
@@ -23,7 +25,9 @@ export function SuggestScreen() {
   const [handled] = useState(() => !uid || !groupId || isSuggestHandled(uid, groupId))
   const [snap, setSnap] = useState<GroupSnapshot | null>(null)
   const [skip, setSkip] = useState(false)
-  const [marked, setMarked] = useState<Set<string>>(() => new Set(allNames()))
+  const [modelId, setModelId] = useState(LIST_MODELS[0]!.id)
+  const model = LIST_MODELS.find((m) => m.id === modelId)!
+  const [marked, setMarked] = useState<Set<string>>(() => initialMarked(LIST_MODELS[0]!))
   const [open, setOpen] = useState<Set<string>>(() => new Set())
 
   useEffect(() => {
@@ -46,6 +50,11 @@ export function SuggestScreen() {
     markSuggestHandled(uid, groupId)
     void navigate('/', { replace: true })
   }
+  const pick = (m: ListModel) => {
+    setModelId(m.id)
+    setMarked(initialMarked(m))
+    setOpen(new Set())
+  }
   const flip = (set: Set<string>, key: string) => {
     const next = new Set(set)
     if (!next.delete(key)) next.add(key)
@@ -67,6 +76,18 @@ export function SuggestScreen() {
         <h1 className="m-0 text-2xl font-medium">{t.title}</h1>
         <p className="m-0 pt-2">{t.intro}</p>
       </header>
+      <div className="px-4">
+        <ul className="m3-chips" aria-label={t.modelsLabel}>
+          {LIST_MODELS.map((m) => (
+            <li key={m.id}>
+              <Chip aria-pressed={m.id === modelId} onClick={() => pick(m)}>
+                {t.modelOption(m.name, size(m))}
+              </Chip>
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 pt-2 text-sm">{t.models[model.id as keyof typeof t.models]}</p>
+      </div>
       <div className="flex-1">
         {model.categories.map((c) => {
           const count = c.items.filter((i) => marked.has(i)).length
