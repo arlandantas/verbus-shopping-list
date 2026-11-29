@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { Item } from '@/data/converters'
 import { strings } from '@/strings'
-import { ItemForm, parseQuantity } from './ItemForm'
+import { ItemForm } from './ItemForm'
 
 const h = vi.hoisted(() => ({ family: null as { recurringEnabled: boolean } | null }))
 vi.mock('@/app/FamilyProvider', () => ({ useFamily: () => ({ family: h.family }) }))
@@ -50,17 +50,6 @@ describe('S-105 AC2: recurring field follows the group flag', () => {
     h.family = { recurringEnabled: false }
     show()
     expect(screen.queryByLabelText(strings.item.recurring)).not.toBeInTheDocument()
-  })
-})
-
-describe('S-021 AC3: parseQuantity', () => {
-  it('accepts decimal comma and dot within (0, 9999]', () => {
-    expect(parseQuantity('1,5')).toBe(1.5)
-    expect(parseQuantity('2.5')).toBe(2.5)
-    expect(parseQuantity('9999')).toBe(9999)
-  })
-  it('rejects empty, zero, too big and junk', () => {
-    for (const v of ['', '  ', '0', '10000', 'abc', '-1']) expect(parseQuantity(v)).toBeNull()
   })
 })
 

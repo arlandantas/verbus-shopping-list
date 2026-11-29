@@ -8,20 +8,13 @@ import { TagPicker } from '@/components/TagPicker'
 import { MoneyField } from '@/components/m3/MoneyField'
 import { Select } from '@/components/m3/Select'
 import { TextField } from '@/components/m3/TextField'
+import { parseQuantity } from '@/domain/quantity'
 import { formatBRL, parsePriceBRL } from '@/domain/price'
 import type { ItemTag } from '@/domain/tags'
 import { UNITS, type Unit } from '@/domain/units'
 import { strings } from '@/strings'
 
 const MAX_NOTE = 120
-
-/** Accepts "1,5" or "1.5"; returns null unless the value is in (0, 9999]. */
-export function parseQuantity(text: string): number | null {
-  const t = text.trim().replace(',', '.')
-  if (!/^\d+(\.\d+)?$/.test(t)) return null
-  const n = Number(t)
-  return n > 0 && n <= 9999 ? n : null
-}
 
 const unitLabel = (u: Unit) => (u === 'l' ? 'L' : u)
 

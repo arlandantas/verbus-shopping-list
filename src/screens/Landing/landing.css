@@ -280,11 +280,6 @@
   font-weight: 500;
 }
 
-.landing-user__photo {
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .landing-greeting {
   margin: 0 0 8px;
   font-size: 1.125rem;

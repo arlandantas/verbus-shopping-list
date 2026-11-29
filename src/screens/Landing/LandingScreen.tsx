@@ -68,7 +68,6 @@ function PhoneMock(): ReactNode {
 
 export interface LandingUser {
   name?: string
-  photoURL?: string
 }
 
 /** Signed-in browser mode (ADR-0036): greeting + a single "open my list" CTA. */
@@ -97,18 +96,7 @@ export function LandingScreen({ user }: { user?: LandingUser }): ReactNode {
           {t.brand}
         </span>
         {signedIn ? (
-          <span className="landing-user">
-            {user.photoURL && (
-              <img
-                src={user.photoURL}
-                alt=""
-                width={32}
-                height={32}
-                className="landing-user__photo"
-              />
-            )}
-            {user.name}
-          </span>
+          <span className="landing-user">{user.name}</span>
         ) : (
           <Button variant="text" onClick={toLogin}>
             {t.signIn}
