@@ -21,7 +21,7 @@
 - Para quem **cria** o grupo (ou entra em grupo vazio): categorias recolhíveis, itens marcados e editáveis, "marcar todos" por categoria, botões **Começar vazia** e **Adicionar N itens**.
 - Itens entram na lista de hoje pelo fluxo de "adicionar vários" (S-093); as categorias usadas são criadas junto (grupo novo nasce sem categorias).
 - Quem entra em grupo que já tem itens não vê a tela. Vista uma vez por usuário e grupo (também em `localStorage`).
-- O modelo da lista é **dado** (`src/data/suggested.ts`): hoje só "família brasileira"; novos modelos entram sem mexer na tela.
+- Os modelos são **dados** (`src/domain/listModels/`). Três modelos (Essencial, Completo, Churrasco), escolhidos no topo da tela; Bebê e Pet começam desmarcadas: ver `13-list-models.md` (S-131..S-133, ADR-0033).
 
 ## Estado vazio da Lista (S-112)
 Lista sem itens mostra texto curto e o botão **Adicionar primeiro item**, que leva o foco ao campo de adicionar.

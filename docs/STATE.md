@@ -12,6 +12,7 @@ Deploy manual: `pnpm deploy` (hosting) e `pnpm exec firebase deploy --project pr
 ## Próximo passo
 Nada em andamento. O autor vai trazer feedbacks e melhorias; a ordem do que vem a seguir será definida com ele a partir deles.
 Feedback de 2026-11-28 virou S-121..S-128 (landing, hierarquia da lista, campo de item, finalizar compra, preços por grupo, seletor de grupos); ordem a definir com o autor. O designer sugere S-123 primeiro, depois S-124+S-125, S-126 (depende de S-127) e S-128.
+Modelos de lista sugerida (spec 13/14, ADR-0033): S-131 dados (Essencial/Completo da lista-mestre + Churrasco) → S-132 categorias sugeridas da lista-mestre e S-133 seletor de modelo na `/sugestao`. S-134 (ordem por mercado) é só ideia, `blocked` até discussão com o autor. ADR 0032 fica reservada a S-120.
 Fila já existente no backlog (`todo`):
 - S-120 sair/apagar grupo (exige ADR e regras) · S-106 item apagado fora do histórico (regras; decidir marcar x apagar linhas).
 - Pós-MVP, cada uma exige ADR: S-096 progresso, S-097 etiquetas, S-099 i18n pt/en/es, S-113 analytics, S-114 boas-vindas versionadas, E-MCP.

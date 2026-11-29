@@ -144,3 +144,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | todo | S-118 |
 | S-129 | UX | (standby) Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
 | S-130 | UX | Dono remove membro do grupo (regras, confirmação) | todo | S-120 |
+| S-131 | LISTMODELS | Lista-mestre com marca `essencial`: modelos Essencial, Completo e Churrasco (dados; spec 13/14, ADR-0033) | todo | S-111 |
+| S-132 | LISTMODELS | Categorias sugeridas vêm da lista-mestre; `DEFAULT_CATEGORIES` vira legado | todo | S-131 |
+| S-133 | LISTMODELS | Tela de sugestão: escolher Essencial/Completo/Churrasco; Bebê e Pet desmarcadas | todo | S-131 |
+| S-134 | LISTMODELS | (ideia, não construir) Ordem de categorias por mercado ("ordem do meu mercado"); só discussão futura com o autor, sem arquivo de história | blocked | S-133 |

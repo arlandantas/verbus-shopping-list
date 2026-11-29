@@ -35,3 +35,4 @@ Uma decisão por arquivo (`docs/templates/adr.md`). Nunca editar o conteúdo de 
 | [0029](0029-welcome-seen-local.md) | Onde guardar "já viu as boas-vindas" (local por aparelho, S-110) | aceito |
 | [0030](0030-manual-pantry-and-group-rename.md) | Despensa só manual, "Marcar todos como faltando" e renomear grupo (emenda 0013, 0028) | aceito |
 | [0031](0031-firebase-hosting-and-local-ci.md) | Produção no Firebase Hosting e CI só local (amenda 0006, 0026) | aceito |
+| [0033](0033-list-models-master-list.md) | Modelos de lista: lista-mestre com marca `essencial` (emenda 0024) | aceito |
