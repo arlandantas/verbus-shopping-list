@@ -119,7 +119,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-104 | E-UX | Feedback de produção: scroll travado após modal, ordem alfabética, margens das linhas, barra do Android escura (manifest), apagados fora do histórico | done | S-103 |
 | S-105 | E-UX | Recorrência opcional por grupo (toggle na criação + explicação); exige ADR e regras | done | S-104 |
 | S-106 | E-UX | Item apagado não aparece no histórico (marcar/apagar linhas do ciclo; mexe nas regras, ADR) | todo | S-104 |
-| E-ONB | ONB | Épico: primeiro acesso (nome "Não pode faltar", tela do Grupo, apresentação, boas-vindas, itens essenciais) | todo | S-105 |
+| E-ONB | ONB | Épico: primeiro acesso (nome "Não pode faltar", tela do Grupo, apresentação, boas-vindas, itens essenciais) | done | S-105 |
 | S-107 | ONB | "Recorrente" vira "Não pode faltar" nos textos pt-BR (aba segue "Despensa") | done | S-105 |
 | S-108 | ONB | Tela do Grupo: Ir para a lista, membros colapsáveis, Categorias e toggle com a mesma linha visual | done | S-107 |
 | S-109 | ONB | Apresentação curta na landing e em entrar/criar grupo (sem falar em Não pode faltar) | done | S-107 |
@@ -134,3 +134,12 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-118 | UX | Criador renomeia o grupo (regras + convite); ADR-0030 | done | S-108 |
 | S-119 | UX | Landing: novas funcionalidades (colar lista, vários grupos, Despensa) e rodapé "Desenvolvido por Arlan Dantas" | done | S-118 |
 | S-120 | UX | Sair de um grupo; se for o único membro, apagar o grupo; exige ADR e regras | todo | S-118 |
+| S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
+| S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
+| S-127 | UX | Preços/mercado como função ativável por grupo (como a Despensa); exige ADR e regras | todo | S-118 |
+| S-123 | UX | Add-item: campo expandido com sugestões dentro (proposta do designer) | todo | S-104 |
+| S-124 | UX | Lista: hierarquia visual categoria (pai) x item (filho) | todo | S-104 |
+| S-125 | UX | Lista: chip "ocultar no carrinho" discreto + linha de ocultos filha da categoria | todo | S-124 |
+| S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
+| S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | todo | S-118 |
+| S-129 | UX | Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
