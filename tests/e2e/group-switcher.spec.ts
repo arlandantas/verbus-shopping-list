@@ -43,15 +43,27 @@ async function addRecurring(page: Page, name: string) {
 
 const tab = (page: Page, name: string) => page.getByRole('link', { name, exact: true })
 
-test('S-090 AC1/AC3: title opens the group sheet, even with a single group', async ({ page }) => {
+test('S-128 AC1: a single group shows plain title; S-090 AC1: chip opens the sheet with 2+', async ({
+  page,
+  browser,
+}) => {
   await signUpWithGroup(page, 'ana@example.com', 'Casa')
+  await expect(page.getByRole('heading', { name: 'Casa' })).toBeVisible()
+  await expect(page.getByRole('button', { name: strings.groups.switchLabel })).toHaveCount(0)
+
+  const b = await newPage(browser)
+  const other = await signUpWithGroup(b, 'beto@example.com', 'Outra')
+  await page.goto(`/convite/${other}`)
+  await page.getByRole('button', { name: strings.invite.confirm }).click()
+  await skipWelcome(page)
   await page.getByRole('button', { name: strings.groups.switchLabel }).click()
   const sheet = page.getByRole('dialog')
-  await expect(sheet.getByRole('button', { name: 'Casa' })).toHaveAttribute('aria-current', 'true')
+  await expect(sheet.getByRole('button', { name: 'Outra' })).toHaveAttribute('aria-current', 'true')
   await expect(sheet.getByRole('button', { name: strings.groups.createNew })).toBeVisible()
   await expect(sheet.getByRole('button', { name: strings.groups.joinWithCode })).toBeVisible()
   await sheet.getByRole('button', { name: strings.groups.createNew }).click()
   await expect(page).toHaveURL(/\/grupo$/)
+  await b.context().close()
 })
 
 test('S-090 AC2/AC5: switching groups changes Lista, Despensa and Histórico; survives reload', async ({

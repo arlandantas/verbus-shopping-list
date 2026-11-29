@@ -25,6 +25,7 @@ vi.mock('@/data/items', () => ({
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({
     family: { id: 'g2', name: 'Casa' },
+    groups: [{ id: 'g2', name: 'Casa' }],
   }),
 }))
 vi.mock('@/app/AuthProvider', () => ({ useAuth: () => ({ user: { uid: 'u1' } }) }))

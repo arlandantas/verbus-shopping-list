@@ -9,10 +9,13 @@ const addItem = vi.hoisted(() => vi.fn())
 const toggleItemStatus = vi.hoisted(() => vi.fn())
 const setItemStatus = vi.hoisted(() => vi.fn())
 const itemsState = vi.hoisted(() => ({ items: [] as unknown[] }))
+const groupsState = vi.hoisted(() => ({ groups: [{ id: 'f1', name: 'Casa' }] }))
 vi.mock('@/data/items', () => ({ addItem, toggleItemStatus, setItemStatus }))
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({
     family: { id: 'f1', name: 'Casa' },
+    groups: groupsState.groups,
+    setActiveGroup: vi.fn(),
   }),
 }))
 vi.mock('@/app/AuthProvider', () => ({ useAuth: () => ({ user: { uid: 'u1' } }) }))
@@ -305,5 +308,35 @@ describe('S-112: empty list action', () => {
     renderIt()
     fireEvent.click(screen.getByRole('button', { name: strings.list.emptyAction }))
     expect(screen.getByLabelText('campo')).toHaveFocus()
+  })
+})
+
+describe('S-128: group chip in the top bar', () => {
+  const renderList = () =>
+    render(
+      <MemoryRouter>
+        <ListScreen />
+      </MemoryRouter>,
+    )
+  afterEach(() => {
+    groupsState.groups = [{ id: 'f1', name: 'Casa' }]
+  })
+
+  it('AC1: one group renders plain title text, no chip', () => {
+    renderList()
+    expect(screen.getByRole('heading', { level: 1, name: 'Casa' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Trocar de grupo/ })).not.toBeInTheDocument()
+  })
+
+  it('AC1/AC2: 2+ groups render a chip that opens the group sheet', () => {
+    groupsState.groups = [
+      { id: 'f1', name: 'Casa' },
+      { id: 'f2', name: 'Pais' },
+    ]
+    renderList()
+    const chip = screen.getByRole('button', { name: /Trocar de grupo/ })
+    expect(chip).toHaveTextContent('C')
+    fireEvent.click(chip)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 })

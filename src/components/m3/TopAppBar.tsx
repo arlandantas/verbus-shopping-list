@@ -7,9 +7,9 @@ type Props = {
   subtitle?: string
   navigation?: ReactNode
   actions?: ReactNode
-  /** Makes the title a switcher trigger: tapping the titles or the chevron calls this. */
+  /** Turns the title into a tonal chip (avatar + chevron) that calls this; omit for plain text. */
   onTitleClick?: () => void
-  /** Accessible name of the chevron button (required with onTitleClick). */
+  /** Accessible label of the chip (required with onTitleClick). */
   titleLabel?: string
 }
 
@@ -24,28 +24,32 @@ export function TopAppBar({
   return (
     <header className="m3-top-bar">
       {navigation}
-      <div
-        className={`m3-top-bar__titles${onTitleClick ? ' m3-top-bar__titles--tap' : ''}`}
-        onClick={onTitleClick}
-      >
-        <h1 className="m3-top-bar__title">{title}</h1>
+      <div className="m3-top-bar__titles">
+        <h1 className="m3-top-bar__title">
+          {onTitleClick ? (
+            <button
+              type="button"
+              className="m3-top-bar__chip"
+              aria-haspopup="dialog"
+              onClick={onTitleClick}
+            >
+              <span className="m3-top-bar__avatar" aria-hidden="true">
+                {title.trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="m3-top-bar__chip-name">{title}</span>
+              <span className="sr-only">{titleLabel}</span>
+              <Icon name="expand_more" />
+            </button>
+          ) : (
+            title
+          )}
+        </h1>
         {subtitle && (
           <p className="m3-top-bar__subtitle" aria-live="polite">
             {subtitle}
           </p>
         )}
       </div>
-      {onTitleClick && (
-        <button
-          type="button"
-          className="m3-top-bar__switch"
-          aria-label={titleLabel}
-          aria-haspopup="dialog"
-          onClick={onTitleClick}
-        >
-          <Icon name="expand_more" />
-        </button>
-      )}
       {actions && <div className="m3-top-bar__actions">{actions}</div>}
     </header>
   )

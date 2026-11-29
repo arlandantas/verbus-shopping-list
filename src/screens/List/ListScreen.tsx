@@ -30,7 +30,7 @@ const isStrings = (v: unknown): v is string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string')
 
 export function ListScreen() {
-  const { family } = useFamily()
+  const { family, groups } = useFamily()
   const familyId = family?.id ?? ''
   const items = useItems(familyId)
   const catalog = useCatalog(familyId)
@@ -94,7 +94,7 @@ export function ListScreen() {
       <TopAppBar
         title={family.name}
         titleLabel={strings.groups.switchLabel}
-        onTitleClick={() => setSwitching(true)}
+        onTitleClick={groups.length > 1 ? () => setSwitching(true) : undefined}
         subtitle={list.length > 0 ? strings.market.counter(done, list.length) : undefined}
         actions={
           done > 0 ? (
