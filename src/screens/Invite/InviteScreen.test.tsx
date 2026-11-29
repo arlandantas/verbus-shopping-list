@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom/vitest'
 import { render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { InviteScreen } from './InviteScreen'
+import { LIST_PATH } from '@/app/paths'
 import { strings } from '@/strings/pt-BR'
 
 let online = false
@@ -94,5 +95,18 @@ describe('InviteScreen errors (S-091)', () => {
     await confirmWith(new GroupLimitReached())
     expect(await screen.findByRole('alert')).toHaveTextContent(strings.invite.groupLimit)
     expect(setActiveGroup).not.toHaveBeenCalled()
+  })
+  it('S-144 AC3: Voltar navigates to the list', async () => {
+    render(
+      <MemoryRouter initialEntries={['/convite/ABCD2345']}>
+        <Routes>
+          <Route path="/convite/:code" element={<InviteScreen />} />
+          <Route path={LIST_PATH} element={<p>lista page</p>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    const back = await waitFor(() => screen.getByRole('button', { name: strings.invite.back }))
+    back.click()
+    expect(await screen.findByText('lista page')).toBeInTheDocument()
   })
 })
