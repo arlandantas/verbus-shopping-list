@@ -11,3 +11,12 @@ test('S-109 AC2: landing primary action stays above the fold at 375x667', async 
   const box = await btn.boundingBox()
   expect(box!.y + box!.height).toBeLessThanOrEqual(667)
 })
+
+test('S-121 AC1: footer invite CTA brings the invite form into view', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: strings.landing.haveInvite }).last().click()
+  const field = page.getByLabel(strings.landing.inviteLabel)
+  await expect(field).toBeVisible()
+  await expect(field).toBeFocused()
+  await expect(field).toBeInViewport()
+})

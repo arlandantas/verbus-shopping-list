@@ -14,7 +14,6 @@ export const strings = {
   update: {
     available: 'Nova versão disponível',
     action: 'Atualizar',
-    offlineReady: 'Pronto para usar sem internet',
   },
   overlay: { close: 'Fechar', cancel: 'Cancelar', confirm: 'Confirmar' },
   loadError: 'Não foi possível carregar seu grupo. Verifique a conexão.',

@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Button } from '@/components/m3/Button'
 import { InstallHint } from '@/components/InstallHint'
@@ -68,7 +68,17 @@ function PhoneMock(): ReactNode {
 export function LandingScreen(): ReactNode {
   const navigate = useNavigate()
   const [inviteOpen, setInviteOpen] = useState(false)
+  const [revealTick, setRevealTick] = useState(0)
+  const panelRef = useRef<HTMLDivElement>(null)
   const toLogin = () => navigate('/entrar')
+
+  // Footer CTA: open the form and bring it into view (it lives in the hero, far above).
+  useEffect(() => {
+    if (revealTick === 0) return
+    const panel = panelRef.current
+    panel?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+    panel?.querySelector('input')?.focus({ preventScroll: true })
+  }, [revealTick])
 
   return (
     <div className="landing">
@@ -100,7 +110,9 @@ export function LandingScreen(): ReactNode {
                 {t.haveInvite}
               </Button>
             </div>
-            <div id="landing-invite-panel">{inviteOpen && <InviteForm />}</div>
+            <div id="landing-invite-panel" ref={panelRef}>
+              {inviteOpen && <InviteForm />}
+            </div>
             <p className="landing-note">{t.heroNote}</p>
           </div>
           <PhoneMock />
@@ -144,7 +156,13 @@ export function LandingScreen(): ReactNode {
             <Button icon="add" onClick={toLogin}>
               {t.createAccount}
             </Button>
-            <Button variant="outlined" onClick={() => setInviteOpen(true)}>
+            <Button
+              variant="outlined"
+              onClick={() => {
+                setInviteOpen(true)
+                setRevealTick((n) => n + 1)
+              }}
+            >
               {t.haveInvite}
             </Button>
           </div>

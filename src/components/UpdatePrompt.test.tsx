@@ -41,14 +41,11 @@ describe('S-083: UpdatePrompt', () => {
     vi.useRealTimers()
   })
 
-  it('AC3: offlineReady shows message once and clears itself', () => {
-    vi.useFakeTimers()
+  it('S-121 AC2: offlineReady no longer shows any toast', () => {
     hook.offlineReady = true
-    render(<UpdatePrompt />)
-    expect(screen.getByText('Pronto para usar sem internet')).toBeInTheDocument()
-    vi.advanceTimersByTime(4000)
-    expect(hook.setOffline).toHaveBeenCalledWith(false)
-    vi.useRealTimers()
+    const { container } = render(<UpdatePrompt />)
+    expect(container).toBeEmptyDOMElement()
+    expect(screen.queryByText('Pronto para usar sem internet')).toBeNull()
   })
 
   it('AC5: sits above the add bar via --snackbar-offset', () => {

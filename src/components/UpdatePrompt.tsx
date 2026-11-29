@@ -7,14 +7,13 @@ import { strings } from '@/strings/pt-BR'
 export function UpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
-    offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_url, registration) {
       if (registration) startUpdateChecks(registration)
     },
   })
-  if (!needRefresh && !offlineReady) return null
+  if (!needRefresh) return null
   // Same stacking as other notices: above the bottom inset and the add bar.
   return (
     <div
@@ -23,17 +22,13 @@ export function UpdatePrompt() {
           'calc(var(--app-bottom-inset, 0px) + var(--add-bar-zone, 0px))',
       }}
     >
-      {needRefresh ? (
-        <Snackbar
-          message={strings.update.available}
-          actionLabel={strings.update.action}
-          onAction={() => void updateServiceWorker(true)}
-          onDismiss={() => setNeedRefresh(false)}
-          duration={15000}
-        />
-      ) : (
-        <Snackbar message={strings.update.offlineReady} onDismiss={() => setOfflineReady(false)} />
-      )}
+      <Snackbar
+        message={strings.update.available}
+        actionLabel={strings.update.action}
+        onAction={() => void updateServiceWorker(true)}
+        onDismiss={() => setNeedRefresh(false)}
+        duration={15000}
+      />
     </div>
   )
 }

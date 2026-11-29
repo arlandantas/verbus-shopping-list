@@ -86,4 +86,11 @@ describe('LandingScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.inviteContinue }))
     expect(screen.getByText(t.inviteInvalid)).toBeInTheDocument()
   })
+
+  it('S-121 AC1: footer invite CTA opens the same form and focuses its field', () => {
+    setup()
+    const buttons = screen.getAllByRole('button', { name: t.haveInvite })
+    fireEvent.click(buttons[buttons.length - 1])
+    expect(screen.getByLabelText(t.inviteLabel)).toHaveFocus()
+  })
 })
