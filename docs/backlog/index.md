@@ -142,8 +142,8 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-139 | UX | Regras: chave `pricesEnabled` no grupo (criar + alternar; suíte adversarial; ADR-0034) | done | S-118 |
 | S-140 | UX | Dados e switches: `pricesEnabled` no conversor, criar grupo e tela do Grupo | done | S-139 |
 | S-141 | UX | Desligado: sem valor no item, na lista e na edição do histórico (histórico segue mostrando) | done | S-140 |
-| S-142 | UX | Desligado: Finalizar compra sem Mercado nem valores; grava sem preço | todo | S-140 |
-| S-127 | UX | Guarda-chuva: preços/mercado ativáveis por grupo (ADR-0034); feita por S-139..S-142, marcar `done` com a última | todo | S-141, S-142 |
+| S-142 | UX | Desligado: Finalizar compra sem Mercado nem valores; grava sem preço | done | S-140 |
+| S-127 | UX | Guarda-chuva: preços/mercado ativáveis por grupo (ADR-0034); feita por S-139..S-142, marcar `done` com a última | done | S-141, S-142 |
 | S-123 | UX | Add-item: campo expandido com sugestões dentro (proposta do designer) | done | S-104 |
 | S-124 | UX | Lista: hierarquia visual categoria (pai) x item (filho) | done | S-104 |
 | S-125 | UX | Lista: chip "ocultar no carrinho" discreto + linha de ocultos filha da categoria | done | S-124 |
