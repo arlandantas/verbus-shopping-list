@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router'
 import { useFamily } from '@/app/FamilyProvider'
 import { BackButton } from '@/components/BackButton'
 import { Button } from '@/components/m3/Button'
+import { Checkbox } from '@/components/m3/Checkbox'
 import { Chip } from '@/components/m3/Chip'
 import { Icon } from '@/components/m3/Icon'
 import { ListItem } from '@/components/m3/ListItem'
@@ -29,7 +30,10 @@ export function CheckoutScreen() {
   const navigate = useNavigate()
   const [edits, setEdits] = useState<Record<string, string>>({})
   const [market, setMarket] = useState('')
-  const pricesOn = family?.pricesEnabled !== false
+  const [withLines, setWithLines] = useState(false)
+  const [picked, setPicked] = useState(false)
+  const groupPrices = family?.pricesEnabled !== false
+  const pricesOn = groupPrices && withLines
   if (!family || !items) return null
 
   const bought = items.filter((i) => i.status === 'bought')
@@ -39,19 +43,27 @@ export function CheckoutScreen() {
   const parsed = bought.map((i) => parsePriceBRL(text(i.id, i.priceCents)))
   const allValid = !pricesOn || parsed.every((p) => p.ok)
   const total = parsed.reduce((sum, p) => sum + (p.ok ? (p.cents ?? 0) : 0), 0)
-  const markets = knownMarkets(purchases ?? [])
+  const typed = market.trim().toLowerCase()
+  const known = knownMarkets(purchases ?? [])
+  const markets = picked
+    ? known.filter((m) => m === market)
+    : known.filter((m) => m.toLowerCase().includes(typed)).slice(0, 3)
+  const pick = (m: string) => {
+    setMarket(m)
+    setPicked(true)
+  }
 
   const onFinish = () => {
     checkout(
       familyId,
       bought.map((i, n) => {
         const p = parsed[n]!
-        return { ...i, priceCents: p.ok ? p.cents : i.priceCents }
+        return { ...i, priceCents: pricesOn ? (p.ok ? p.cents : i.priceCents) : null }
       }),
       {
         market: market.trim() || null,
         categories: categories ?? [],
-        ...(pricesOn ? {} : { withPrices: false }),
+        ...(groupPrices ? {} : { withPrices: false }),
       },
     )
     void navigate('/', { replace: true })
@@ -62,24 +74,41 @@ export function CheckoutScreen() {
       <TopAppBar title={strings.checkout.title} navigation={<BackButton to="/" />} />
       <div className="checkout__body">
         <p className="checkout__summary">{strings.checkout.summary(bought.length)}</p>
-        {pricesOn && (
+        {groupPrices && (
           <TextField
             label={strings.checkout.marketLabel}
             helper={strings.checkout.marketHelper}
             prefix={<Icon name="storefront" />}
             value={market}
             maxLength={60}
-            onChange={(e) => setMarket(e.target.value)}
+            onChange={(e) => {
+              setMarket(e.target.value)
+              setPicked(false)
+            }}
           />
         )}
-        {pricesOn && markets.length > 0 && (
+        {groupPrices && (markets.length > 0 || (typed && !picked)) && (
           <ul className="m3-chips" aria-label={strings.checkout.marketSuggestions}>
             {markets.map((m) => (
               <li key={m}>
-                <Chip onClick={() => setMarket(m)}>{m}</Chip>
+                <Chip onClick={() => pick(m)}>{m}</Chip>
               </li>
             ))}
+            {markets.length === 0 && !picked && (
+              <li>
+                <Chip onClick={() => pick(market.trim())}>
+                  {strings.checkout.useMarket(market.trim())}
+                </Chip>
+              </li>
+            )}
           </ul>
+        )}
+        {groupPrices && (
+          <Checkbox
+            label={strings.checkout.informPrices}
+            checked={withLines}
+            onChange={(e) => setWithLines(e.target.checked)}
+          />
         )}
       </div>
       <ul className="checkout__lines">

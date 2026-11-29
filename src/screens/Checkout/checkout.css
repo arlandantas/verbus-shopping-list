@@ -27,6 +27,20 @@
   padding: 0;
   list-style: none;
 }
+.checkout__lines {
+  animation: checkout-expand 200ms ease-out;
+}
+@keyframes checkout-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkout__lines {
+    animation: none;
+  }
+}
 .checkout__money {
   width: 10rem;
   padding-block: 4px;
@@ -36,6 +50,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 8px 16px;
+  position: sticky;
+  bottom: 0;
+  background: var(--md-sys-color-surface);
 }
 .checkout__footer .m3-btn {
   width: 100%;

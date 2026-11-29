@@ -75,6 +75,7 @@ test('S-090 AC2/AC5: switching groups changes Lista, Despensa and Histórico; su
   await page.getByRole('checkbox', { name: /arroz/ }).click()
   await expect(page.getByRole('checkbox', { name: /arroz/ })).toBeChecked()
   await page.getByRole('link', { name: strings.checkout.link }).click()
+  await page.getByLabel(strings.checkout.informPrices).check()
   await page.getByLabel(strings.checkout.priceFor('arroz')).fill('5,00')
   await page.getByLabel(strings.checkout.marketLabel).fill('Atacadão')
   await page.getByRole('button', { name: strings.checkout.finish, exact: true }).click()

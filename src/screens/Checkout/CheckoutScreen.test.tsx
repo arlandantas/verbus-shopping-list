@@ -33,8 +33,8 @@ const item = (
   priceCents: number | null = null,
 ): Item => ({ id, name, nameKey: name, status, priceCents, categoryId: 'c1' }) as unknown as Item
 
-const renderIt = () =>
-  render(
+const renderIt = (prices = true) => {
+  const r = render(
     <MemoryRouter initialEntries={['/finalizar']}>
       <Routes>
         <Route path="/" element={<p>home</p>} />
@@ -42,6 +42,9 @@ const renderIt = () =>
       </Routes>
     </MemoryRouter>,
   )
+  if (prices) fireEvent.click(screen.getByLabelText(strings.checkout.informPrices))
+  return r
+}
 
 beforeEach(() => {
   h.checkout.mockReset()
@@ -131,9 +134,39 @@ describe('S-046 AC2: checkout screen', () => {
     expect(h.checkout.mock.calls[0]![2].market).toBeNull()
   })
 
+  it('S-126 AC1: checkbox is off by default, no price lines; finish saves null prices', () => {
+    h.state.items = [item('a', 'arroz', 'bought', 900)]
+    render(
+      <MemoryRouter initialEntries={['/finalizar']}>
+        <Routes>
+          <Route path="/" element={<p>home</p>} />
+          <Route path="/finalizar" element={<CheckoutScreen />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(screen.getByLabelText(strings.checkout.informPrices)).not.toBeChecked()
+    expect(screen.queryByLabelText(strings.checkout.priceFor('arroz'))).toBeNull()
+    expect(screen.queryByText(/^Total:/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: strings.checkout.finish }))
+    expect(h.checkout.mock.calls[0]![1][0].priceCents).toBeNull()
+    expect(screen.getByText('home')).toBeInTheDocument()
+  })
+
+  it('S-126 AC2: at most 3 market chips, filtered by typing, fallback chip', () => {
+    renderIt()
+    expect(screen.getAllByRole('button', { name: /Atacadão|Feira/ })).toHaveLength(2)
+    const market = screen.getByLabelText(strings.checkout.marketLabel)
+    fireEvent.change(market, { target: { value: 'fei' } })
+    expect(screen.queryByRole('button', { name: 'Atacadão' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Feira' }))
+    expect(market).toHaveValue('Feira')
+    fireEvent.change(market, { target: { value: 'Xyz' } })
+    expect(screen.getByRole('button', { name: strings.checkout.useMarket('Xyz') })).toBeVisible()
+  })
+
   it('redirects home when nothing is bought', () => {
     h.state.items = [item('c', 'pão', 'pending')]
-    renderIt()
+    renderIt(false)
     expect(screen.getByText('home')).toBeInTheDocument()
     expect(h.checkout).not.toHaveBeenCalled()
   })

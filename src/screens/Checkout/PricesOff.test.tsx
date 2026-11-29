@@ -39,6 +39,7 @@ describe('S-142 AC1: prices off', () => {
         </Routes>
       </MemoryRouter>,
     )
+    expect(screen.queryByLabelText(strings.checkout.informPrices)).toBeNull()
     expect(screen.queryByLabelText(strings.checkout.marketLabel)).toBeNull()
     expect(screen.queryByRole('button', { name: 'Feira' })).toBeNull()
     expect(screen.queryByLabelText(strings.checkout.priceFor('arroz'))).toBeNull()

@@ -1,3 +1,4 @@
+import { checkoutExtra } from './checkout.ts'
 import { landing } from './landing.ts'
 import { leave } from './leave.ts'
 import { prices } from './prices.ts'
@@ -163,6 +164,7 @@ export const strings = {
     hiddenRow: (n: number) => `${n} ${n === 1 ? 'item' : 'itens'} no carrinho · mostrar`,
   },
   checkout: {
+    ...checkoutExtra,
     link: 'Finalizar compra',
     title: 'Finalizar compra',
     summary: (n: number) => (n === 1 ? '1 item no carrinho' : `${n} itens no carrinho`),
