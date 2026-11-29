@@ -6,11 +6,8 @@ import { strings } from '@/strings/pt-BR'
 import { EditItemSheet } from './EditItemSheet'
 
 vi.mock('@/app/FamilyProvider', () => ({ useFamily: () => ({ family: null }) }))
-const h = vi.hoisted(() => ({ lines: null as unknown }))
-vi.mock('@/hooks/useHistory', () => ({ useCycleLines: () => h.lines }))
 vi.mock('@/data/items', () => ({ updateItemDetails: vi.fn(), deleteItem: vi.fn() }))
 beforeEach(() => {
-  h.lines = null
   vi.mocked(updateItemDetails).mockClear()
   vi.mocked(deleteItem).mockClear()
 })
@@ -140,41 +137,7 @@ describe('S-057 AC5: Apagar asks for confirmation', () => {
         { name: strings.item.confirm },
       ),
     )
-    expect(deleteItem).toHaveBeenCalledWith('f1', 'i1', [])
+    expect(deleteItem).toHaveBeenCalledWith('f1', 'i1')
     expect(onClose).toHaveBeenCalled()
-  })
-})
-
-describe('S-106: deleting a bought item also hides its lines', () => {
-  const confirmDelete = (name: string) => {
-    fireEvent.click(screen.getByRole('button', { name: strings.item.delete }))
-    fireEvent.click(
-      within(screen.getByRole('dialog', { name: strings.item.confirmDelete(name) })).getByRole(
-        'button',
-        { name: strings.item.confirm },
-      ),
-    )
-  }
-  const lines = [
-    { id: 'L1', nameKey: 'feijao', removed: false },
-    { id: 'L2', nameKey: 'arroz', removed: false },
-  ]
-  it('passes the ids of this cycle lines with the same nameKey', () => {
-    h.lines = lines
-    open({ status: 'bought' })
-    confirmDelete('feijão')
-    expect(deleteItem).toHaveBeenCalledWith('f1', 'i1', ['L1'])
-  })
-  it('pending item touches no line', () => {
-    h.lines = lines
-    open({ status: 'pending' })
-    confirmDelete('feijão')
-    expect(deleteItem).toHaveBeenCalledWith('f1', 'i1', [])
-  })
-  it('lines not loaded yet: still deletes', () => {
-    h.lines = null
-    open({ status: 'bought' })
-    confirmDelete('feijão')
-    expect(deleteItem).toHaveBeenCalledWith('f1', 'i1', [])
   })
 })

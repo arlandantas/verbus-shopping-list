@@ -105,15 +105,3 @@ export function groupByPurchase<
   if (orphans.length > 0) groups.push(build(null, {}, orphans))
   return groups
 }
-
-/**
- * Ids of the lines (already limited to the current cycle) a deleted item hides (ADR-0035): only
- * items that were in the cart (`bought`); a pending item never reached the history.
- */
-export function lineIdsToRemove(
-  item: { status: string; nameKey: string },
-  lines: readonly { id: string; nameKey: string; removed?: boolean }[],
-): string[] {
-  if (item.status !== 'bought') return []
-  return lines.filter((l) => l.nameKey === item.nameKey && !l.removed).map((l) => l.id)
-}

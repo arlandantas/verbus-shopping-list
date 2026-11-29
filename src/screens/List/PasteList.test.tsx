@@ -16,7 +16,6 @@ import { ListScreen } from './ListScreen'
 
 const addItems = vi.hoisted(() => vi.fn())
 const itemsState = vi.hoisted(() => ({ items: [] as unknown[] }))
-vi.mock('@/hooks/useHistory', () => ({ useCycleLines: () => null }))
 vi.mock('@/data/items', () => ({
   addItem: vi.fn(),
   addItems,

@@ -1,10 +1,4 @@
-import {
-  cycleTotalCents,
-  cyclesFrom,
-  groupByPurchase,
-  knownMarkets,
-  lineIdsToRemove,
-} from '@/domain/history'
+import { cycleTotalCents, cyclesFrom, groupByPurchase, knownMarkets } from '@/domain/history'
 
 const p = (cycle: string, at: string, market: string | null, totalCents: number | null, n = 1) => ({
   id: `${cycle}-${at}`,
@@ -104,15 +98,5 @@ describe('S-106: removed lines', () => {
   })
   it('cycleTotalCents still counts removed lines', () => {
     expect(cycleTotalCents([r('1', 'a', 500, true), r('2', 'a', 250)])).toBe(750)
-  })
-  it('lineIdsToRemove: only bought items, same nameKey, not yet removed', () => {
-    const lines = [
-      { ...r('1', 'a', 1), nameKey: 'leite' },
-      { ...r('2', 'a', 1, true), nameKey: 'leite' },
-      { ...r('3', 'a', 1), nameKey: 'arroz' },
-    ]
-    expect(lineIdsToRemove({ status: 'bought', nameKey: 'leite' }, lines)).toEqual(['1'])
-    expect(lineIdsToRemove({ status: 'pending', nameKey: 'leite' }, lines)).toEqual([])
-    expect(lineIdsToRemove({ status: 'bought', nameKey: 'ovo' }, lines)).toEqual([])
   })
 })

@@ -18,6 +18,14 @@ beforeEach(async () => {
   await env.clearFirestore()
   await seed(env, {
     'families/F1': { name: 'Casa', members: ['alice'], ownerId: 'alice', createdAt: new Date() },
+    'families/Z': {
+      name: 'Velha',
+      members: [],
+      ownerId: 'alice',
+      archived: true,
+      createdAt: new Date(),
+    },
+    'families/Z/purchaseLines/L0': { ...(await newPurchaseLine()), purchasedAt: new Date() },
     'families/F2': { name: 'Outra', members: ['bob'], ownerId: 'bob', createdAt: new Date() },
     'families/F1/items/I1': { name: 'Leite' },
     'families/F1/purchaseLines/L0': { ...(await newPurchaseLine()), purchasedAt: new Date() },
@@ -77,5 +85,16 @@ describe('S-106: member marks a line removed', () => {
 
   it('denies other family member and non-member', async () => {
     for (const uid of ['bob', 'eve']) await assertFails(updateDoc(line(uid), { removed: true }))
+  })
+
+  it('denies an archived group (no members) and unauthenticated callers', async () => {
+    await assertFails(
+      updateDoc(doc(asUser(env, 'alice'), 'families/Z/purchaseLines/L0'), { removed: true }),
+    )
+    await assertFails(
+      updateDoc(doc(env.unauthenticatedContext().firestore(), 'families/F1/purchaseLines/L0'), {
+        removed: true,
+      }),
+    )
   })
 })
