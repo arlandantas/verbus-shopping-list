@@ -118,7 +118,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-103 | E-UX | Layout mobile: último item e botão do Grupo atrás das barras, margens laterais, Quantidade/Unidade lado a lado, rótulo Observação, ícone mais forte | done | S-102 |
 | S-104 | E-UX | Feedback de produção: scroll travado após modal, ordem alfabética, margens das linhas, barra do Android escura (manifest), apagados fora do histórico | done | S-103 |
 | S-105 | E-UX | Recorrência opcional por grupo (toggle na criação + explicação); exige ADR e regras | done | S-104 |
-| S-106 | E-UX | Item apagado não aparece no histórico (marcar/apagar linhas do ciclo; mexe nas regras, ADR) | todo | S-104 |
+| S-106 | E-UX | Item apagado não aparece no histórico (marcar/apagar linhas do ciclo; mexe nas regras, ADR) | done | S-104 |
 | E-ONB | ONB | Épico: primeiro acesso (nome "Não pode faltar", tela do Grupo, apresentação, boas-vindas, itens essenciais) | done | S-105 |
 | S-107 | ONB | "Recorrente" vira "Não pode faltar" nos textos pt-BR (aba segue "Despensa") | done | S-105 |
 | S-108 | ONB | Tela do Grupo: Ir para a lista, membros colapsáveis, Categorias e toggle com a mesma linha visual | done | S-107 |
@@ -156,3 +156,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-133 | LISTMODELS | Tela de sugestão: escolher Essencial/Completo/Churrasco; Bebê e Pet desmarcadas | done | S-131 |
 | S-134 | LISTMODELS | (ideia, não construir) Ordem de categorias por mercado ("ordem do meu mercado"); só discussão futura com o autor, sem arquivo de história | blocked | S-133 |
 | S-135 | UX | Sugestão: botões Adicionar/Começar vazia escondidos atrás da barra de abas (achado na validação da onda 1) | done | S-133 |
+| S-143 | UX | Histórico: remover uma linha de compra já finalizada (ação por linha; usa `removed` da S-106, totais mantêm valor; muda a spec 50 "Não há apagar linha") | blocked | S-106 |
