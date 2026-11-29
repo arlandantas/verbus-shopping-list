@@ -6,14 +6,18 @@ import { strings } from '@/strings/pt-BR'
 import { CycleScreen } from './CycleScreen'
 
 const formatBRL = (c: number) => brl(c).replace(/\s/g, ' ')
-const h = vi.hoisted(() => ({ update: vi.fn() }))
+const h = vi.hoisted(() => ({ update: vi.fn(), legacy: false }))
 vi.mock('@/data/items', () => ({ addItem: vi.fn() }))
 vi.mock('@/data/history', () => ({ updatePurchaseLine: h.update }))
 vi.mock('@/screens/List/useItems', () => ({ useItems: () => [] }))
 vi.mock('@/screens/List/useCatalog', () => ({ useCatalog: () => [] }))
 vi.mock('@/hooks/useCategories', () => ({ useCategories: () => [] }))
 vi.mock('@/app/FamilyProvider', () => ({
-  useFamily: () => ({ family: { id: 'f1', name: 'Casa', pricesEnabled: false } }),
+  useFamily: () => ({
+    family: h.legacy
+      ? { id: 'f1', name: 'Casa' }
+      : { id: 'f1', name: 'Casa', pricesEnabled: false },
+  }),
 }))
 const arroz = {
   id: 'arroz',
@@ -53,6 +57,7 @@ const renderIt = () =>
 beforeEach(() => {
   localStorage.clear()
   h.update.mockReset()
+  h.legacy = false
 })
 
 describe('S-141 AC4: stored values stay visible with prices off', () => {
@@ -83,5 +88,15 @@ describe('S-141 AC3: edit line sheet without price', () => {
     fireEvent.change(s.getByLabelText(strings.item.quantity), { target: { value: '2' } })
     fireEvent.click(s.getByRole('button', { name: strings.item.save }))
     expect(h.update).toHaveBeenCalledWith('f1', arroz, { quantity: 2 }, [arroz])
+  })
+})
+
+describe('S-141: legacy group without pricesEnabled', () => {
+  it('edit sheet still shows the price field', () => {
+    h.legacy = true
+    localStorage.setItem('verbus.ui.historyGroup', 'purchase')
+    renderIt()
+    fireEvent.click(screen.getByRole('button', { name: strings.history.editFor('arroz') }))
+    expect(screen.getByLabelText(strings.item.price)).toBeInTheDocument()
   })
 })

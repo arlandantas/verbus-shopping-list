@@ -5,9 +5,9 @@ import { strings } from '@/strings/pt-BR'
 import { ItemRow } from '@/screens/List/ItemRow'
 import { ItemForm } from './ItemForm'
 
-const h = vi.hoisted(() => ({ on: false }))
+const h = vi.hoisted(() => ({ on: false as boolean | undefined }))
 vi.mock('@/app/FamilyProvider', () => ({
-  useFamily: () => ({ family: { pricesEnabled: h.on } }),
+  useFamily: () => ({ family: h.on === undefined ? {} : { pricesEnabled: h.on } }),
 }))
 
 const item: Item = {
@@ -46,6 +46,11 @@ describe('S-141 AC1: Editar item', () => {
     form()
     expect(screen.getByLabelText(strings.item.price)).toBeInTheDocument()
   })
+  it('shows it for a legacy group without the key', () => {
+    h.on = undefined
+    form()
+    expect(screen.getByLabelText(strings.item.price)).toBeInTheDocument()
+  })
   it('hides it when off and saving leaves priceCents alone', () => {
     h.on = false
     const onSave = form()
@@ -61,6 +66,11 @@ describe('S-141 AC2: list row price', () => {
     render(<ItemRow item={item} onToggle={vi.fn()} onEdit={vi.fn()} names={null} uid={undefined} />)
   it('shows the noted price when on', () => {
     h.on = true
+    row()
+    expect(screen.getByText(/12,90/)).toBeInTheDocument()
+  })
+  it('shows it for a legacy group without the key', () => {
+    h.on = undefined
     row()
     expect(screen.getByText(/12,90/)).toBeInTheDocument()
   })
