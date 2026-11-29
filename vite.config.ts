@@ -8,8 +8,9 @@ import { resolve } from 'node:path'
 import { loadEnv, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { cspPlugin } from './vite/csp'
+import { AUTH_PORT } from './tests/support/ports.ts'
 
-/** Dev-server hint: warns when emulator mode is on but the Auth emulator (9099) is unreachable. */
+/** Dev-server hint: warns when emulator mode is on but the Auth emulator (firebase.json) is unreachable. */
 function emulatorWarning(): Plugin {
   return {
     name: 'warn-missing-auth-emulator',
@@ -17,11 +18,11 @@ function emulatorWarning(): Plugin {
     configResolved(config) {
       const env = loadEnv(config.mode, process.cwd(), 'VITE_')
       if (env.VITE_USE_EMULATOR !== 'true' || process.env.VITEST) return
-      const sock = net.connect({ port: 9099, host: '127.0.0.1' })
+      const sock = net.connect({ port: AUTH_PORT, host: '127.0.0.1' })
       sock.once('connect', () => sock.destroy())
       sock.once('error', () =>
         config.logger.warn(
-          '[verbus] VITE_USE_EMULATOR=true but the Auth emulator (localhost:9099) is not running; login will fail. Use `pnpm dev:local`.',
+          '[verbus] VITE_USE_EMULATOR=true but the Auth emulator (localhost:${AUTH_PORT}) is not running; login will fail. Use `pnpm dev:local`.',
         ),
       )
     },

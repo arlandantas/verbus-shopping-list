@@ -14,6 +14,7 @@ import { db } from '@/data/firebase'
 import { addItem, setItemStatus } from '@/data/items'
 import { clearFirestore, logout } from './support'
 import { flush, setup } from './itemsSupport'
+import { AUTH_URL, FIRESTORE_PORT, HOST } from '../support/ports.ts'
 
 beforeEach(async () => {
   await logout()
@@ -29,9 +30,9 @@ describe('S-030 AC5: concurrent offline writes converge, last to reach the serve
     // Second client: separate app instance, same account, own connection to the emulators.
     const appB = initializeApp({ apiKey: 'demo-api-key', projectId: 'demo-verbus' }, 'client-b')
     const authB = getAuth(appB)
-    connectAuthEmulator(authB, 'http://127.0.0.1:9099', { disableWarnings: true })
+    connectAuthEmulator(authB, AUTH_URL, { disableWarnings: true })
     const dbB = getFirestore(appB)
-    connectFirestoreEmulator(dbB, '127.0.0.1', 8080)
+    connectFirestoreEmulator(dbB, HOST, FIRESTORE_PORT)
     await signInWithEmailAndPassword(authB, 'ana@example.test', 'test-password-123')
     const refB = doc(dbB, 'families', familyId, 'items', id)
 

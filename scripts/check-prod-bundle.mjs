@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { TEST_ACCOUNTS } from './seed/accounts.ts'
 import { devStrings } from '../src/strings/pt-BR.ts'
+import { AUTH_PORT, FIRESTORE_PORT } from '../tests/support/ports.ts'
 
 const FAKE_FIREBASE = {
   VITE_FIREBASE_API_KEY: 'AIzaSyA-fake0000000000000000000000000000',
@@ -45,8 +46,8 @@ function build(extraEnv) {
 const forbidden = [
   devStrings.testAccounts,
   devStrings.emulatorNotFound,
-  '127.0.0.1:9099',
-  '127.0.0.1:8080',
+  `127.0.0.1:${AUTH_PORT}`,
+  `127.0.0.1:${FIRESTORE_PORT}`,
   ...TEST_ACCOUNTS.flatMap((a) => [a.email, a.password]),
 ]
 const forbiddenRegex = [

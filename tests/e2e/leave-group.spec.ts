@@ -2,6 +2,7 @@ import { devices, expect, test, type Page } from '@playwright/test'
 import { strings } from '../../src/strings/pt-BR'
 import { skipWelcome } from './support/welcome'
 import { clearEmulators } from './support/emulator'
+import { PREVIEW_URL } from '../support/ports.ts'
 
 test.use({ ...devices['Pixel 7'] })
 test.beforeEach(async () => {
@@ -29,7 +30,7 @@ async function leaveFromGroupScreen(page: Page) {
 
 test('S-138 AC7: in two groups, leaving one lands in the other', async ({ page, browser }) => {
   await signUpWithGroup(page, 'ana@example.com', 'Casa')
-  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: 'http://127.0.0.1:4173' })
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: PREVIEW_URL })
   const b = await ctx.newPage()
   await signUpWithGroup(b, 'beto@example.com', 'Outra')
   await b.goto('/grupo')
@@ -65,7 +66,7 @@ test('S-130 AC3: the owner removes a member, who loses the group', async ({ page
   await signUpWithGroup(page, 'ana@example.com', 'Casa')
   await page.goto('/grupo')
   const code = (await page.getByTestId('invite-code').textContent()) ?? ''
-  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: 'http://127.0.0.1:4173' })
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], baseURL: PREVIEW_URL })
   const b = await ctx.newPage()
   await signUpWithGroup(b, 'beto@example.com', 'Outra')
   await b.goto(`/convite/${code}`)

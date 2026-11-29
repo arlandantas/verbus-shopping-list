@@ -4,9 +4,10 @@ import { seedEmulators } from '../../scripts/seed/index.ts'
 import { DEFAULT_CATEGORIES } from '@/domain/categories'
 import { toNameKey } from '@/domain/nameKey'
 import { UNITS } from '@/domain/units'
+import { AUTH_URL, FIRESTORE_URL } from '../support/ports.ts'
 
-const AUTH = 'http://127.0.0.1:9099'
-const FS = 'http://127.0.0.1:8080'
+const AUTH = AUTH_URL
+const FS = FIRESTORE_URL
 const DOCS = `${FS}/v1/projects/demo-verbus/databases/(default)/documents`
 const ADMIN = { Authorization: 'Bearer owner' }
 

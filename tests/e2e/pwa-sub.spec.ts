@@ -1,4 +1,5 @@
 import { devices, expect, test } from '@playwright/test'
+import { AUTH_URL, FIRESTORE_URL } from '../support/ports.ts'
 
 test.use({ ...devices['Pixel 7'], serviceWorkers: 'allow' })
 
@@ -23,7 +24,7 @@ test('S-082 AC4: Google/emulator requests are never served by the SW', async ({ 
   const seen: string[] = []
   page.on('response', (r) => {
     const u = r.url()
-    if (/googleapis\.com|127\.0\.0\.1:(9099|8080)|localhost:(9099|8080)/.test(u)) {
+    if (/googleapis\.com/.test(u) || u.startsWith(AUTH_URL) || u.startsWith(FIRESTORE_URL)) {
       seen.push(u)
       if (r.fromServiceWorker()) served.push(u)
     }

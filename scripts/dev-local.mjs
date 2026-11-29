@@ -3,9 +3,8 @@
 import { spawn, spawnSync } from 'node:child_process'
 import net from 'node:net'
 import { seedEmulators } from './seed/index.ts'
+import { AUTH_PORT, DEV_PORT, FIRESTORE_PORT } from '../tests/support/ports.ts'
 
-const AUTH_PORT = 9099
-const FIRESTORE_PORT = 8080
 const EMULATOR_PORTS = [AUTH_PORT, FIRESTORE_PORT, 4400, 4500, 9150]
 const READY_TIMEOUT_MS = 120_000
 
@@ -106,7 +105,9 @@ async function main() {
 
   log('carregando contas e dados de teste…')
   await seedEmulators()
-  log('semente pronta. Iniciando o Vite (se a 5173 estiver ocupada, ele usa a próxima porta).')
+  log(
+    `semente pronta. Iniciando o Vite (se a ${DEV_PORT} estiver ocupada, ele usa a próxima porta).`,
+  )
   start('pnpm', ['exec', 'vite', '--mode', 'development'])
 }
 

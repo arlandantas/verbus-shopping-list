@@ -9,14 +9,15 @@ import {
   signOut,
 } from 'firebase/auth'
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
+import { AUTH_URL, FIRESTORE_PORT, FIRESTORE_URL, HOST } from '../support/ports.ts'
 
 const PROJECT_ID = 'demo-verbus'
 
 export const app = initializeApp({ apiKey: 'demo-api-key', projectId: PROJECT_ID, appId: 'demo' })
 export const auth = getAuth(app)
 export const db = getFirestore(app)
-connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
-connectFirestoreEmulator(db, '127.0.0.1', 8080)
+connectAuthEmulator(auth, AUTH_URL, { disableWarnings: true })
+connectFirestoreEmulator(db, HOST, FIRESTORE_PORT)
 
 const PASSWORD = 'test-password-123'
 
@@ -33,8 +34,7 @@ export async function loginAs(name: string) {
 export const logout = () => signOut(auth)
 
 export async function clearFirestore(): Promise<void> {
-  await fetch(
-    `http://127.0.0.1:8080/emulator/v1/projects/${PROJECT_ID}/databases/(default)/documents`,
-    { method: 'DELETE' },
-  )
+  await fetch(`${FIRESTORE_URL}/emulator/v1/projects/${PROJECT_ID}/databases/(default)/documents`, {
+    method: 'DELETE',
+  })
 }

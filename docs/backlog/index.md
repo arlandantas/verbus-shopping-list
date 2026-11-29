@@ -170,7 +170,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-153 | E-UX | i18n: `users.locale`, cache local e seletor "Idioma" na tela Grupo | done | S-149, S-152 |
 | S-154 | E-UX | i18n: datas e meses no idioma ativo (moeda/números seguem pt-BR) | done | S-150 |
 | S-155 | UX | Faxina: `parseQuantity` para `src/domain`, `photoURL` morto, `pt-BR.ts` ≤300, arquivo da S-119 | done | — |
-| S-156 | UX | Portas dos emuladores centralizadas (testes e scripts) | todo | S-155 |
+| S-156 | UX | Portas dos emuladores centralizadas (testes e scripts) | done | S-155 |
 | S-157 | UX | `Overlay.onClosed` no lugar dos timers de 500 ms; sessão órfã do emulador não trava em "Carregando…" | todo | S-155 |
 | S-158 | UX | TagPicker por setas, legend sem estilo inline, remover `strings.market.counter` duplicada | todo | S-155 |
 | S-159 | UX | Testes: `leaveGroup` concorrente e retry real, E2E lê `users.locale` no emulador, guarda de paleta completa | todo | S-156 |

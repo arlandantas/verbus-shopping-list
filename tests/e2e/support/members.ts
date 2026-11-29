@@ -2,8 +2,9 @@ import { devices, expect, type Browser, type Page } from '@playwright/test'
 import { skipWelcome } from './welcome'
 import { strings } from '../../../src/strings/pt-BR'
 import { waitForItemCount } from './emulator'
+import { AUTH_URL, PREVIEW_URL } from '../../support/ports.ts'
 
-const AUTH_KEY = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake'
+const AUTH_KEY = `${AUTH_URL}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake`
 
 export async function newMember(
   browser: Browser,
@@ -24,7 +25,7 @@ export async function newMember(
 export async function signIn(browser: Browser, email: string, now?: Date): Promise<Page> {
   const context = await browser.newContext({
     ...devices['Pixel 7'],
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: PREVIEW_URL,
   })
   if (now) await context.clock.setFixedTime(now)
   const page = await context.newPage()

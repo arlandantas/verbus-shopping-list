@@ -4,6 +4,7 @@ import { setItemCategory } from './support/categorize'
 import { skipWelcome } from './support/welcome'
 import { clearEmulators, seedCategory } from './support/emulator'
 import { twoMembers } from './support/members'
+import { PREVIEW_URL } from '../support/ports.ts'
 
 test.use({ ...devices['Pixel 7'] })
 test.beforeEach(async () => {
@@ -11,7 +12,7 @@ test.beforeEach(async () => {
 })
 
 const PASSWORD = 'secret123'
-const BASE_URL = 'http://127.0.0.1:4173'
+const BASE_URL = PREVIEW_URL
 
 async function signUp(page: Page, email: string) {
   await page.goto('/entrar')

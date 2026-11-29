@@ -18,6 +18,7 @@ import {
 import { ensureUserProfile, watchUser } from '@/data/users'
 import { isValidInviteCode } from '@/domain/inviteCode'
 import { clearFirestore, loginAs, logout } from './support'
+import { FIRESTORE_URL } from '../support/ports.ts'
 
 beforeEach(async () => {
   await logout()
@@ -41,7 +42,7 @@ async function adminSetProfile(uid: string, extra: Record<string, unknown>) {
   }
   for (const [k, v] of Object.entries(extra)) fields[k] = enc(v)
   const res = await fetch(
-    `http://127.0.0.1:8080/v1/projects/demo-verbus/databases/(default)/documents/users/${uid}`,
+    `${FIRESTORE_URL}/v1/projects/demo-verbus/databases/(default)/documents/users/${uid}`,
     {
       method: 'PATCH',
       headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },

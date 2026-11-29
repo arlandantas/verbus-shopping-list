@@ -1,8 +1,9 @@
 import { expect } from '@playwright/test'
+import { AUTH_URL, FIRESTORE_URL } from '../../support/ports.ts'
 
 const PROJECT = 'demo-verbus'
-const AUTH = 'http://127.0.0.1:9099'
-const FIRESTORE = 'http://127.0.0.1:8080'
+const AUTH = AUTH_URL
+const FIRESTORE = FIRESTORE_URL
 
 async function del(url: string): Promise<void> {
   const res = await fetch(url, { method: 'DELETE' })

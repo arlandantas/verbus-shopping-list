@@ -2,6 +2,7 @@ import { devices, expect, test, type Browser, type Page } from '@playwright/test
 import { strings } from '../../src/strings/pt-BR'
 import { skipWelcome } from './support/welcome'
 import { clearEmulators, waitForItemCount } from './support/emulator'
+import { PREVIEW_URL } from '../support/ports.ts'
 
 test.use({ ...devices['Pixel 7'] })
 test.beforeEach(async () => {
@@ -13,7 +14,7 @@ const PASSWORD = 'secret123'
 async function newPage(browser: Browser): Promise<Page> {
   const context = await browser.newContext({
     ...devices['Pixel 7'],
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: PREVIEW_URL,
   })
   return context.newPage()
 }

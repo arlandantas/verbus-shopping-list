@@ -1,13 +1,14 @@
 import { devices, expect, test, type Page } from '@playwright/test'
 import { strings } from '../../src/strings/pt-BR'
 import { clearEmulators } from './support/emulator'
+import { FIRESTORE_URL } from '../support/ports.ts'
 
 test.use({ ...devices['Pixel 7'] })
 test.beforeEach(async () => {
   await clearEmulators()
 })
 
-const FS = 'http://127.0.0.1:8080/v1/projects/demo-verbus/databases/(default)/documents/users'
+const FS = `${FIRESTORE_URL}/v1/projects/demo-verbus/databases/(default)/documents/users`
 const EMAIL = 'ana@example.com'
 const PASSWORD = 'secret123'
 

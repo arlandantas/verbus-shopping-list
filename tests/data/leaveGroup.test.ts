@@ -10,6 +10,7 @@ import {
 import { leaveGroup, reconcileGroupLedger } from '@/data/leaveGroup'
 import { ensureUserProfile } from '@/data/users'
 import { clearFirestore, loginAs, logout } from './support'
+import { FIRESTORE_URL } from '../support/ports.ts'
 
 beforeEach(async () => {
   await logout()
@@ -80,7 +81,7 @@ describe('S-137 AC3: last member archives', () => {
     const { familyId, inviteCode } = await createFamily('Casa')
     await leaveGroup(familyId)
     const raw = await fetch(
-      `http://127.0.0.1:8080/v1/projects/demo-verbus/databases/(default)/documents/families/${familyId}`,
+      `${FIRESTORE_URL}/v1/projects/demo-verbus/databases/(default)/documents/families/${familyId}`,
       { headers: { Authorization: 'Bearer owner' } },
     ).then((r) => r.json())
     expect(raw.fields.archived.booleanValue).toBe(true)
@@ -94,7 +95,7 @@ describe('S-137 AC4: legacy profile leaves', () => {
     const user = await signUp('ana')
     const { familyId } = await createFamily('Casa')
     const res = await fetch(
-      `http://127.0.0.1:8080/v1/projects/demo-verbus/databases/(default)/documents/users/${user.uid}`,
+      `${FIRESTORE_URL}/v1/projects/demo-verbus/databases/(default)/documents/users/${user.uid}`,
       {
         method: 'PATCH',
         headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },

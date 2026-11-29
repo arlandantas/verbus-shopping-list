@@ -1,4 +1,5 @@
 // Minimal Auth + Firestore REST helpers for the emulators (no extra dependency). Writes go
+import { AUTH_URL, FIRESTORE_URL } from '../../tests/support/ports.ts'
 // through real ID tokens, so the real firestore.rules are enforced on every seeded document.
 export interface Endpoints {
   auth: string
@@ -7,8 +8,8 @@ export interface Endpoints {
 }
 
 export const DEFAULT_ENDPOINTS: Endpoints = {
-  auth: 'http://127.0.0.1:9099',
-  firestore: 'http://127.0.0.1:8080',
+  auth: AUTH_URL,
+  firestore: FIRESTORE_URL,
   projectId: 'demo-verbus',
 }
 
