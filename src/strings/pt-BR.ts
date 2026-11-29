@@ -1,4 +1,5 @@
 import { checkoutExtra } from './checkout.ts'
+import { extras } from './extras.ts'
 import { landing } from './landing.ts'
 import { leave } from './leave.ts'
 import { prices } from './prices.ts'
@@ -6,6 +7,7 @@ import { suggest } from './suggest.ts'
 import { welcome } from './welcome.ts'
 
 export const strings = {
+  ...extras,
   suggest,
   welcome,
   appTitle: 'Nosso Carrinho',
@@ -14,10 +16,7 @@ export const strings = {
   noCategory: 'Sem categoria',
   writeError: 'Não foi possível sincronizar a alteração. Verifique a conexão e tente novamente.',
   dismiss: 'Fechar aviso',
-  update: {
-    available: 'Nova versão disponível',
-    action: 'Atualizar',
-  },
+  update: { available: 'Nova versão disponível', action: 'Atualizar' },
   overlay: { close: 'Fechar', cancel: 'Cancelar', confirm: 'Confirmar' },
   loadError: 'Não foi possível carregar seu grupo. Verifique a conexão.',
   retry: 'Tentar novamente',

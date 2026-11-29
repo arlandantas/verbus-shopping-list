@@ -1,4 +1,5 @@
 import { LOCALES, type Locale } from '@/domain/locale'
+import { en } from './en'
 import { strings as ptBR } from './pt-BR'
 
 export { LOCALES, type Locale }
@@ -17,8 +18,24 @@ type Widen<T> = T extends string
 /** Shape of every dictionary; pt-BR is the source (ADR-0039). */
 export type Strings = Widen<typeof ptBR>
 
-// en/es register here (S-151, S-152); until then they fall back to pt-BR.
-const dictionaries: Partial<Record<Locale, Strings>> = { 'pt-BR': ptBR }
+/** Language names, always in their own language and never translated (ADR-0039). */
+export const LOCALE_NAMES: Record<Locale, string> = {
+  'pt-BR': 'Português (Brasil)',
+  en: 'English',
+  es: 'Español',
+}
+
+// es registers here in S-152; until then it falls back to pt-BR.
+const dictionaries: Partial<Record<Locale, Strings>> = { 'pt-BR': ptBR, en }
+
+/** Locales that have a dictionary of their own. */
+export function registeredLocales(): Locale[] {
+  return LOCALES.filter((l) => dictionaries[l])
+}
+
+export function getDictionary(l: Locale): Strings | undefined {
+  return dictionaries[l]
+}
 
 /** Live binding: importers see the new object after `setLocale`. */
 export let strings: Strings = ptBR
