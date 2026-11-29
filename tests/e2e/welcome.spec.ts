@@ -69,3 +69,30 @@ test('S-133 AC6: Churrasco model lands in the list without Bebê', async ({ page
   await expect(page.getByText('Picanha')).toBeVisible()
   await expect(page.getByRole('region', { name: 'Bebê' })).toHaveCount(0)
 })
+
+test('S-135 AC1/AC2: suggest footer buttons clear the tab bar at 375x812 and content scrolls to the end', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/entrar')
+  await page.getByLabel(strings.login.email).fill('ana@example.com')
+  await page.getByLabel(strings.login.password).fill('secret123')
+  await page.getByRole('button', { name: strings.login.signUp }).click()
+  await page.getByLabel(strings.family.nameLabel).fill('Casa')
+  await page.getByRole('button', { name: strings.family.create }).click()
+  await page.getByRole('button', { name: strings.welcome.skip }).click()
+  await expect(page).toHaveURL(/\/sugestao$/)
+  const nav = (await page.getByRole('navigation', { name: strings.nav.label }).boundingBox())!
+  const add = page.getByRole('button', { name: strings.suggest.add(47) })
+  const empty = page.getByRole('button', { name: strings.suggest.empty })
+  for (const btn of [add, empty]) {
+    await expect(btn).toBeVisible()
+    const b = (await btn.boundingBox())!
+    expect(b.y + b.height).toBeLessThanOrEqual(nav.y)
+  }
+  await page.getByRole('button', { name: /^Limpeza/ }).click()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  const last = (await page.getByRole('checkbox').last().boundingBox())!
+  const footer = (await add.boundingBox())!
+  expect(last.y + last.height).toBeLessThanOrEqual(footer.y + 1)
+})

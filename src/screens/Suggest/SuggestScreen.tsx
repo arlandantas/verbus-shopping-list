@@ -121,7 +121,7 @@ export function SuggestScreen() {
           )
         })}
       </div>
-      <div className="sticky bottom-0 flex gap-2 bg-surface p-4">
+      <div className="sticky bottom-[var(--app-bottom-inset,0px)] flex gap-2 bg-surface p-4">
         <Button variant="outlined" onClick={leave}>
           {t.empty}
         </Button>
