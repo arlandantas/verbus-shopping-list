@@ -174,3 +174,10 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-157 | UX | `Overlay.onClosed` no lugar dos timers de 500 ms; sessão órfã do emulador não trava em "Carregando…" | todo | S-155 |
 | S-158 | UX | TagPicker por setas, legend sem estilo inline, remover `strings.market.counter` duplicada | todo | S-155 |
 | S-159 | UX | Testes: `leaveGroup` concorrente e retry real, E2E lê `users.locale` no emulador, guarda de paleta completa | todo | S-156 |
+| S-160 | UX | Lista: engrenagem no topo direito com bottom sheet de preferências por aparelho (ocultar marcados, barra de progresso, agrupar, ordenar, tela ligada…) | todo | S-096 |
+| S-161 | UX | Barra de progresso com trilho visível (fundo na parte vazia) | todo | S-096 |
+| S-162 | UX | Linhas de item das categorias com fundo de card e regra de raios | todo | — |
+| S-163 | UX | Nova posição do "Finalizar compra" (FAB, barra de resumo topo/rodapé); aguarda escolha do autor | todo | S-160 |
+| S-164 | UX | Explicar "Finalizar compra" no primeiro check; modo sem histórico (exige ADR, discutir ao pegar) | todo | S-163 |
+| S-165 | UX | Checkbox: ícone de check torto | todo | — |
+| S-166 | UX | Switch: folga do polegar igual nos quatro lados | todo | — |
