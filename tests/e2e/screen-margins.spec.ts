@@ -10,7 +10,7 @@ test.beforeEach(async () => {
 
 const names = Array.from({ length: 16 }, (_, i) => `item${String(i + 1).padStart(2, '0')}`)
 const MARGIN = 16
-const ROUTES = ['/', '/despensa', '/historico', '/categorias', '/grupo', '/finalizar']
+const ROUTES = ['/lista', '/despensa', '/historico', '/categorias', '/grupo', '/finalizar']
 
 /** Horizontal extent of visible text, inputs and buttons inside <main>. */
 async function sideExtents(page: Page) {
