@@ -139,11 +139,15 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-120 | UX | Guarda-chuva: sair de um grupo (dono passa ao mais antigo); último membro arquiva (ADR-0032); feita por S-136..S-138, marcar `done` com a S-138 | done | S-138 |
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
 | S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
-| S-127 | UX | Preços/mercado como função ativável por grupo (como a Despensa); exige ADR e regras | todo | S-118 |
+| S-139 | UX | Regras: chave `pricesEnabled` no grupo (criar + alternar; suíte adversarial; ADR-0034) | todo | S-118 |
+| S-140 | UX | Dados e switches: `pricesEnabled` no conversor, criar grupo e tela do Grupo | todo | S-139 |
+| S-141 | UX | Desligado: sem valor no item, na lista e na edição do histórico (histórico segue mostrando) | todo | S-140 |
+| S-142 | UX | Desligado: Finalizar compra sem Mercado nem valores; grava sem preço | todo | S-140 |
+| S-127 | UX | Guarda-chuva: preços/mercado ativáveis por grupo (ADR-0034); feita por S-139..S-142, marcar `done` com a última | todo | S-141, S-142 |
 | S-123 | UX | Add-item: campo expandido com sugestões dentro (proposta do designer) | done | S-104 |
 | S-124 | UX | Lista: hierarquia visual categoria (pai) x item (filho) | done | S-104 |
 | S-125 | UX | Lista: chip "ocultar no carrinho" discreto + linha de ocultos filha da categoria | done | S-124 |
-| S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
+| S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-142 |
 | S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | done | S-118 |
 | S-129 | UX | (standby) Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
 | S-130 | UX | Dono remove membro do grupo (regras, confirmação) | done | S-120, S-136 |

@@ -37,3 +37,4 @@ Uma decisão por arquivo (`docs/templates/adr.md`). Nunca editar o conteúdo de 
 | [0031](0031-firebase-hosting-and-local-ci.md) | Produção no Firebase Hosting e CI só local (amenda 0006, 0026) | aceito |
 | [0032](0032-leave-group.md) | Sair de um grupo; último membro arquiva (emenda 0024) | aceito |
 | [0033](0033-list-models-master-list.md) | Modelos de lista: lista-mestre com marca `essencial` (emenda 0024) | aceito |
+| [0034](0034-optional-prices-per-group.md) | Preços e mercado opcionais por grupo (emenda 0015, 0022, 0012) | aceito |
