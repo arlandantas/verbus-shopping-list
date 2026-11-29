@@ -8,7 +8,7 @@ import { Icon } from '@/components/m3/Icon'
 import { TopAppBar } from '@/components/m3/TopAppBar'
 import { CategorySections } from '@/components/CategorySections'
 import { EditItemSheet } from '@/components/EditItemSheet'
-import { Switch } from '@/components/m3/Switch'
+import { Chip } from '@/components/m3/Chip'
 import { useLocalPref } from '@/hooks/useLocalPref'
 import { useCategories } from '@/hooks/useCategories'
 import { useMemberNames } from '@/hooks/useMemberNames'
@@ -117,12 +117,14 @@ export function ListScreen() {
         inputRef={addRef}
       />
       {list.length > 0 && (
-        <div className="px-4 py-2">
-          <Switch
-            label={strings.market.hideInCart}
-            checked={hideBought}
-            onChange={(e) => setHideBought(e.target.checked)}
-          />
+        <div className="flex justify-end px-4 py-2">
+          <Chip
+            icon="visibility_off"
+            aria-pressed={hideBought}
+            onClick={() => setHideBought(!hideBought)}
+          >
+            {strings.market.hideInCart}
+          </Chip>
         </div>
       )}
       {items?.length === 0 && (
@@ -133,6 +135,7 @@ export function ListScreen() {
       )}
       {items && categories && (
         <CategorySections
+          key={String(hideBought)}
           items={items}
           categories={categories}
           collapsed={collapsed}

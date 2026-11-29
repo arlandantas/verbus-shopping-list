@@ -133,7 +133,7 @@ test('S-045 AC4: the value is entered only through the sheet, never in the row',
   await expect(page.getByLabel(strings.item.price)).toBeVisible()
 })
 
-const hide = (page: Page) => page.getByRole('switch', { name: strings.market.hideInCart })
+const hide = (page: Page) => page.getByRole('button', { name: strings.market.hideInCart })
 
 const toggleHide = (page: Page) => page.getByText(strings.market.hideInCart).click()
 
@@ -145,16 +145,16 @@ test('S-059 AC5: hide bought items shows the count, can be undone and survives r
   await box(page, /arroz/).click()
   await box(page, /feijão/).click()
   await toggleHide(page)
-  await expect(page.getByText(strings.market.hiddenCount(2))).toBeVisible()
+  await expect(page.getByText(strings.market.hiddenRow(2))).toBeVisible()
   await expect(box(page, /arroz/)).toHaveCount(0)
   await expect(box(page, /feijão/)).toHaveCount(0)
   await expect(box(page, /macarrão/)).toBeVisible()
   await page.reload()
-  await expect(hide(page)).toBeChecked()
-  await expect(page.getByText(strings.market.hiddenCount(2))).toBeVisible()
+  await expect(hide(page)).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByText(strings.market.hiddenRow(2))).toBeVisible()
   await toggleHide(page)
   await expect(box(page, /arroz/)).toBeVisible()
-  await expect(page.getByText(strings.market.hiddenCount(2))).toHaveCount(0)
+  await expect(page.getByText(strings.market.hiddenRow(2))).toHaveCount(0)
 })
 
 test('S-059 AC6: collapsing a category hides its rows and persists after reload', async ({

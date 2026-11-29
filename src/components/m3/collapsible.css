@@ -76,3 +76,22 @@
   outline: 3px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
+
+.m3-section__hidden-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: var(--md-sys-typescale-body-medium, inherit);
+  text-align: left;
+  cursor: pointer;
+}
+.m3-section__hidden-row:focus-visible {
+  outline: 3px solid var(--md-sys-color-primary);
+  outline-offset: -3px;
+}

@@ -154,8 +154,8 @@ test('S-070 AC3: every visible text meets contrast in light and dark across scre
   await page.getByRole('button', { name: strings.item.save }).click()
   await expect(page).toHaveURL(/\/$/)
   await page.getByRole('listitem').filter({ hasText: 'leite' }).click()
-  await page.getByText(strings.market.hideInCart).click()
-  await expect(page.getByText(strings.market.hiddenCount(1))).toBeVisible()
+  await page.getByRole('button', { name: strings.market.hideInCart }).click()
+  await expect(page.getByText(strings.market.hiddenRow(1))).toBeVisible()
 
   const results: Record<string, Bad[]> = {}
   for (const scheme of ['light', 'dark'] as const) {

@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Icon } from '@/components/m3/Icon'
 import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
 import { cartCount, groupByCategory, sortByName, type CategoryLike } from '@/domain/categories'
 import { strings } from '@/strings/pt-BR'
@@ -22,6 +23,8 @@ export function CategorySections<
   onToggleCollapsed: (id: string) => void
   hideBought: boolean
 }) {
+  // Categories whose hidden rows were revealed by tapping their last row; not persisted.
+  const [revealed, setRevealed] = useState<readonly string[]>([])
   return (
     <>
       {groupByCategory(
@@ -34,9 +37,8 @@ export function CategorySections<
         const id = section.id ?? 'none'
         const { done, total } = cartCount(section.items)
         const open = !collapsed.includes(id)
-        const visible = hideBought
-          ? section.items.filter((i) => i.status !== 'bought')
-          : section.items
+        const hiding = hideBought && !revealed.includes(id)
+        const visible = hiding ? section.items.filter((i) => i.status !== 'bought') : section.items
         return (
           <CollapsibleSection
             key={id}
@@ -45,15 +47,20 @@ export function CategorySections<
             done={done === total}
             open={open}
             onToggle={() => onToggleCollapsed(id)}
-            footer={
-              hideBought && done > 0 ? (
-                <p className="mt-2 px-4 pt-2 pb-3 text-sm text-on-surface-variant">
-                  {strings.market.hiddenCount(done)}
-                </p>
-              ) : undefined
-            }
           >
             {visible.map(renderItem)}
+            {hiding && done > 0 && (
+              <li>
+                <button
+                  type="button"
+                  className="m3-section__hidden-row"
+                  onClick={() => setRevealed([...revealed, id])}
+                >
+                  <Icon name="shopping_cart" />
+                  <span>{strings.market.hiddenRow(done)}</span>
+                </button>
+              </li>
+            )}
           </CollapsibleSection>
         )
       })}

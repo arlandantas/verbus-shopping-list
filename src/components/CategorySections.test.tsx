@@ -111,13 +111,16 @@ describe('S-059 AC3: hide bought', () => {
     renderSecs({ hideBought: true })
     expect(screen.queryByText('arroz')).toBeNull()
     expect(screen.getByText('feijão')).toBeInTheDocument()
-    expect(screen.getAllByText(strings.market.hiddenCount(1))).toHaveLength(2)
-    expect(screen.getAllByText(strings.market.hiddenCount(1))[0]).toHaveClass(
-      'px-4',
-      'pt-2',
-      'pb-3',
-    )
+    expect(screen.getAllByText(strings.market.hiddenRow(1))).toHaveLength(2)
     expect(screen.queryByText('leite')).toBeNull()
     expect(screen.getByRole('button', { name: /Laticínios/ })).toBeInTheDocument()
+  })
+
+  it('S-125 AC2: tapping the row reveals only that category', () => {
+    renderSecs({ hideBought: true })
+    fireEvent.click(screen.getAllByText(strings.market.hiddenRow(1))[0]!)
+    expect(screen.getByText('arroz')).toBeInTheDocument()
+    expect(screen.queryByText('leite')).toBeNull()
+    expect(screen.getAllByText(strings.market.hiddenRow(1))).toHaveLength(1)
   })
 })
