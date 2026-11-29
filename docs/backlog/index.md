@@ -137,7 +137,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
 | S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
 | S-127 | UX | Preços/mercado como função ativável por grupo (como a Despensa); exige ADR e regras | todo | S-118 |
-| S-123 | UX | Add-item: campo expandido com sugestões dentro (proposta do designer) | todo | S-104 |
+| S-123 | UX | Add-item: campo expandido com sugestões dentro (proposta do designer) | done | S-104 |
 | S-124 | UX | Lista: hierarquia visual categoria (pai) x item (filho) | todo | S-104 |
 | S-125 | UX | Lista: chip "ocultar no carrinho" discreto + linha de ocultos filha da categoria | todo | S-124 |
 | S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
