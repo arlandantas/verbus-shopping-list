@@ -14,3 +14,8 @@
 | V0 | Publicado em Firebase Hosting (nossocarrinho.web.app) e em uso diário pelo autor; extras S-093…S-105, S-115…S-119 (colar lista, paleta verde, recorrência por grupo, despensa manual, renomear grupo) | 20, 30, 12 | done |
 | V0.1 | NFC-e (começando pelo RN) — só após aprovação do usuário | 90 | não iniciado |
 | Futuro | Vários grupos por usuário (E-LISTS, feito: S-087..S-092); MCP para agentes de IA (E-MCP) | 00 | E-LISTS done; E-MCP pendente; S-120 (sair/apagar grupo) é a próxima história |
+| V0.2 | Onda 1 (2026-11-28): modelos de lista S-131..S-133, lista ocultos S-125, seletor de grupos S-128 | 12, 13, 14, 20 | em andamento (S-131 done) |
+| V0.2 | Onda 2 (regras, revisão adversarial): S-120 sair/arquivar grupo, S-130 dono remove membro, S-127 preços por grupo, S-126 finalizar compra, S-106 apagado fora do histórico (totais mantêm valor) | 10, 50, 60, 70 | planejado |
+| V0.2 | Onda 3: S-122 landing logada em `/`, lista em `/lista` (start_url `/lista`) | 12 | planejado |
+| V0.2 | Onda 4 (ADR primeiro): S-096 progresso (conta itens), S-097 etiquetas (fixas, uma por item), S-099 i18n (idioma no perfil, só interface) | 20 | planejado (decisões nas histórias) |
+| Standby | S-129 push, S-113 analytics, S-114 boas-vindas versionadas, E-MCP, S-134 ordem por mercado | — | sem data |
