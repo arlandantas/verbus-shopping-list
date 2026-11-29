@@ -10,9 +10,9 @@
 Deploy manual: `pnpm deploy` (hosting) e `pnpm exec firebase deploy --project prod --only firestore:rules`. Sem workflows no GitHub: `pnpm ci:local` é o CI (ADR-0031).
 
 ## Próximo passo
-Rodada V0.2 (2026-11-28/29) concluída em commits locais, **não publicada**. Ondas 1-3 prontas e validadas no browser local (375 px): modelos de lista S-131..S-133, S-125, S-128, S-135; sair do grupo S-120 (S-136..S-138, ADR-0032), dono remove membro S-130; preços por grupo S-127 (S-139..S-142, ADR-0034), finalizar compra S-126; base do histórico `removed` S-106 (ADR-0035); lista em `/lista` e landing logada S-122 (S-144, S-145, ADR-0036). `pnpm ci:local` verde (último ajuste: screen-margins usa `/lista`, rodado isolado).
-**Aguardando o autor:** deploy (hosting + `firestore.rules`, só sob comando dele); S-143 (remover linha no Histórico, bloqueada); revisar textos pt-BR novos; padrão do switch de preços no novo grupo (ADR-0034: ligado); qualquer membro liga/desliga preços e as regras não bloqueiam preço com a função desligada (UI esconde); sair do grupo exige conexão.
-**Onda 4 (ADR antes):** S-096, S-097, S-099 (decisões nas histórias). Standby: S-129, S-113, S-114, E-MCP, S-134.
+Rodada V0.2 (2026-11-28/29) concluída em commits locais, **não publicada**. Ondas 1-3: modelos de lista, sair do grupo, dono remove membro, preços por grupo, finalizar compra, base `removed` do histórico, lista em `/lista` e landing logada. Onda 4: barra de progresso S-096; etiquetas Urgente/Essencial/Desejo S-097 (S-146..S-148, ADR-0038); i18n pt-BR/en/es S-099 (S-149..S-154, ADR-0039; seletor 'Idioma' na tela Grupo; datas seguem o idioma, moeda/números em pt-BR). `pnpm ci:local` verde (E2E 137/137); validado no browser local (375 px, en/es).
+**Aguardando o autor:** deploy (hosting + `firestore.rules`, só sob comando dele; regras novas: S-136, S-130, S-139, S-106, S-146, S-149); S-143 (remover linha no Histórico, bloqueada); revisar textos pt-BR novos e os dicionários en/es (comentário 'Revisão do autor pendente'); padrão do switch de preços no novo grupo (ADR-0034: ligado); qualquer membro liga/desliga preços e as regras não bloqueiam preço com a função desligada; sair do grupo exige conexão; idioma não suportado cai em pt-BR.
+Standby: S-129, S-113, S-114, E-MCP, S-134. Próximo candidato: S-143 (após decisão do autor).
 Regras do autor: publicar só sob comando dele; validar no browser local antes do teste dele; E2E só no fim de cada onda.
 
 ## Decisões do autor
@@ -24,6 +24,7 @@ Regras do autor: publicar só sob comando dele; validar no browser local antes d
 - `Overlay` sem `onClosed`: `signOut` (FamilyScreen) e `GroupSwitcher` usam fallback de 500 ms.
 - `LandingScreen` aceita `photoURL`, mas nada o entrega (AuthUser sem foto): código sem uso (S-145).
 - `pt-BR.ts` está em 300 linhas: strings novas em módulos próprios (`src/strings/*.ts`).
+- Etiqueta: TagPicker sem navegação por setas; legend com style inline; `strings.market.counter` duplica `progress.text`; E2E de idioma não prova a gravação em `users.locale` (cache mascara).
 - Retry de `leaveGroup` e corrida real entre dois que saem só testados em sequência/mock.
 - Guarda de paleta cobre só algumas famílias de cor; conferência visual (Despensa agrupada, 'Colar lista', aviso iOS, telas largas) só por E2E.
 - Sessão antiga restaurada após reset dos emuladores deixa o app em "Carregando…" até limpar o storage do site.
