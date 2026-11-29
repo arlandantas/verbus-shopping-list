@@ -142,4 +142,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-125 | UX | Lista: chip "ocultar no carrinho" discreto + linha de ocultos filha da categoria | todo | S-124 |
 | S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
 | S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | todo | S-118 |
-| S-129 | UX | Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
+| S-129 | UX | (standby) Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
