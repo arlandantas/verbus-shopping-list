@@ -141,7 +141,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
 | S-139 | UX | Regras: chave `pricesEnabled` no grupo (criar + alternar; suíte adversarial; ADR-0034) | done | S-118 |
 | S-140 | UX | Dados e switches: `pricesEnabled` no conversor, criar grupo e tela do Grupo | done | S-139 |
-| S-141 | UX | Desligado: sem valor no item, na lista e na edição do histórico (histórico segue mostrando) | todo | S-140 |
+| S-141 | UX | Desligado: sem valor no item, na lista e na edição do histórico (histórico segue mostrando) | done | S-140 |
 | S-142 | UX | Desligado: Finalizar compra sem Mercado nem valores; grava sem preço | todo | S-140 |
 | S-127 | UX | Guarda-chuva: preços/mercado ativáveis por grupo (ADR-0034); feita por S-139..S-142, marcar `done` com a última | todo | S-141, S-142 |
 | S-123 | UX | Add-item: campo expandido com sugestões dentro (proposta do designer) | done | S-104 |
