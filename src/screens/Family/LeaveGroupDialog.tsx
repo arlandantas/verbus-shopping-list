@@ -1,5 +1,5 @@
 import { Dialog } from '@/components/m3/Dialog'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 type Props = {
   /** Display name of the member who inherits ownership; null when it does not apply. */

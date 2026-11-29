@@ -10,7 +10,7 @@ import { TextField } from '@/components/m3/TextField'
 import { parseQuantity } from '@/components/ItemForm'
 import { formatBRL, parsePriceBRL } from '@/domain/price'
 import { UNITS, type Unit } from '@/domain/units'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { formatPurchaseDay } from './PurchaseCards'
 
 interface Props {

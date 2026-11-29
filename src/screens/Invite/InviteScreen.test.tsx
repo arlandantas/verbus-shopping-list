@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { InviteScreen } from './InviteScreen'
 import { LIST_PATH } from '@/app/paths'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 let online = false
 vi.mock('@/hooks/useOnlineStatus', () => ({ useOnlineStatus: () => online }))

@@ -5,7 +5,7 @@ import { Button } from '@/components/m3/Button'
 import { TextField } from '@/components/m3/TextField'
 import { AlreadyMember, GroupLimitReached, InviteNotFound, joinFamilyByCode } from '@/data/families'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import '../auth.css'
 
 /** Join an existing family by typing the invite code; the family snapshot switches the screen. */

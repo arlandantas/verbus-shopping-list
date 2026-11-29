@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { TEST_ACCOUNTS } from '../../../scripts/seed/accounts.ts'
-import { devStrings } from '@/strings/pt-BR'
+import { devStrings } from '@/strings'
 
 const signInWithEmail = vi.fn((email: string, password: string) =>
   Promise.resolve([email, password]).then(() => undefined),

@@ -11,7 +11,7 @@ import {
 import axe from 'axe-core'
 import { MemoryRouter } from 'react-router'
 import type { CatalogEntry } from '@/data/converters'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { ListScreen } from './ListScreen'
 
 const addItems = vi.hoisted(() => vi.fn())

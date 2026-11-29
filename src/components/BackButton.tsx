@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { IconButton } from '@/components/m3/IconButton'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** TopAppBar navigation icon: goes to the parent screen `to`. */
 export function BackButton({ to }: { to: string }) {

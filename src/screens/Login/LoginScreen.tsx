@@ -3,7 +3,7 @@ import { Button } from '@/components/m3/Button'
 import { InstallHint } from '@/components/InstallHint'
 import { TextField } from '@/components/m3/TextField'
 import { authErrorMessage, signInWithEmail, signInWithGoogle, signUpWithEmail } from '@/data/auth'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import '../auth.css'
 
 // Dev-only quick login (S-050): the literal env check lets the production build drop the panel.

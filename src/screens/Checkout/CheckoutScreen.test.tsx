@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import type { Item } from '@/data/converters'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CheckoutScreen } from './CheckoutScreen'
 
 const h = vi.hoisted(() => ({

@@ -11,7 +11,7 @@ import { TextField } from '@/components/m3/TextField'
 import { formatBRL, parsePriceBRL } from '@/domain/price'
 import type { ItemTag } from '@/domain/tags'
 import { UNITS, type Unit } from '@/domain/units'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const MAX_NOTE = 120
 

@@ -1,7 +1,7 @@
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Snackbar } from '@/components/m3/Snackbar'
 import { startUpdateChecks } from '@/pwa/updateChecks'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** Offers a new app version without reloading by itself (pending writes survive: ADR-0004). */
 export function UpdatePrompt() {

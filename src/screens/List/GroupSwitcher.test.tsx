@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { act, fireEvent, render, waitFor, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { GroupSwitcher } from './GroupSwitcher'
 
 const setActiveGroup = vi.fn()

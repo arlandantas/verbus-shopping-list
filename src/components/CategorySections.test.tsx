@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { groupByCategory } from '@/domain/categories'
 import { icons } from '@/components/m3/icons'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CategorySections } from './CategorySections'
 
 const categories = [

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { JoinForm } from './JoinForm'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 let online = false
 vi.mock('@/hooks/useOnlineStatus', () => ({ useOnlineStatus: () => online }))

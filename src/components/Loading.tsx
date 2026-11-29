@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 export const LOADING_TIMEOUT_MS = 15000
 

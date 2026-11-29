@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import type { Item } from '@/data/converters'
 import { deleteItem, setItemTag, updateItemDetails } from '@/data/items'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { EditItemSheet } from './EditItemSheet'
 
 vi.mock('@/app/FamilyProvider', () => ({ useFamily: () => ({ family: null }) }))

@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { formatBRL as brl } from '@/domain/price'
 
 const formatBRL = (c: number) => brl(c).replace(/\s/g, ' ')
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CycleScreen } from './CycleScreen'
 
 const h = vi.hoisted(() => ({

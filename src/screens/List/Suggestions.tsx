@@ -1,7 +1,7 @@
 import type { CatalogEntry } from '@/data/converters'
 import { formatQuantity } from '@/domain/itemText'
 import { Icon } from '@/components/m3/Icon'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** In-flow listbox rendered inside the expanded add-bar (S-123); the last row always adds the typed text as new. */
 export function Suggestions({

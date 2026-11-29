@@ -1,7 +1,7 @@
 import type { PurchaseLine } from '@/data/converters'
 import { groupByPurchase } from '@/domain/history'
 import { formatBRL } from '@/domain/price'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { historyRemoved } from '@/strings/historyRemoved'
 import { LineRow } from './LineRow'
 

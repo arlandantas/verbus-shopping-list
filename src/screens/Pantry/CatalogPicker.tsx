@@ -5,7 +5,7 @@ import { ListItem } from '@/components/m3/ListItem'
 import type { CatalogEntry } from '@/data/converters'
 import type { CategoryLike } from '@/domain/categories'
 import { groupForPantry } from '@/domain/pantry'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** Collapsible section of catalog names not yet recurring, to promote without opening items. */
 export function CatalogPicker({

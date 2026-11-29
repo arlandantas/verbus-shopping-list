@@ -2,7 +2,7 @@ import type { PurchaseLine } from '@/data/converters'
 import { IconButton } from '@/components/m3/IconButton'
 import { ListItem } from '@/components/m3/ListItem'
 import { formatBRL } from '@/domain/price'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 interface Props {
   line: PurchaseLine

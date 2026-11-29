@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { act, render, screen } from '@testing-library/react'
 import { reportWriteError } from '@/data/writeErrors'
 import { App } from '@/app/App'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 vi.mock('@/data/removeMember', () => ({ removeMember: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({

@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { formatBRL as brl } from '@/domain/price'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CycleScreen } from './CycleScreen'
 
 const formatBRL = (c: number) => brl(c).replace(/\s/g, ' ')

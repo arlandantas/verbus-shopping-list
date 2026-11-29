@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { act, render, screen } from '@testing-library/react'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { Loading } from './Loading'
 
 describe('Loading', () => {

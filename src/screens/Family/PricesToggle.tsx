@@ -1,5 +1,5 @@
 import { Switch } from '@/components/m3/Switch'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { GroupRow } from './GroupRow'
 
 interface Props {

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CycleScreen } from './CycleScreen'
 
 const h = vi.hoisted(() => ({ update: vi.fn(), lines: [] as unknown[] }))

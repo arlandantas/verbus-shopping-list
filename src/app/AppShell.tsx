@@ -3,7 +3,7 @@ import { NavigationBar, type NavDestination } from '@/components/m3/NavigationBa
 import { useFamily } from '@/app/FamilyProvider'
 import { LIST_PATH } from '@/app/paths'
 import { InstallHint } from '@/components/InstallHint'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const pantryTab: NavDestination = { to: '/despensa', label: strings.pantry.link, icon: 'kitchen' }
 

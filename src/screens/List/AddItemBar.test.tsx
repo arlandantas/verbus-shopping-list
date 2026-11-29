@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { AddItemBar } from './AddItemBar'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 describe('S-019 AC2: AddItemBar', () => {
   it('disables Adicionar for blank text and does not submit', () => {

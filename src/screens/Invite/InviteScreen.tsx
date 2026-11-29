@@ -14,7 +14,7 @@ import {
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { Button } from '@/components/m3/Button'
 import { Loading } from '@/components/Loading'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import '../auth.css'
 
 type Preview =

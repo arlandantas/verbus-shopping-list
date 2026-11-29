@@ -1,4 +1,4 @@
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** "por você" / "por Ana" / "por alguém" for a bought item; nothing while pending (ADR-0011). */
 export function MarkedBy({

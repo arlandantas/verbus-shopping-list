@@ -19,7 +19,7 @@ import { knownMarkets } from '@/domain/history'
 import { formatQuantity } from '@/domain/itemText'
 import { formatBRL, parsePriceBRL } from '@/domain/price'
 import { useItems } from '@/screens/List/useItems'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import './checkout.css'
 
 export function CheckoutScreen() {

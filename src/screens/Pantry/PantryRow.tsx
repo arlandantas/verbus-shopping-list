@@ -2,7 +2,7 @@ import { IconButton } from '@/components/m3/IconButton'
 import { Icon, type IconName } from '@/components/m3/Icon'
 import { ListItem } from '@/components/m3/ListItem'
 import type { PantryEntry } from '@/domain/pantry'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const s = strings.pantry
 

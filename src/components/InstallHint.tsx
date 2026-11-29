@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { detectInstallPlatform, dismissHint, shouldShowInstallHint } from '@/pwa/installHint'
 import { canPromptInstall, promptInstall, subscribeInstallPrompt } from '@/pwa/installPrompt'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 function ShareIcon() {
   return (

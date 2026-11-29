@@ -8,7 +8,7 @@ import { cyclesFrom } from '@/domain/history'
 import { formatCycle } from '@/domain/cycle'
 import { formatBRL } from '@/domain/price'
 import { Loading } from '@/components/Loading'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import './history.css'
 
 export function HistoryScreen() {

@@ -1,4 +1,4 @@
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { Button } from './Button'
 import { Overlay, type OverlayProps } from './Overlay'
 

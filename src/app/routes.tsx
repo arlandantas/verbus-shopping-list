@@ -22,7 +22,7 @@ import { LoginScreen } from '@/screens/Login/LoginScreen'
 import { InviteScreen } from '@/screens/Invite/InviteScreen'
 import { peekReturnTo, saveReturnTo } from '@/app/returnTo'
 import { Loading } from '@/components/Loading'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** Signed out on an invite link: remember it, go log in (S-012). */
 function InviteLoginRedirect(): ReactNode {

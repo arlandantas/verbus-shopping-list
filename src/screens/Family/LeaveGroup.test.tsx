@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { FamilyScreen } from './FamilyScreen'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const h = vi.hoisted(() => ({
   leave: vi.fn(),

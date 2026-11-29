@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/m3/Button'
 import { Dialog } from '@/components/m3/Dialog'
 import { TextField } from '@/components/m3/TextField'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const t = strings.categories
 

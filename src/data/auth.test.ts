@@ -1,5 +1,5 @@
 import { authErrorMessage, isSessionDead } from '@/data/auth'
-import { devStrings, strings } from '@/strings/pt-BR'
+import { devStrings, strings } from '@/strings'
 
 vi.mock('@/data/firebase', () => ({ auth: {}, db: {} }))
 vi.mock('firebase/auth', () => ({}))

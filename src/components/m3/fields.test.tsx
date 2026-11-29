@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { readFileSync } from 'node:fs'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { TextField } from './TextField'
 import { MoneyField } from './MoneyField'
 import { Select } from './Select'

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { reportWriteError } from '@/data/writeErrors'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { WriteErrorNotice } from './WriteErrorNotice'
 
 describe('ADR-0004: WriteErrorNotice', () => {

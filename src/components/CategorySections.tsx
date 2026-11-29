@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Icon } from '@/components/m3/Icon'
 import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
 import { cartCount, groupByCategory, sortByName, type CategoryLike } from '@/domain/categories'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** Items grouped under one collapsible header per non-empty category; the caller supplies the row. */
 export function CategorySections<

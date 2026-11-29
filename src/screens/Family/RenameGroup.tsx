@@ -4,7 +4,7 @@ import { Icon } from '@/components/m3/Icon'
 import { TextField } from '@/components/m3/TextField'
 import { renameFamily } from '@/data/families'
 import { fireAndForget } from '@/data/writeErrors'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { GroupRow } from './GroupRow'
 
 interface Props {

@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import type { Item } from '@/data/converters'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { ItemRow } from '@/screens/List/ItemRow'
 import { ItemForm } from './ItemForm'
 

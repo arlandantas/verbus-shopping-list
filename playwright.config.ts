@@ -5,7 +5,7 @@ export default defineConfig({
   testMatch: '**/*.spec.ts',
   workers: 1, // tests share one emulator and wipe it between runs
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:4173' },
+  use: { baseURL: 'http://127.0.0.1:4173', locale: 'pt-BR' },
   webServer: [
     {
       command: 'pnpm build --mode development && pnpm vite preview --host 127.0.0.1 --port 4173',

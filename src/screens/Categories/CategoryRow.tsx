@@ -4,7 +4,7 @@ import { Icon } from '@/components/m3/Icon'
 import { IconButton } from '@/components/m3/IconButton'
 import { ListItem } from '@/components/m3/ListItem'
 import type { Category } from '@/data/converters'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { NameDialog } from './NameDialog'
 
 const t = strings.categories

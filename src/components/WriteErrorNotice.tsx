@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { setWriteErrorHandler } from '@/data/writeErrors'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** Registers the central write-error handler (ADR-0004) and shows a dismissible pt-BR alert. */
 export function WriteErrorNotice() {

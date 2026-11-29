@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import type { CatalogEntry } from '@/data/converters'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { ListScreen } from './ListScreen'
 
 const addItem = vi.hoisted(() => vi.fn())

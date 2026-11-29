@@ -1,4 +1,4 @@
-import { strings } from '../strings/pt-BR'
+import { strings } from '@/strings'
 import { MASTER_CATEGORY_NAMES } from './listModels'
 import { toNameKey } from './nameKey'
 

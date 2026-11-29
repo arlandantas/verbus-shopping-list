@@ -5,7 +5,7 @@ import { InstallHint } from '@/components/InstallHint'
 import { Icon, type IconName } from '@/components/m3/Icon'
 import { TextField } from '@/components/m3/TextField'
 import { LIST_PATH } from '@/app/paths'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { parseInvite } from './parseInvite'
 import './landing.css'
 

@@ -9,7 +9,7 @@ import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
 import { addSuggestedItems, readGroupSnapshot, type GroupSnapshot } from '@/data/suggested'
 import { Chip } from '@/components/m3/Chip'
 import { LIST_MODELS, type ListModel } from '@/domain/listModels'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { isSuggestHandled, markSuggestHandled } from '../Welcome/welcomeSeen'
 
 const initialMarked = (m: ListModel) =>

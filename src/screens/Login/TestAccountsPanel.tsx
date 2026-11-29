@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TEST_ACCOUNTS } from '../../../scripts/seed/accounts.ts'
 import { authErrorMessage, signInWithEmail } from '@/data/auth'
 import { Button } from '@/components/m3/Button'
-import { devStrings } from '@/strings/pt-BR'
+import { devStrings } from '@/strings'
 import '../auth.css'
 
 /** Emulator-only quick login (S-050). Only imported when VITE_USE_EMULATOR === 'true'. */

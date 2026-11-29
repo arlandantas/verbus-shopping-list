@@ -11,7 +11,7 @@ import { useLocalPref } from '@/hooks/useLocalPref'
 import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
 import { useCatalog } from '@/screens/List/useCatalog'
 import { useItems } from '@/screens/List/useItems'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CatalogPicker } from './CatalogPicker'
 import { PantryRow } from './PantryRow'
 

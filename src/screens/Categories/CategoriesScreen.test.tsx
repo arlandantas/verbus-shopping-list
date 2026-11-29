@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import type { Category } from '@/data/converters'
 import { icons } from '@/components/m3/icons'
 import { MASTER_CATEGORY_NAMES } from '@/domain/listModels'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { CategoriesScreen } from './CategoriesScreen'
 
 const h = vi.hoisted(() => ({

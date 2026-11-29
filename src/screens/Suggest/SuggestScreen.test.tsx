@@ -4,7 +4,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { SuggestScreen } from './SuggestScreen'
 import { LIST_MODELS } from '@/domain/listModels'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const h = vi.hoisted(() => ({ read: vi.fn(), add: vi.fn() }))
 vi.mock('@/data/suggested', () => ({ readGroupSnapshot: h.read, addSuggestedItems: h.add }))

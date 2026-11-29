@@ -4,7 +4,7 @@ import { deleteItem, setItemTag, updateItemDetails, type ItemPatch } from '@/dat
 import { BottomSheet } from '@/components/m3/BottomSheet'
 import { Dialog } from '@/components/m3/Dialog'
 import type { ItemTag } from '@/domain/tags'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { ItemForm } from './ItemForm'
 
 interface Props {

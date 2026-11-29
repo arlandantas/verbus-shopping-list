@@ -22,7 +22,7 @@ import { TopAppBar } from '@/components/m3/TopAppBar'
 import { ListItem } from '@/components/m3/ListItem'
 import { Snackbar } from '@/components/m3/Snackbar'
 import { Loading } from '@/components/Loading'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import './history.css'
 
 const dayMonth = (d: Date) =>

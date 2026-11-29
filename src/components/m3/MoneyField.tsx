@@ -1,5 +1,5 @@
 import { MAX_PRICE_CENTS, formatBRL } from '@/domain/price'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { TextField } from './TextField'
 
 interface Props {

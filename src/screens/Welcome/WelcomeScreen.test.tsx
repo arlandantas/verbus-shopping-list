@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { WelcomeScreen } from './WelcomeScreen'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const h = vi.hoisted(() => ({ on: true, set: vi.fn(() => Promise.resolve()) }))
 vi.mock('@/data/families', () => ({ setRecurringEnabled: h.set }))

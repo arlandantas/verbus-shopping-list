@@ -1,5 +1,5 @@
 import { Dialog } from '@/components/m3/Dialog'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 type Props = { name: string; onClose: () => void; onConfirm: () => void }
 

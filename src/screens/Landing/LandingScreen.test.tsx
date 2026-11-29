@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import { describe, expect, it } from 'vitest'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { LandingScreen } from './LandingScreen'
 import { parseInvite } from './parseInvite'
 

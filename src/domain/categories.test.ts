@@ -1,6 +1,6 @@
 import { MASTER_CATEGORY_NAMES } from './listModels'
 import { describe, expect, it } from 'vitest'
-import { strings } from '../strings/pt-BR'
+import { strings } from '@/strings'
 import {
   cartCount,
   categorySuggestions,

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { FamilyScreen } from './FamilyScreen'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 vi.mock('@/data/removeMember', () => ({ removeMember: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({

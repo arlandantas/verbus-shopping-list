@@ -9,7 +9,7 @@ import {
   type User,
 } from 'firebase/auth'
 import { auth } from '@/data/firebase'
-import { devStrings, strings } from '@/strings/pt-BR'
+import { devStrings, strings } from '@/strings'
 import { ensureUserProfile, type AuthUser } from './users'
 
 export type { AuthUser }

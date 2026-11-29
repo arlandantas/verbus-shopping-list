@@ -4,7 +4,7 @@ import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { Dialog } from '@/components/m3/Dialog'
 import { Button } from '@/components/m3/Button'
 import { IconButton } from '@/components/m3/IconButton'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import '../auth.css'
 
 interface Props {

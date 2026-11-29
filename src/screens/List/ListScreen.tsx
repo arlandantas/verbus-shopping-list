@@ -17,7 +17,7 @@ import { addItem, addItems, setItemStatus, toggleItemStatus } from '@/data/items
 import { toNameKey } from '@/domain/nameKey'
 import { parseItemText, type ParsedItem } from '@/domain/itemText'
 import type { PasteResult, PasteRow } from '@/domain/pasteList'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { GroupSwitcher } from './GroupSwitcher'
 import { AddItemBar } from './AddItemBar'
 import { CartProgress } from './CartProgress'

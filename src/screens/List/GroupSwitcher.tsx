@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router'
 import { useFamily } from '@/app/FamilyProvider'
 import { BottomSheet } from '@/components/m3/BottomSheet'
 import { Icon } from '@/components/m3/Icon'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const ROW =
   'flex min-h-12 w-full items-center gap-3 rounded px-4 text-left text-base text-on-surface'

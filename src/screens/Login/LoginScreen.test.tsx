@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { LoginScreen } from './LoginScreen'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 const h = vi.hoisted(() => ({ signInWithEmail: vi.fn(), signInWithGoogle: vi.fn() }))
 vi.mock('@/data/auth', () => ({

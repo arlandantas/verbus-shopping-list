@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { formatBRL as brl } from '@/domain/price'
 
 const formatBRL = (c: number) => brl(c).replace(/\s/g, ' ')
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { HistoryScreen } from './HistoryScreen'
 
 const h = vi.hoisted(() => ({ purchases: null as unknown[] | null }))

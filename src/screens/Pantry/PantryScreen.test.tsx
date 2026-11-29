@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import type { CatalogEntry, Item } from '@/data/converters'
 import { icons } from '@/components/m3/icons'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { PantryScreen } from './PantryScreen'
 
 const h = vi.hoisted(() => ({

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import { IconButton } from './IconButton'
 import './overlay.css'
 

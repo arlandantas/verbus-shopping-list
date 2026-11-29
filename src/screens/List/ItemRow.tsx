@@ -8,7 +8,7 @@ import { IconButton } from '@/components/m3/IconButton'
 import { ListItem } from '@/components/m3/ListItem'
 import { TagChip } from '@/components/TagChip'
 import { MarkedBy } from '@/components/MarkedBy'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 /** Tapping the row (or its checkbox) toggles; the trailing edit button only opens the sheet. */
 export function ItemRow({

@@ -6,7 +6,7 @@ import { useFamily } from '@/app/FamilyProvider'
 import { Button } from '@/components/m3/Button'
 import { setRecurringEnabled } from '@/data/families'
 import { fireAndForget } from '@/data/writeErrors'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 import '@/components/m3/overlay.css'
 import { WELCOME_NEXT, hasSeenWelcome, markWelcomeSeen } from './welcomeSeen'
 

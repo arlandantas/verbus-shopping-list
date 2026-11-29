@@ -1,5 +1,5 @@
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
-import { strings } from '@/strings/pt-BR'
+import { strings } from '@/strings'
 
 export function OfflineBadge() {
   const online = useOnlineStatus()
