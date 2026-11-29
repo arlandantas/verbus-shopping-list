@@ -3,7 +3,14 @@ import {
   assertSucceeds,
   type RulesTestEnvironment,
 } from '@firebase/rules-unit-testing'
-import { arrayUnion, doc, serverTimestamp, updateDoc, writeBatch } from 'firebase/firestore'
+import {
+  arrayUnion,
+  deleteField,
+  doc,
+  serverTimestamp,
+  updateDoc,
+  writeBatch,
+} from 'firebase/firestore'
 import { anon, asUser, seed, setupEnv } from './support'
 
 let env: RulesTestEnvironment
@@ -44,6 +51,12 @@ beforeEach(async () => {
       createdAt: new Date(),
     },
     'users/carol': { displayName: 'C', email: 'c@x.com', groupIds: [], createdAt: new Date() },
+    'invites/KFFC2345': {
+      familyId: 'F2',
+      familyName: 'Off',
+      createdBy: 'alice',
+      createdAt: new Date(),
+    },
   })
 })
 
@@ -137,5 +150,30 @@ describe('S-139 AC3: the toggle does not widen the update', () => {
 describe('S-139 AC4: group with pricesEnabled false keeps working', () => {
   it('a member can still leave it', async () => {
     await assertSucceeds(updateDoc(doc(asUser(env, 'bob'), 'families/F2'), { members: ['alice'] }))
+  })
+
+  it('a newcomer can still join it', async () => {
+    const db = asUser(env, 'carol')
+    const b = writeBatch(db)
+    b.update(doc(db, 'families/F2'), { members: ['alice', 'bob', 'carol'], joinCode: 'KFFC2345' })
+    b.update(doc(db, 'users/carol'), { groupIds: ['F2'] })
+    await assertSucceeds(b.commit())
+  })
+
+  it('the owner can still remove a member, and a non-owner cannot', async () => {
+    await assertFails(updateDoc(doc(asUser(env, 'bob'), 'families/F2'), { members: ['bob'] }))
+    await assertSucceeds(
+      updateDoc(doc(asUser(env, 'alice'), 'families/F2'), { members: ['alice'] }),
+    )
+  })
+
+  it('denies deleting the key', async () => {
+    await assertFails(
+      updateDoc(doc(asUser(env, 'alice'), 'families/F2'), { pricesEnabled: deleteField() }),
+    )
+  })
+
+  it('denies toggling a removed member (stale) and an archived non-member view', async () => {
+    await assertFails(updateDoc(doc(asUser(env, 'carol'), 'families/F2'), { pricesEnabled: true }))
   })
 })

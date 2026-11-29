@@ -139,7 +139,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-120 | UX | Guarda-chuva: sair de um grupo (dono passa ao mais antigo); último membro arquiva (ADR-0032); feita por S-136..S-138, marcar `done` com a S-138 | done | S-138 |
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
 | S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
-| S-139 | UX | Regras: chave `pricesEnabled` no grupo (criar + alternar; suíte adversarial; ADR-0034) | todo | S-118 |
+| S-139 | UX | Regras: chave `pricesEnabled` no grupo (criar + alternar; suíte adversarial; ADR-0034) | done | S-118 |
 | S-140 | UX | Dados e switches: `pricesEnabled` no conversor, criar grupo e tela do Grupo | todo | S-139 |
 | S-141 | UX | Desligado: sem valor no item, na lista e na edição do histórico (histórico segue mostrando) | todo | S-140 |
 | S-142 | UX | Desligado: Finalizar compra sem Mercado nem valores; grava sem preço | todo | S-140 |
