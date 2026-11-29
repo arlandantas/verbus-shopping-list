@@ -5,7 +5,7 @@ import { useFamily } from '@/app/FamilyProvider'
 import { signOut } from '@/data/auth'
 import { leaveGroup } from '@/data/leaveGroup'
 import { removeMember } from '@/data/removeMember'
-import { MAX_GROUPS_PER_USER, setRecurringEnabled } from '@/data/families'
+import { MAX_GROUPS_PER_USER, setPricesEnabled, setRecurringEnabled } from '@/data/families'
 import { Dialog } from '@/components/m3/Dialog'
 import { Button } from '@/components/m3/Button'
 import { Snackbar } from '@/components/m3/Snackbar'
@@ -18,6 +18,7 @@ import { useMemberNames } from '@/hooks/useMemberNames'
 import { Loading } from '@/components/Loading'
 import { strings } from '@/strings/pt-BR'
 import { fireAndForget } from '@/data/writeErrors'
+import { PricesToggle } from './PricesToggle'
 import { RecurringToggle } from './RecurringToggle'
 import { RenameGroup } from './RenameGroup'
 import { InviteCard } from './InviteCard'
@@ -147,6 +148,11 @@ export function FamilyScreen() {
           asRow
           checked={family.family.recurringEnabled}
           onChange={(v) => fireAndForget(setRecurringEnabled(family.family.id, v))}
+        />
+        <PricesToggle
+          asRow
+          checked={family.family.pricesEnabled}
+          onChange={(v) => fireAndForget(setPricesEnabled(family.family.id, v))}
         />
         <InviteCard
           familyId={family.family.id}

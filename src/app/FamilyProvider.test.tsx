@@ -68,6 +68,7 @@ const group = (id: string, age = 0): Family => ({
   ownerId: 'u1',
   inviteCode: 'ABCD2345',
   recurringEnabled: true,
+  pricesEnabled: true,
   createdAt: new Date(2026, 0, 1 + age),
 })
 

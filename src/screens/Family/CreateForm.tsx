@@ -5,6 +5,7 @@ import { TextField } from '@/components/m3/TextField'
 import { GroupLimitReached, createFamily } from '@/data/families'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { strings } from '@/strings/pt-BR'
+import { PricesToggle } from './PricesToggle'
 import { RecurringToggle } from './RecurringToggle'
 import '../auth.css'
 
@@ -14,6 +15,7 @@ export function CreateForm({ onCreated }: { onCreated?: (familyId: string) => vo
   const online = useOnlineStatus()
   const [name, setName] = useState('')
   const [recurring, setRecurring] = useState(true)
+  const [prices, setPrices] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -25,7 +27,10 @@ export function CreateForm({ onCreated }: { onCreated?: (familyId: string) => vo
     setError(null)
     try {
       requestWelcome()
-      const { familyId } = await createFamily(trimmed, recurring)
+      const { familyId } = await createFamily(trimmed, {
+        recurringEnabled: recurring,
+        pricesEnabled: prices,
+      })
       onCreated?.(familyId)
     } catch (err) {
       cancelWelcome()
@@ -45,6 +50,7 @@ export function CreateForm({ onCreated }: { onCreated?: (familyId: string) => vo
         onChange={(e) => setName(e.target.value)}
       />
       <RecurringToggle checked={recurring} onChange={setRecurring} />
+      <PricesToggle checked={prices} onChange={setPrices} />
       {!online && <p className="auth-warning">{t.offlineWarning}</p>}
       {error && (
         <p role="alert" className="auth-error">

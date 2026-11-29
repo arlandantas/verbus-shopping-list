@@ -10,6 +10,7 @@ import {
   getInvitePreview,
   joinFamilyByCode,
   renameFamily,
+  setPricesEnabled,
   rotateInviteCode,
   watchFamily,
   watchMyGroups,
@@ -188,6 +189,43 @@ describe('S-088: multi-group create, limit and watchMyGroups', () => {
     expect(p?.groupIds).toEqual([old.familyId, other.familyId])
     expect(p?.familyId).toBe(old.familyId)
     expect((await groupsOf(u.uid, 2)).map((g) => g.id)).toEqual([old.familyId, other.familyId])
+  })
+})
+
+describe('S-140: pricesEnabled', () => {
+  it('AC2: createFamily writes it explicitly; setPricesEnabled flips only that key', async () => {
+    await signUp('pri')
+    const a = await createFamily('A')
+    const b = await createFamily('B', { pricesEnabled: false })
+    const ref = (id: string) => doc(db, 'families', id)
+    expect((await getDoc(ref(a.familyId))).data()?.pricesEnabled).toBe(true)
+    expect((await getDoc(ref(b.familyId))).data()?.pricesEnabled).toBe(false)
+    const before = (await getDoc(ref(a.familyId))).data()
+    await setPricesEnabled(a.familyId, false)
+    expect((await getDoc(ref(a.familyId))).data()).toEqual({ ...before, pricesEnabled: false })
+  })
+  it('AC1: converter reads absent as true and the stored value otherwise', async () => {
+    await signUp('pri2')
+    const { familyId } = await createFamily('A')
+    const got = (v: boolean | null) => v
+    const seen: boolean[] = []
+    await new Promise<void>((resolve) => {
+      const off = watchFamily(familyId, (f) => {
+        if (f) seen.push(got(f.pricesEnabled) as boolean)
+        off()
+        resolve()
+      })
+    })
+    expect(seen).toEqual([true])
+    await setPricesEnabled(familyId, false)
+    await new Promise<void>((resolve) => {
+      const off = watchFamily(familyId, (f) => {
+        if (f) seen.push(f.pricesEnabled)
+        off()
+        resolve()
+      })
+    })
+    expect(seen).toEqual([true, false])
   })
 })
 

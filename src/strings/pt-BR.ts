@@ -1,5 +1,6 @@
 import { landing } from './landing.ts'
 import { leave } from './leave.ts'
+import { prices } from './prices.ts'
 import { suggest } from './suggest.ts'
 import { welcome } from './welcome.ts'
 
@@ -50,6 +51,7 @@ export const strings = {
       save: 'Salvar',
       cancel: 'Cancelar',
     },
+    prices,
     recurring: {
       label: 'Usar a Despensa',
       explain:
