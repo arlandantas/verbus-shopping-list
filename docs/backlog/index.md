@@ -111,7 +111,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-098 | E-UX | Paleta verde do designer nos tokens M3 (semente #2E6A4F, claro e escuro) | done | S-095 |
 | S-096 | E-UX | Barra de progresso "N de M no carrinho" no topo da Lista, fixa ao rolar, oculta com lista vazia (ADR-0037); onda 4, 1ª | done | S-095, S-145 |
 | S-097 | E-UX | Guarda-chuva: etiqueta fixa Urgente/Essencial/Desejo por item (ADR-0038); feita por S-146..S-148, marcar `done` com a S-148 | done | S-148 |
-| S-099 | E-UX | Guarda-chuva: i18n pt-BR/en/es, idioma no perfil (ADR-0039); feita por S-149..S-154, marcar `done` com a última | todo | S-153, S-154 |
+| S-099 | E-UX | Guarda-chuva: i18n pt-BR/en/es, idioma no perfil (ADR-0039); feita por S-149..S-154, marcar `done` com a última | done | S-153, S-154 |
 | E-MCP | — | Épico futuro: servidor MCP para agentes de IA/chatbot lerem e editarem a lista; exige ADR (autenticação, hospedagem fora do "sem servidor") | todo | E-UX |
 | S-100 | E-UX | Nome "Nosso Carrinho" no app, aba, manifest e landing; ícone PWA de carrinho simples (placeholder verde) | done | S-098 |
 | S-101 | M6 | Aviso de instalação em todas as plataformas (Chromium com botão, iOS, Mac Safari, Firefox Android) | done | S-080 |
@@ -167,5 +167,5 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-150 | E-UX | i18n: `@/strings` com binding vivo, `setLocale`/`resolveLocale`, remontagem; troca mecânica dos imports | done | S-096, S-148 |
 | S-151 | E-UX | i18n: dicionário en completo + teste de paridade de chaves | done | S-150 |
 | S-152 | E-UX | i18n: dicionário es completo | done | S-151 |
-| S-153 | E-UX | i18n: `users.locale`, cache local e seletor "Idioma" na tela Grupo | todo | S-149, S-152 |
+| S-153 | E-UX | i18n: `users.locale`, cache local e seletor "Idioma" na tela Grupo | done | S-149, S-152 |
 | S-154 | E-UX | i18n: datas e meses no idioma ativo (moeda/números seguem pt-BR) | done | S-150 |
