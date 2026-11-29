@@ -4,9 +4,11 @@ import {
   onSnapshot,
   serverTimestamp,
   setDoc,
+  updateDoc,
   type Unsubscribe,
 } from 'firebase/firestore'
 import { db } from '@/data/firebase'
+import type { Locale } from '@/domain/locale'
 import { userConverter, type UserProfile } from './converters'
 
 export interface AuthUser {
@@ -33,4 +35,9 @@ export function watchUser(uid: string, cb: (user: UserProfile | null) => void): 
     { includeMetadataChanges: true },
     (snap) => cb(snap.exists() ? snap.data({ serverTimestamps: 'estimate' }) : null),
   )
+}
+
+/** Saves the UI language on the profile; `null` = automatic (browser). Only touches `locale`. */
+export function setUserLocale(uid: string, locale: Locale | null): Promise<void> {
+  return updateDoc(doc(db, 'users', uid), { locale })
 }

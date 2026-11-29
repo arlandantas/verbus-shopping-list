@@ -2,6 +2,7 @@ import { checkoutExtra } from './checkout.ts'
 import { extras } from './extras.ts'
 import { landing } from './landing.ts'
 import { leave } from './leave.ts'
+import { account } from './locale.ts'
 import { prices } from './prices.ts'
 import { suggest } from './suggest.ts'
 import { welcome } from './welcome.ts'
@@ -45,6 +46,7 @@ export const strings = {
     membersSection: 'Membros',
     goToList: 'Ir para a lista',
     leave,
+    account,
     rename: {
       row: 'Renomear grupo',
       title: 'Renomear grupo',

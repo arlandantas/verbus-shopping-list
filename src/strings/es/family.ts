@@ -1,5 +1,6 @@
 import type { Strings } from '..'
 import { leave } from './leave'
+import { account } from './locale'
 import { prices } from './prices'
 
 export const family: Strings['family'] = {
@@ -14,6 +15,7 @@ export const family: Strings['family'] = {
   membersSection: 'Miembros',
   goToList: 'Ir a la lista',
   leave,
+  account,
   rename: { row: 'Renombrar grupo', title: 'Renombrar grupo', save: 'Guardar', cancel: 'Cancelar' },
   prices,
   recurring: {

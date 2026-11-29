@@ -22,6 +22,7 @@ vi.mock('@/data/families', () => ({
 }))
 vi.mock('@/hooks/useOnlineStatus', () => ({ useOnlineStatus: () => true }))
 vi.mock('@/hooks/useMemberNames', () => ({ useMemberNames: () => undefined }))
+vi.mock('@/data/users', () => ({ setUserLocale: vi.fn(() => Promise.resolve()) }))
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({ status: 'none', groups: [], setActiveGroup: vi.fn() }),
 }))

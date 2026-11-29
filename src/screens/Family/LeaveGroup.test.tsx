@@ -27,6 +27,7 @@ vi.mock('@/data/families', () => ({
 }))
 vi.mock('@/hooks/useOnlineStatus', () => ({ useOnlineStatus: () => h.online }))
 vi.mock('@/hooks/useMemberNames', () => ({ useMemberNames: () => ({ u1: 'Ana', u2: 'Beto' }) }))
+vi.mock('@/data/users', () => ({ setUserLocale: vi.fn(() => Promise.resolve()) }))
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({
     status: 'ready',

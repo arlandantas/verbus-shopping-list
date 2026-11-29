@@ -5,6 +5,9 @@ import { watchMyGroups } from '@/data/families'
 import { reconcileGroupLedger } from '@/data/leaveGroup'
 import { ensureMemberProfile } from '@/data/members'
 import { watchUser } from '@/data/users'
+import { resolveLocale, type Locale } from '@/domain/locale'
+import { browserLanguages, clearLocaleCache, writeLocaleCache } from '@/app/localeCache'
+import { getLocale, setLocale } from '@/strings'
 
 export type FamilyState = {
   /** All groups the user belongs to, oldest first (ADR-0024). */
@@ -13,6 +16,8 @@ export type FamilyState = {
   setActiveGroup: (id: string) => void
   /** Forgets the remembered choice of `id` (after leaving it) so the next group takes over. */
   forgetGroup: (id: string) => void
+  /** UI language saved on the profile; null = automatic (ADR-0039). */
+  locale: Locale | null
 } & (
   | { status: 'loading'; family: null }
   | { status: 'none'; family: null }
@@ -24,6 +29,7 @@ const NO_GROUPS = {
   groups: [] as Family[],
   setActiveGroup: () => undefined,
   forgetGroup: () => undefined,
+  locale: null as Locale | null,
 }
 const LOADING: FamilyState = { ...NO_GROUPS, status: 'loading', family: null }
 const FamilyContext = createContext<FamilyState>(LOADING)
@@ -73,6 +79,16 @@ export function FamilyProvider({ children }: { children: ReactNode }) {
     )
   }, [uid, attempt])
 
+  const profileLocale = profile ? profile.locale : undefined
+  useEffect(() => {
+    if (profileLocale === undefined) return
+    // The profile wins; "automatic" (null) drops the device cache and follows the browser.
+    if (profileLocale) writeLocaleCache(profileLocale)
+    else clearLocaleCache()
+    const target = resolveLocale(profileLocale, null, browserLanguages())
+    if (target !== getLocale()) setLocale(target)
+  }, [profileLocale])
+
   const displayName = profile?.displayName ?? ''
   const resolved = groups && profile ? groups : undefined
   const active =
@@ -120,6 +136,7 @@ export function FamilyProvider({ children }: { children: ReactNode }) {
     groups: resolved ?? [],
     setActiveGroup,
     forgetGroup,
+    locale: profileLocale ?? null,
   }
   let state: FamilyState = LOADING
   if (active === null) state = { ...common, status: 'none', family: null }

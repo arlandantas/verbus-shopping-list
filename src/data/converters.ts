@@ -1,4 +1,5 @@
 import type { FirestoreDataConverter } from 'firebase/firestore'
+import { isLocale, type Locale } from '@/domain/locale'
 import type { Unit } from '@/domain/units'
 import { parseItemTag, type ItemTag } from '@/domain/tags'
 
@@ -6,6 +7,8 @@ export interface UserProfile {
   displayName: string
   email: string
   familyId: string | null
+  /** UI language chosen by the user; null = follow the browser (ADR-0039). */
+  locale: Locale | null
   createdAt: Date
 }
 
@@ -34,6 +37,7 @@ export const userConverter: FirestoreDataConverter<UserProfile> = {
       email: d.email,
       // Until S-088 (multi-group UI) the single group is the legacy pointer or the first ledger entry.
       familyId: d.familyId ?? d.groupIds?.[0] ?? null,
+      locale: isLocale(d.locale) ? d.locale : null,
       createdAt: d.createdAt.toDate(),
     }
   },

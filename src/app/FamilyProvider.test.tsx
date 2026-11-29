@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { act, render, screen } from '@testing-library/react'
 import { FamilyProvider, useFamily } from '@/app/FamilyProvider'
 import type { Family, UserProfile } from '@/data/converters'
+import { getLocale, setLocale, subscribeLocale } from '@/strings'
 
 let emitUser: (u: UserProfile | null) => void = () => undefined
 let emitGroups: (g: Family[], meta?: { fromServer: boolean; ids: string[] }) => void = () =>
@@ -59,6 +60,7 @@ const profile = (familyId: string | null = null): UserProfile => ({
   displayName: 'Ana',
   email: 'a@b.co',
   familyId,
+  locale: null,
   createdAt: new Date(),
 })
 const group = (id: string, age = 0): Family => ({
@@ -195,5 +197,30 @@ describe('FamilyProvider', () => {
     act(() => emitGroups([group('g1')], { fromServer: true, ids: ['g1'] }))
     expect(reconcile).toHaveBeenCalledTimes(1)
     expect(reconcile).toHaveBeenCalledWith('u1', ['g1'])
+  })
+
+  it('S-153 AC5: profile locale is applied and cached; automatic clears cache and follows browser', () => {
+    vi.stubGlobal('navigator', { languages: ['es-AR'] })
+    localStorage.setItem('ns-locale', 'en')
+    setLocale('en')
+    setup({ ...profile(), locale: 'es' }, [group('g1')])
+    expect(getLocale()).toBe('es')
+    expect(localStorage.getItem('ns-locale')).toBe('es')
+    act(() => emitUser({ ...profile(), locale: 'en' }))
+    expect(getLocale()).toBe('en')
+    expect(localStorage.getItem('ns-locale')).toBe('en')
+    act(() => emitUser({ ...profile(), locale: null }))
+    expect(localStorage.getItem('ns-locale')).toBeNull()
+    expect(getLocale()).toBe('es')
+    vi.unstubAllGlobals()
+  })
+
+  it('S-153 AC5: does not call setLocale when the profile locale is already active', () => {
+    setLocale('en')
+    const spy = vi.fn()
+    const unsub = subscribeLocale(spy)
+    setup({ ...profile(), locale: 'en' }, [group('g1')])
+    expect(spy).not.toHaveBeenCalled()
+    unsub()
   })
 })

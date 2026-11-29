@@ -24,6 +24,7 @@ import { RecurringToggle } from './RecurringToggle'
 import { RenameGroup } from './RenameGroup'
 import { InviteCard } from './InviteCard'
 import { GroupRow } from './GroupRow'
+import { LanguageSelect } from './LanguageSelect'
 import { LeaveGroupDialog } from './LeaveGroupDialog'
 import { RemoveMemberDialog } from './RemoveMemberDialog'
 import { CreateForm } from './CreateForm'
@@ -211,7 +212,10 @@ export function FamilyScreen() {
           />
         }
       />
-      <div className="flex flex-col gap-4 p-4">{body}</div>
+      <div className="flex flex-col gap-4 p-4">
+        {body}
+        {family.status !== 'loading' && <LanguageSelect value={family.locale} />}
+      </div>
       {confirmLeave && family.status === 'ready' && (
         <LeaveGroupDialog
           lastMember={family.family.members.length <= 1}
