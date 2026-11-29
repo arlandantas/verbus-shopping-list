@@ -1,16 +1,15 @@
 import type { PurchaseLine } from '@/data/converters'
 import { groupByPurchase } from '@/domain/history'
+import { dateFormatter } from '@/domain/dateFormat'
 import { formatBRL } from '@/domain/price'
-import { strings } from '@/strings'
+import { getLocale, strings } from '@/strings'
 import { LineRow } from './LineRow'
 
-const parts = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' })
-
-/** "sáb, 14 de nov" */
+/** "sáb, 14 de nov" (pt-BR), "Sat, Nov 14" (en), in the active locale. */
 export function formatPurchaseDay(d: Date): string {
-  const p = Object.fromEntries(
-    parts.formatToParts(d).map((x) => [x.type, x.value.replace('.', '')]),
-  )
+  const f = dateFormatter({ weekday: 'short', day: 'numeric', month: 'short' })
+  if (getLocale() !== 'pt-BR') return f.format(d).replace(/\./g, '')
+  const p = Object.fromEntries(f.formatToParts(d).map((x) => [x.type, x.value.replace('.', '')]))
   return `${p.weekday}, ${p.day} de ${p.month}`
 }
 

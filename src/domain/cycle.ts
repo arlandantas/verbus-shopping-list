@@ -1,3 +1,5 @@
+import { dateFormatter } from './dateFormat'
+
 const CYCLE_RE = /^[0-9]{4}-(0[1-9]|1[0-2])$/
 
 export function isCycle(value: string): boolean {
@@ -10,11 +12,8 @@ export function cycleOf(date: Date): string {
   return `${date.getFullYear()}-${month}`
 }
 
-/** "2026-11" -> "novembro de 2026". */
+/** "2026-11" -> "novembro de 2026" (pt-BR), "November 2026" (en), in the active locale. */
 export function formatCycle(cycle: string): string {
   const [year, month] = cycle.split('-').map(Number)
-  const name = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(
-    new Date(year, month - 1, 1),
-  )
-  return `${name} de ${year}`
+  return dateFormatter({ month: 'long', year: 'numeric' }).format(new Date(year, month - 1, 1))
 }

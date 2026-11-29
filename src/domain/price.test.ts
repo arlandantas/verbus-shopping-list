@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { setLocale } from '@/strings'
 import { formatBRL, parsePriceBRL } from './price'
 
 describe('S-035 AC2: parsePriceBRL accepts', () => {
@@ -32,5 +33,16 @@ describe('S-035 AC4: formatBRL', () => {
   it('formats cents', () => {
     expect(formatBRL(1290).replace(/\s/g, ' ')).toBe('R$ 12,90')
     expect(formatBRL(123450).replace(/\s/g, ' ')).toBe('R$ 1.234,50')
+  })
+})
+
+describe('S-154 AC3: formatBRL ignores the UI locale', () => {
+  it('stays pt-BR/BRL with en active', () => {
+    setLocale('en')
+    try {
+      expect(formatBRL(1290).replace(/\s/g, ' ')).toBe('R$ 12,90')
+    } finally {
+      setLocale('pt-BR')
+    }
   })
 })
