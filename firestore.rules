@@ -426,12 +426,15 @@ service cloud.firestore {
         allow read: if isMember(familyId);
         allow create: if isMember(familyId) && validPurchaseLine(request.resource.data, familyId);
         // ADR-0021: past lines may be corrected in quantity, unit and price only.
-        allow update: if isMember(familyId)
-          && request.resource.data.diff(resource.data).affectedKeys()
+        allow update: if isMember(familyId) && (
+          (request.resource.data.diff(resource.data).affectedKeys()
             .hasOnly(['quantity', 'unit', 'priceCents'])
           && validQuantity(request.resource.data.quantity)
           && validUnit(request.resource.data.unit)
-          && validPriceCents(request.resource.data.priceCents, 10000000);
+          && validPriceCents(request.resource.data.priceCents, 10000000))
+          // ADR-0035 (S-106): hide a line from history; one-way, alone, create never sets it.
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['removed'])
+          && request.resource.data.removed == true));
         allow delete: if false;
       }
 
