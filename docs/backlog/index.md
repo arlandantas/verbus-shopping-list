@@ -110,7 +110,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-095 | E-UX | Landing page para visitantes: CTA criar conta e CTA de convite (só tokens de cor) | done | S-012 |
 | S-098 | E-UX | Paleta verde do designer nos tokens M3 (semente #2E6A4F, claro e escuro) | done | S-095 |
 | S-096 | E-UX | Barra de progresso "N de M no carrinho" no topo da Lista, fixa ao rolar, oculta com lista vazia (ADR-0037); onda 4, 1ª | done | S-095, S-145 |
-| S-097 | E-UX | Guarda-chuva: etiqueta fixa Urgente/Essencial/Desejo por item (ADR-0038); feita por S-146..S-148, marcar `done` com a S-148 | todo | S-148 |
+| S-097 | E-UX | Guarda-chuva: etiqueta fixa Urgente/Essencial/Desejo por item (ADR-0038); feita por S-146..S-148, marcar `done` com a S-148 | done | S-148 |
 | S-099 | E-UX | Guarda-chuva: i18n pt-BR/en/es, idioma no perfil (ADR-0039); feita por S-149..S-154, marcar `done` com a última | todo | S-153, S-154 |
 | E-MCP | — | Épico futuro: servidor MCP para agentes de IA/chatbot lerem e editarem a lista; exige ADR (autenticação, hospedagem fora do "sem servidor") | todo | E-UX |
 | S-100 | E-UX | Nome "Nosso Carrinho" no app, aba, manifest e landing; ícone PWA de carrinho simples (placeholder verde) | done | S-098 |
@@ -162,7 +162,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-143 | UX | Histórico: remover uma linha de compra já finalizada (ação por linha; usa `removed` da S-106, totais mantêm valor; muda a spec 50 "Não há apagar linha") | blocked | S-106 |
 | S-146 | E-UX | Regras: `tag` opcional em `items` (enum ou null; legado sem chave; suíte adversarial; ADR-0038) | done | S-139 |
 | S-147 | E-UX | Etiqueta: `ITEM_TAGS`, conversor (ausente → null) e `setItemTag` parcial/offline | done | S-146 |
-| S-148 | E-UX | Etiqueta: chip na linha e escolha única no sheet "Editar item" | todo | S-147 |
+| S-148 | E-UX | Etiqueta: chip na linha e escolha única no sheet "Editar item" | done | S-147 |
 | S-149 | E-UX | Regras: `locale` opcional no perfil `users` (enum ou null; só o dono; suíte adversarial; ADR-0039) | done | S-136 |
 | S-150 | E-UX | i18n: `@/strings` com binding vivo, `setLocale`/`resolveLocale`, remontagem; troca mecânica dos imports | todo | S-096, S-148 |
 | S-151 | E-UX | i18n: dicionário en completo + teste de paridade de chaves | todo | S-150 |
