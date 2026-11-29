@@ -164,7 +164,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-147 | E-UX | Etiqueta: `ITEM_TAGS`, conversor (ausente → null) e `setItemTag` parcial/offline | done | S-146 |
 | S-148 | E-UX | Etiqueta: chip na linha e escolha única no sheet "Editar item" | done | S-147 |
 | S-149 | E-UX | Regras: `locale` opcional no perfil `users` (enum ou null; só o dono; suíte adversarial; ADR-0039) | done | S-136 |
-| S-150 | E-UX | i18n: `@/strings` com binding vivo, `setLocale`/`resolveLocale`, remontagem; troca mecânica dos imports | todo | S-096, S-148 |
+| S-150 | E-UX | i18n: `@/strings` com binding vivo, `setLocale`/`resolveLocale`, remontagem; troca mecânica dos imports | done | S-096, S-148 |
 | S-151 | E-UX | i18n: dicionário en completo + teste de paridade de chaves | todo | S-150 |
 | S-152 | E-UX | i18n: dicionário es completo | todo | S-151 |
 | S-153 | E-UX | i18n: `users.locale`, cache local e seletor "Idioma" na tela Grupo | todo | S-149, S-152 |
