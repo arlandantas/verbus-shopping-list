@@ -36,6 +36,7 @@ interface Props {
 /** Fields + footer of the "Editar item" sheet. Price and cart status are independent (ADR-0022). */
 export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props) {
   const { family } = useFamily()
+  const pricesOn = family?.pricesEnabled !== false
   const [name, setName] = useState(item.name)
   const [quantity, setQuantity] = useState(String(item.quantity).replace('.', ','))
   const [unit, setUnit] = useState<Unit>(item.unit)
@@ -65,7 +66,7 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
     const newNote = note.trim() === '' ? null : note.trim()
     if (newNote !== item.note) patch.note = newNote
     if (recurring !== item.recurring) patch.recurring = recurring
-    if (parsedPrice.cents !== item.priceCents) patch.priceCents = parsedPrice.cents
+    if (pricesOn && parsedPrice.cents !== item.priceCents) patch.priceCents = parsedPrice.cents
     if (inCart !== bought) patch.status = inCart ? 'bought' : 'pending'
     onSave(patch)
   }
@@ -133,7 +134,7 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
         checked={inCart}
         onChange={(e) => setInCart(e.target.checked)}
       />
-      <MoneyField label={strings.item.price} value={price} onChange={setPrice} />
+      {pricesOn && <MoneyField label={strings.item.price} value={price} onChange={setPrice} />}
       <div className="flex items-center gap-2 pt-2">
         <Button
           variant="text"

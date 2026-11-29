@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useFamily } from '@/app/FamilyProvider'
 import type { PurchaseLine } from '@/data/converters'
 import type { PurchaseLinePatch } from '@/data/history'
 import { BottomSheet } from '@/components/m3/BottomSheet'
@@ -23,6 +24,8 @@ const unitLabel = (u: Unit) => (u === 'l' ? 'L' : u)
 
 /** "Editar item comprado" sheet (ADR-0021): quantity, unit and price only. Mount while editing. */
 export function EditLineSheet({ line, purchase, onSave, onClose }: Props) {
+  const { family } = useFamily()
+  const pricesOn = family?.pricesEnabled !== false
   const [quantity, setQuantity] = useState(String(line.quantity).replace('.', ','))
   const [unit, setUnit] = useState<Unit>(line.unit)
   const [price, setPrice] = useState(
@@ -38,7 +41,7 @@ export function EditLineSheet({ line, purchase, onSave, onClose }: Props) {
     const patch: PurchaseLinePatch = {}
     if (qty !== line.quantity) patch.quantity = qty
     if (unit !== line.unit) patch.unit = unit
-    if (parsed.cents !== (line.priceCents ?? null)) patch.priceCents = parsed.cents
+    if (pricesOn && parsed.cents !== (line.priceCents ?? null)) patch.priceCents = parsed.cents
     if (Object.keys(patch).length > 0) onSave(patch)
     onClose()
   }
@@ -72,7 +75,7 @@ export function EditLineSheet({ line, purchase, onSave, onClose }: Props) {
             </option>
           ))}
         </Select>
-        <MoneyField label={strings.item.price} value={price} onChange={setPrice} />
+        {pricesOn && <MoneyField label={strings.item.price} value={price} onChange={setPrice} />}
         <div className="flex items-center justify-end gap-2 pt-2">
           <Button variant="text" onClick={onClose}>
             {strings.item.cancel}

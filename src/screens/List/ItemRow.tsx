@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { useFamily } from '@/app/FamilyProvider'
 import type { Item } from '@/data/converters'
 import { formatQuantity } from '@/domain/itemText'
 import { formatBRL } from '@/domain/price'
@@ -22,6 +23,7 @@ export function ItemRow({
   names: Record<string, string> | null
   uid: string | undefined
 }) {
+  const { family } = useFamily()
   const bought = item.status === 'bought'
   const parts = [
     <Fragment key="q">{formatQuantity(item.quantity, item.unit)}</Fragment>,
@@ -45,7 +47,9 @@ export function ItemRow({
       ))}
       trailing={
         <>
-          {item.priceCents != null && <span>{formatBRL(item.priceCents)}</span>}
+          {family?.pricesEnabled !== false && item.priceCents != null && (
+            <span>{formatBRL(item.priceCents)}</span>
+          )}
           <IconButton
             icon="edit"
             label={strings.list.edit(item.name)}
