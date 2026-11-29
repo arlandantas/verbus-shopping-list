@@ -272,3 +272,21 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.landing-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.landing-user__photo {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.landing-greeting {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 500;
+}

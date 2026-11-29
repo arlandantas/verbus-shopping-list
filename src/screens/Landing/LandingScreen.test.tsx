@@ -94,3 +94,31 @@ describe('LandingScreen', () => {
     expect(screen.getByLabelText(t.inviteLabel)).toHaveFocus()
   })
 })
+
+describe('LandingScreen signed in', () => {
+  const setupIn = (user: { name?: string }) =>
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<LandingScreen user={user} />} />
+          <Route path="*" element={<Where />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+  it('S-145 AC2: greets by name, one Abrir minha lista CTA, no sign-up/invite/Entrar', () => {
+    setupIn({ name: 'Ana' })
+    expect(screen.getByText('Olá, Ana')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: t.createAccount })).toBeNull()
+    expect(screen.queryByRole('button', { name: t.haveInvite })).toBeNull()
+    expect(screen.queryByRole('button', { name: t.signIn })).toBeNull()
+    expect(screen.getAllByRole('button', { name: t.openList })).toHaveLength(2)
+  })
+
+  it('S-145 AC2: without a name the greeting is "Olá!"; CTA goes to /lista', () => {
+    setupIn({})
+    expect(screen.getByText('Olá!')).toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: t.openList })[0]!)
+    expect(screen.getByText('at:/lista')).toBeInTheDocument()
+  })
+})

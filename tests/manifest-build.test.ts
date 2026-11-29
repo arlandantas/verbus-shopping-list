@@ -23,10 +23,10 @@ test('S-081 AC3: build under VITE_BASE=/sub/ resolves manifest and html links un
     icons: { src: string; purpose?: string }[]
   }
   expect(m.id).toBe('/sub/')
-  expect(m.start_url).toBe('/sub/')
+  expect(m.start_url).toBe('/sub/lista') // S-145 AC5
   expect(m.scope).toBe('/sub/')
   for (const i of m.icons) {
-    expect(new URL(i.src, `http://x${m.start_url}`).pathname.startsWith('/sub/icons/')).toBe(true)
+    expect(new URL(i.src, `http://x${m.scope}`).pathname.startsWith('/sub/icons/')).toBe(true)
   }
   const any = m.icons.filter((i) => i.purpose === 'any').map((i) => i.src)
   const maskable = m.icons.filter((i) => i.purpose === 'maskable').map((i) => i.src)

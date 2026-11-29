@@ -4,6 +4,7 @@ import { Button } from '@/components/m3/Button'
 import { InstallHint } from '@/components/InstallHint'
 import { Icon, type IconName } from '@/components/m3/Icon'
 import { TextField } from '@/components/m3/TextField'
+import { LIST_PATH } from '@/app/paths'
 import { strings } from '@/strings/pt-BR'
 import { parseInvite } from './parseInvite'
 import './landing.css'
@@ -65,12 +66,19 @@ function PhoneMock(): ReactNode {
   )
 }
 
-export function LandingScreen(): ReactNode {
+export interface LandingUser {
+  name?: string
+  photoURL?: string
+}
+
+/** Signed-in browser mode (ADR-0036): greeting + a single "open my list" CTA. */
+export function LandingScreen({ user }: { user?: LandingUser }): ReactNode {
   const navigate = useNavigate()
   const [inviteOpen, setInviteOpen] = useState(false)
   const [revealTick, setRevealTick] = useState(0)
   const panelRef = useRef<HTMLDivElement>(null)
-  const toLogin = () => navigate('/entrar')
+  const signedIn = user !== undefined
+  const toLogin = () => navigate(signedIn ? LIST_PATH : '/entrar')
 
   // Footer CTA: open the form and bring it into view (it lives in the hero, far above).
   useEffect(() => {
@@ -87,28 +95,56 @@ export function LandingScreen(): ReactNode {
           <Icon name="shopping_cart" size={24} />
           {t.brand}
         </span>
-        <Button variant="text" onClick={toLogin}>
-          {t.signIn}
-        </Button>
+        {signedIn ? (
+          <span className="landing-user">
+            {user.photoURL && (
+              <img
+                src={user.photoURL}
+                alt=""
+                width={32}
+                height={32}
+                className="landing-user__photo"
+              />
+            )}
+            {user.name}
+          </span>
+        ) : (
+          <Button variant="text" onClick={toLogin}>
+            {t.signIn}
+          </Button>
+        )}
       </header>
       <InstallHint />
       <main>
         <section className="landing-hero">
           <div className="landing-hero__copy">
+            {signedIn && (
+              <p className="landing-greeting">
+                {user.name ? t.greeting(user.name) : t.greetingAnon}
+              </p>
+            )}
             <h1>{t.heroTitle}</h1>
             <p className="landing-lead">{t.heroSubtitle}</p>
             <div className="landing-cta">
-              <Button icon="add" onClick={toLogin}>
-                {t.createAccount}
-              </Button>
-              <Button
-                variant="outlined"
-                aria-expanded={inviteOpen}
-                aria-controls="landing-invite-panel"
-                onClick={() => setInviteOpen((o) => !o)}
-              >
-                {t.haveInvite}
-              </Button>
+              {signedIn ? (
+                <Button icon="shopping_cart" onClick={toLogin}>
+                  {t.openList}
+                </Button>
+              ) : (
+                <>
+                  <Button icon="add" onClick={toLogin}>
+                    {t.createAccount}
+                  </Button>
+                  <Button
+                    variant="outlined"
+                    aria-expanded={inviteOpen}
+                    aria-controls="landing-invite-panel"
+                    onClick={() => setInviteOpen((o) => !o)}
+                  >
+                    {t.haveInvite}
+                  </Button>
+                </>
+              )}
             </div>
             <div id="landing-invite-panel" ref={panelRef}>
               {inviteOpen && <InviteForm />}
@@ -153,18 +189,26 @@ export function LandingScreen(): ReactNode {
         <section className="landing-final">
           <h2>{t.finalTitle}</h2>
           <div className="landing-cta">
-            <Button icon="add" onClick={toLogin}>
-              {t.createAccount}
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={() => {
-                setInviteOpen(true)
-                setRevealTick((n) => n + 1)
-              }}
-            >
-              {t.haveInvite}
-            </Button>
+            {signedIn ? (
+              <Button icon="shopping_cart" onClick={toLogin}>
+                {t.openList}
+              </Button>
+            ) : (
+              <>
+                <Button icon="add" onClick={toLogin}>
+                  {t.createAccount}
+                </Button>
+                <Button
+                  variant="outlined"
+                  onClick={() => {
+                    setInviteOpen(true)
+                    setRevealTick((n) => n + 1)
+                  }}
+                >
+                  {t.haveInvite}
+                </Button>
+              </>
+            )}
           </div>
         </section>
       </main>

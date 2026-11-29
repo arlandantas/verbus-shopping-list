@@ -30,7 +30,7 @@ test('S-005 AC1: manifest is installable', async ({ request }) => {
   expect(m.short_name).toBeTruthy()
   expect(m.lang).toBe('pt-BR')
   expect(m.display).toBe('standalone')
-  expect(m.start_url).toBe('/')
+  expect(m.start_url).toBe('/lista') // S-145 AC4
   expect(m.theme_color).toBeTruthy()
   expect(m.id).toBe('/')
   expect(m.description).toBeTruthy()

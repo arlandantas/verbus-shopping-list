@@ -67,7 +67,7 @@ export default defineConfig({
         id: base,
         description: 'Lista de compras compartilhada, com modo mercado e uso offline.',
         orientation: 'portrait',
-        start_url: base,
+        start_url: `${base}lista`,
         scope: base,
         theme_color: '#0f1511',
         background_color: '#0f1511',

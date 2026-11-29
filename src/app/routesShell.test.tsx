@@ -4,9 +4,14 @@ import { MemoryRouter, useLocation } from 'react-router'
 import { AppRoutes } from '@/app/routes'
 import { LIST_PATH } from '@/app/paths'
 
-const fam = vi.hoisted(() => ({ status: 'none' as string, auth: 'signedIn' as string, off: false }))
+const fam = vi.hoisted(() => ({
+  status: 'none' as string,
+  auth: 'signedIn' as string,
+  off: false,
+  name: 'Ana Souza' as string | null,
+}))
 vi.mock('@/app/AuthProvider', () => ({
-  useAuth: () => ({ status: fam.auth, user: { uid: 'u' } }),
+  useAuth: () => ({ status: fam.auth, user: { uid: 'u', displayName: fam.name } }),
 }))
 vi.mock('@/app/FamilyProvider', () => ({
   FamilyProvider: ({ children }: { children: React.ReactNode }) => children,
@@ -27,7 +32,14 @@ vi.mock('@/screens/Categories/CategoriesScreen', () => ({ CategoriesScreen: () =
 vi.mock('@/screens/History/HistoryScreen', () => ({ HistoryScreen: () => null }))
 vi.mock('@/screens/History/CycleScreen', () => ({ CycleScreen: () => null }))
 vi.mock('@/screens/Login/LoginScreen', () => ({ LoginScreen: () => null }))
-vi.mock('@/screens/Landing/LandingScreen', () => ({ LandingScreen: () => null }))
+vi.mock('@/screens/Landing/LandingScreen', () => ({
+  LandingScreen: ({ user }: { user?: { name?: string } }) => (
+    <p>landing:{user ? (user.name ?? '(sem nome)') : 'visitante'}</p>
+  ),
+}))
+
+const standalone = (on: boolean) =>
+  vi.stubGlobal('matchMedia', () => ({ matches: on }) as MediaQueryList)
 
 function Where() {
   return <output data-testid="where">{useLocation().pathname}</output>
@@ -91,7 +103,7 @@ describe('AppRoutes shell', () => {
     expect(screen.getByRole('link', { name: /Lista/ })).toHaveAttribute('aria-current', 'page')
   })
 
-  it.each(['/', '/mercado', '/item/x', '/qualquer', '/despensa'])(
+  it.each(['/mercado', '/item/x', '/qualquer', '/despensa'])(
     'S-144 AC1: %s ends in /lista',
     (path) => {
       fam.status = 'ready'
@@ -123,5 +135,43 @@ describe('AppRoutes shell', () => {
     fam.status = 'none'
     at('/entrar')
     expect(where()).toBe('/grupo')
+  })
+
+  describe('S-145 / signed in', () => {
+    afterEach(() => vi.unstubAllGlobals())
+
+    it.each(['ready', 'none'])('AC1: standalone / ends in the list or /grupo (%s)', (status) => {
+      fam.auth = 'signedIn'
+      fam.status = status
+      standalone(true)
+      at('/')
+      expect(where()).toBe(status === 'ready' ? '/lista' : '/grupo')
+    })
+
+    it('AC2: browser / shows the signed-in landing with the first name, no tabs', () => {
+      fam.auth = 'signedIn'
+      fam.status = 'ready'
+      standalone(false)
+      at('/')
+      expect(where()).toBe('/')
+      expect(screen.getByText('landing:Ana')).toBeInTheDocument()
+      expect(nav()).toBeNull()
+    })
+
+    it('AC2: no display name -> landing without a name', () => {
+      fam.auth = 'signedIn'
+      fam.status = 'ready'
+      fam.name = null
+      standalone(false)
+      at('/')
+      fam.name = 'Ana Souza'
+      expect(screen.getByText('landing:(sem nome)')).toBeInTheDocument()
+    })
+
+    it('AC3: visitor / shows the plain landing', () => {
+      fam.auth = 'signedOut'
+      at('/')
+      expect(screen.getByText('landing:visitante')).toBeInTheDocument()
+    })
   })
 })

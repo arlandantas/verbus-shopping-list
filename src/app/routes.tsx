@@ -5,6 +5,7 @@ import { useAuth } from '@/app/AuthProvider'
 import { FamilyProvider, useFamily } from '@/app/FamilyProvider'
 import { AppShell } from '@/app/AppShell'
 import { LIST_PATH } from '@/app/paths'
+import { isStandalone } from '@/pwa/installHint'
 import { InstallHint } from '@/components/InstallHint'
 import { CheckoutScreen } from '@/screens/Checkout/CheckoutScreen'
 import { CategoriesScreen } from '@/screens/Categories/CategoriesScreen'
@@ -35,6 +36,18 @@ function AfterLogin({ fallback }: { fallback: string }): ReactNode {
   return <Navigate to={peekReturnTo() ?? fallback} replace />
 }
 
+/**
+ * Signed-in `/` (ADR-0036): the installed app goes straight to the list; the browser shows the landing.
+ * The standalone redirect is permanent: apps installed with the old `start_url: /` (and iOS, which never
+ * rereads the manifest) must keep landing on the list.
+ */
+function HomeRoute(): ReactNode {
+  const { user } = useAuth()
+  if (isStandalone(window)) return <Navigate to={LIST_PATH} replace />
+  const name = user?.displayName?.trim().split(/\s+/)[0]
+  return <LandingScreen user={{ name: name || undefined }} />
+}
+
 /** Signed-in routes, guarded by family membership: no family -> only /grupo. */
 function FamilyRoutes(): ReactNode {
   const family = useFamily()
@@ -59,7 +72,7 @@ function FamilyRoutes(): ReactNode {
         path="/entrar"
         element={<AfterLogin fallback={status === 'ready' ? LIST_PATH : '/grupo'} />}
       />
-      <Route path="/" element={<Navigate to={LIST_PATH} replace />} />
+      <Route path="/" element={<HomeRoute />} />
       <Route path="/convite/:code" element={<InviteScreen />} />
       {status === 'ready' ? (
         <Route element={<AppShell />}>
