@@ -11,13 +11,13 @@
 
 ## Navegação
 1. Abas inferiores fixas com ícone e rótulo, visíveis em todas as telas depois de entrar em um grupo:
-   - **Lista** (`/`): seletor do grupo ativo no título (ADR-0024), lista do mês, adicionar, marcar no carrinho, finalizar compra.
+   - **Lista** (`/lista`; `/` é a landing, ADR-0036): seletor do grupo ativo no título (ADR-0024), lista do mês, adicionar, marcar no carrinho, finalizar compra.
    - **Despensa** (`/despensa`): recorrentes.
    - **Histórico** (`/historico`, `/historico/:mes`).
    - **Grupo** (`/grupo`; `/familia` redireciona): convite, criar/entrar em outro grupo, acesso a Categorias, sair.
 2. Subtelas (Categorias, mês do histórico, Finalizar compra) têm barra superior com voltar e mantêm a aba-mãe ativa.
 3. Login, criar/entrar em grupo e abrir convite: sem abas.
-4. Links antigos `/mercado` e `/item/:id` levam à Lista.
+4. Links antigos `/mercado` e `/item/:id` levam à Lista (`/lista`).
 
 ## Componentes reaproveitáveis
 - Bottom sheet modal (edição de item na Lista e de linha no Histórico).

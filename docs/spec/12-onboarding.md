@@ -4,10 +4,11 @@
 
 ## Sequência
 1. **Landing** (visitante sem login, `/`): proposta de valor, CTA "Criar minha conta grátis", CTA "Recebi um convite" (ver `10-auth-family.md`).
+   Logado no navegador, `/` mostra a landing com "Olá, {nome}" e só o CTA **Abrir minha lista**; no app instalado (standalone), `/` abre a Lista (S-122, ADR-0036).
 2. **Entrar ou criar grupo** (`/entrar` → tela do Grupo sem grupo): duas ou três frases curtas (lista compartilhada pelo grupo, todos veem e editam juntos, funciona sem internet). Não fala da Despensa. A ação principal fica acima da dobra em 375×667.
 3. **Boas-vindas** (`/boas-vindas`), logo depois de **criar ou entrar** em um grupo.
 4. **Sugestão de itens** (`/sugestao`), só para grupo vazio.
-5. **Lista**, com estado vazio guiado.
+5. **Lista** (`/lista`, também o `start_url` do app instalado), com estado vazio guiado.
 
 ## Boas-vindas (S-110, S-116)
 - **Modal flutuante** sobre a navegação (reaproveita o visual de `overlay.css`): cobre a barra inferior, sem rolagem da página, `role="dialog"` e `aria-modal`.
