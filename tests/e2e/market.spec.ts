@@ -78,9 +78,9 @@ test('S-028 AC5: counter follows the marks; all checked shows the complete messa
   page,
 }) => {
   await setup(page, ['arroz', 'feijão'])
-  await expect(page.getByText(strings.market.counter(0, 2))).toBeVisible()
+  await expect(page.getByText(strings.progress.text(0, 2))).toBeVisible()
   await box(page, /arroz/).click()
-  await expect(page.getByText(strings.market.counter(1, 2))).toBeVisible()
+  await expect(page.getByText(strings.progress.text(1, 2))).toBeVisible()
   await box(page, /feijão/).click()
   await expect(page.getByText(progress.allDone, { exact: true })).toBeVisible()
   await expect(page.getByText(strings.market.allDone)).toBeVisible()

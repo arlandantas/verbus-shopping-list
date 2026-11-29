@@ -30,7 +30,6 @@ export const markedBy: Strings['markedBy'] = {
 }
 
 export const market: Strings['market'] = {
-  counter: (done, total) => `${done} de ${total} en el carrito`,
   allDone: '¡Lista completa! Todo está en el carrito.',
   hideInCart: 'Ocultar los del carrito',
   hiddenRow: (n) => `${n} ${n === 1 ? 'ítem' : 'ítems'} en el carrito · mostrar`,

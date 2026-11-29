@@ -137,7 +137,6 @@ export const strings = {
     by: (name: string) => `por ${name}`,
   },
   market: {
-    counter: (done: number, total: number) => `${done} de ${total} no carrinho`,
     allDone: 'Lista completa! Tudo no carrinho.',
     hideInCart: 'Ocultar no carrinho',
     hiddenRow: (n: number) => `${n} ${n === 1 ? 'item' : 'itens'} no carrinho · mostrar`,

@@ -146,14 +146,14 @@ describe('S-058 AC4: top bar counter and Finalizar compra', () => {
   it('counter without bought: no Finalizar', () => {
     itemsState.items = [mk(), mk({ id: 'i2', name: 'leite' })]
     renderIt()
-    expect(screen.getByText(strings.market.counter(0, 2))).toHaveAttribute('aria-live', 'polite')
+    expect(screen.getByText(strings.progress.text(0, 2))).toHaveAttribute('aria-live', 'polite')
     expect(screen.queryByRole('link', { name: strings.checkout.link })).toBeNull()
   })
 
   it('with a bought item: Finalizar links to /finalizar', () => {
     itemsState.items = [mk({ status: 'bought' }), mk({ id: 'i2', name: 'leite' })]
     renderIt()
-    expect(screen.getByText(strings.market.counter(1, 2))).toBeInTheDocument()
+    expect(screen.getByText(strings.progress.text(1, 2))).toBeInTheDocument()
     expect(screen.getByRole('link', { name: strings.checkout.link })).toHaveAttribute(
       'href',
       '/finalizar',
