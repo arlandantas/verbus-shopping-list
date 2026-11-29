@@ -10,6 +10,8 @@ export const CHECKOUT_CHUNK = 200
 export interface CheckoutOptions {
   market: string | null
   categories: Pick<Category, 'id' | 'name'>[]
+  /** false = prices feature off for the group: no market, no prices on purchase/lines (ADR-0034). */
+  withPrices?: boolean
   /** Overridable clock; defaults to the device's current time. */
   now?: Date
 }
@@ -29,7 +31,8 @@ export function checkout(familyId: string, bought: BoughtItem[], options: Checko
   if (bought.length === 0) return
   const uid = auth.currentUser?.uid
   if (!uid) throw new Error('not-signed-in')
-  const market = options.market?.trim() || null
+  const withPrices = options.withPrices !== false
+  const market = withPrices ? options.market?.trim() || null : null
   const cycle = cycleOf(options.now ?? new Date())
   const names = new Map(options.categories.map((c) => [c.id, c.name]))
   const family = ['families', familyId] as const
@@ -37,7 +40,9 @@ export function checkout(familyId: string, bought: BoughtItem[], options: Checko
   for (let start = 0; start < bought.length; start += CHECKOUT_CHUNK) {
     const chunk = bought.slice(start, start + CHECKOUT_CHUNK)
     const purchaseRef = doc(collection(db, ...family, 'purchases'))
-    const prices = chunk.flatMap((i) => (i.priceCents == null ? [] : [i.priceCents]))
+    const prices = withPrices
+      ? chunk.flatMap((i) => (i.priceCents == null ? [] : [i.priceCents]))
+      : []
     const batch = writeBatch(db)
     batch.set(purchaseRef, {
       cycle,
@@ -57,7 +62,7 @@ export function checkout(familyId: string, bought: BoughtItem[], options: Checko
         unit: i.unit,
         categoryId: i.categoryId,
         categoryName: (i.categoryId && names.get(i.categoryId)) || null,
-        priceCents: i.priceCents,
+        priceCents: withPrices ? i.priceCents : null,
         market,
         markedBy: i.markedBy,
         purchasedAt: serverTimestamp(),

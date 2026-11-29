@@ -122,3 +122,22 @@ describe('S-039 AC4: retry / double checkout', () => {
     expect(await col(familyId, 'purchaseLines')).toHaveLength(3)
   })
 })
+
+describe('S-142 AC2: withPrices false', () => {
+  it('writes null market, total and line prices even for priced items', async () => {
+    const { familyId } = await setup()
+    const id = addItem(familyId, { name: 'Arroz', quantity: 1, unit: 'un' })
+    await flush()
+    setItemStatus(familyId, id, 'bought')
+    setItemPrice(familyId, id, 1250)
+    await flush()
+    const bought = await loadItems(familyId, 1)
+    expect(bought[0]!.priceCents).toBe(1250)
+    checkout(familyId, bought, { market: 'Atacadão', categories: [], withPrices: false })
+    await flush()
+    const [p] = await col(familyId, 'purchases')
+    expect(p).toMatchObject({ totalCents: null, market: null, itemCount: 1 })
+    const [l] = await col(familyId, 'purchaseLines')
+    expect(l).toMatchObject({ priceCents: null, market: null })
+  })
+})

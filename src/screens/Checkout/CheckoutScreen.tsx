@@ -29,6 +29,7 @@ export function CheckoutScreen() {
   const navigate = useNavigate()
   const [edits, setEdits] = useState<Record<string, string>>({})
   const [market, setMarket] = useState('')
+  const pricesOn = family?.pricesEnabled !== false
   if (!family || !items) return null
 
   const bought = items.filter((i) => i.status === 'bought')
@@ -36,7 +37,7 @@ export function CheckoutScreen() {
   const text = (id: string, cents: number | null) =>
     edits[id] ?? (cents == null ? '' : formatBRL(cents).replace(/^R\$\s*/, ''))
   const parsed = bought.map((i) => parsePriceBRL(text(i.id, i.priceCents)))
-  const allValid = parsed.every((p) => p.ok)
+  const allValid = !pricesOn || parsed.every((p) => p.ok)
   const total = parsed.reduce((sum, p) => sum + (p.ok ? (p.cents ?? 0) : 0), 0)
   const markets = knownMarkets(purchases ?? [])
 
@@ -47,7 +48,11 @@ export function CheckoutScreen() {
         const p = parsed[n]!
         return { ...i, priceCents: p.ok ? p.cents : i.priceCents }
       }),
-      { market: market.trim() || null, categories: categories ?? [] },
+      {
+        market: market.trim() || null,
+        categories: categories ?? [],
+        ...(pricesOn ? {} : { withPrices: false }),
+      },
     )
     void navigate('/', { replace: true })
   }
@@ -57,15 +62,17 @@ export function CheckoutScreen() {
       <TopAppBar title={strings.checkout.title} navigation={<BackButton to="/" />} />
       <div className="checkout__body">
         <p className="checkout__summary">{strings.checkout.summary(bought.length)}</p>
-        <TextField
-          label={strings.checkout.marketLabel}
-          helper={strings.checkout.marketHelper}
-          prefix={<Icon name="storefront" />}
-          value={market}
-          maxLength={60}
-          onChange={(e) => setMarket(e.target.value)}
-        />
-        {markets.length > 0 && (
+        {pricesOn && (
+          <TextField
+            label={strings.checkout.marketLabel}
+            helper={strings.checkout.marketHelper}
+            prefix={<Icon name="storefront" />}
+            value={market}
+            maxLength={60}
+            onChange={(e) => setMarket(e.target.value)}
+          />
+        )}
+        {pricesOn && markets.length > 0 && (
           <ul className="m3-chips" aria-label={strings.checkout.marketSuggestions}>
             {markets.map((m) => (
               <li key={m}>
@@ -82,23 +89,25 @@ export function CheckoutScreen() {
             headline={i.name}
             supporting={formatQuantity(i.quantity, i.unit)}
             trailing={
-              <div className="checkout__money">
-                <MoneyField
-                  label={strings.checkout.priceFor(i.name)}
-                  value={text(i.id, i.priceCents)}
-                  onChange={(v) => setEdits((e) => ({ ...e, [i.id]: v }))}
-                  onBlur={() => {
-                    const p = parsePriceBRL(text(i.id, i.priceCents))
-                    if (p.ok && p.cents !== i.priceCents) setItemPrice(familyId, i.id, p.cents)
-                  }}
-                />
-              </div>
+              pricesOn && (
+                <div className="checkout__money">
+                  <MoneyField
+                    label={strings.checkout.priceFor(i.name)}
+                    value={text(i.id, i.priceCents)}
+                    onChange={(v) => setEdits((e) => ({ ...e, [i.id]: v }))}
+                    onBlur={() => {
+                      const p = parsePriceBRL(text(i.id, i.priceCents))
+                      if (p.ok && p.cents !== i.priceCents) setItemPrice(familyId, i.id, p.cents)
+                    }}
+                  />
+                </div>
+              )
             }
           />
         ))}
       </ul>
       <div className="checkout__footer">
-        <p className="checkout__total">{strings.checkout.total(formatBRL(total))}</p>
+        {pricesOn && <p className="checkout__total">{strings.checkout.total(formatBRL(total))}</p>}
         <Button disabled={!allValid} onClick={onFinish}>
           {strings.checkout.finish}
         </Button>

@@ -6,7 +6,7 @@
 1. Usuário toca em "Finalizar compra" (na Lista, com ≥1 item no carrinho).
 2. Itens comprados são arquivados no histórico do mês. Itens não comprados permanecem pendentes.
 3. Itens da Despensa não voltam sozinhos: o usuário os marca como "falta" (ADR-0030).
-4. Pergunta opcional: em qual mercado foi feita (lista dos já usados); registra a data (ver `60-`).
+4. Pergunta opcional, só com a função de preços ligada (ADR-0034): em qual mercado foi feita (lista dos já usados); registra a data (ver `60-`).
 
 ## Histórico
 - Listas anteriores por mês, com opção de readicionar um item à lista atual.
