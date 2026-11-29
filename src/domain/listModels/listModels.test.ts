@@ -3,6 +3,8 @@ import { churrasco } from './churrasco'
 import { LIST_MODELS, CURRENT_MODEL, MASTER_CATEGORY_NAMES } from '.'
 import { completo, essencial } from './master'
 
+import { SPEC_COMPLETO, SPEC_ESSENCIAL } from './specFixture'
+
 const counts = (m: { categories: { items: string[] }[] }) =>
   m.categories.reduce((n, c) => n + c.items.length, 0)
 
@@ -10,6 +12,7 @@ describe('S-131: list models', () => {
   it('AC1: Essencial has the 51 starred items in 13 categories', () => {
     expect(CURRENT_MODEL).toBe(essencial)
     expect(essencial.categories).toHaveLength(13)
+    expect(essencial.categories.map(({ name, items }) => ({ name, items }))).toEqual(SPEC_ESSENCIAL)
     expect(counts(essencial)).toBe(51)
     expect(essencial.categories.map((c) => c.items.length)).toEqual([
       6, 6, 2, 1, 6, 1, 5, 3, 1, 1, 11, 4, 4,
@@ -44,6 +47,7 @@ describe('S-131: list models', () => {
 
   it('AC2: Completo has 175 items in 17 categories and contains Essencial', () => {
     expect(completo.categories).toHaveLength(17)
+    expect(completo.categories.map(({ name, items }) => ({ name, items }))).toEqual(SPEC_COMPLETO)
     expect(counts(completo)).toBe(175)
     expect(completo.categories.map((c) => c.name)).toEqual(MASTER_CATEGORY_NAMES)
     expect(completo.categories.map((c) => c.items.length)).toEqual([
