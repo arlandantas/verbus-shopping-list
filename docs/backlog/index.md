@@ -138,7 +138,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-138 | UX | UI: "Sair do grupo" com confirmação, próximo grupo ou criar/entrar, reconciliação ao abrir | done | S-137 |
 | S-120 | UX | Guarda-chuva: sair de um grupo (dono passa ao mais antigo); último membro arquiva (ADR-0032); feita por S-136..S-138, marcar `done` com a S-138 | done | S-138 |
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
-| S-144 | UX | Lista em `/lista`: rota, aba e navegações internas; `/` logado redireciona (provisório) (ADR-0036) | todo | S-121 |
+| S-144 | UX | Lista em `/lista`: rota, aba e navegações internas; `/` logado redireciona (provisório) (ADR-0036) | done | S-121 |
 | S-145 | UX | `/` logado: standalone → Lista, navegador → landing logada; manifest `start_url` `/lista` (ADR-0036) | todo | S-144 |
 | S-122 | UX | Guarda-chuva: landing logada no navegador, Lista como home no app instalado (ADR-0036); feita por S-144, S-145, marcar `done` com a S-145 | todo | S-145 |
 | S-139 | UX | Regras: chave `pricesEnabled` no grupo (criar + alternar; suíte adversarial; ADR-0034) | done | S-118 |
