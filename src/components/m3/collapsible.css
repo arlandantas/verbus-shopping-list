@@ -24,7 +24,7 @@
   text-align: left;
   cursor: pointer;
 }
-.m3-section__header[aria-expanded='true'] {
+.m3-section__heading:has(+ .m3-section__list > li) > .m3-section__header[aria-expanded='true'] {
   border-radius: var(--md-sys-shape-corner-lg) var(--md-sys-shape-corner-lg) 0 0;
 }
 .m3-section__title {

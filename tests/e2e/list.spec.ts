@@ -82,6 +82,35 @@ test('S-019 AC3: toggling the checkbox checks an item (struck through) and back'
   await expect(label).not.toHaveCSS('text-decoration-line', 'line-through')
 })
 
+test('S-124: last row closes the card; an open section with no visible rows keeps a fully rounded header', async ({
+  page,
+}) => {
+  await setupFamily(page)
+  await field(page).fill('arroz')
+  await field(page).press('Enter')
+  await expect(row(page, 'arroz')).toBeVisible()
+  const section = page.getByRole('region', { name: 'Sem categoria' })
+  const header = section.getByRole('button').first()
+  const radius = (loc: typeof header, prop: string) =>
+    loc.evaluate((e, p) => parseFloat(getComputedStyle(e).getPropertyValue(p)), prop)
+  expect(
+    await radius(section.locator('li:last-child'), 'border-bottom-left-radius'),
+  ).toBeGreaterThan(0)
+  expect(await radius(header, 'border-bottom-left-radius')).toBe(0)
+  expect(await header.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(
+    await section
+      .locator('li')
+      .first()
+      .evaluate((e) => getComputedStyle(e).backgroundColor),
+  )
+
+  await page.getByRole('checkbox', { name: 'arroz' }).click()
+  await page.getByText(strings.market.hideInCart).click()
+  await expect(section.getByRole('listitem')).toHaveCount(0)
+  await expect(header).toHaveAttribute('aria-expanded', 'true')
+  expect(await radius(header, 'border-bottom-left-radius')).toBeGreaterThan(0)
+})
+
 test('S-019 AC4: offline add shows at once with sync indicator; reconnect clears it and it persists', async ({
   page,
   context,

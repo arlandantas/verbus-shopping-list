@@ -163,6 +163,17 @@ test('S-074 AC4: "Outros itens já usados" opens and closes', async ({ page }) =
   expect(await rowBox.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(
     'rgba(0, 0, 0, 0)',
   )
+  // S-124: the last row closes the card with rounded bottom corners; header band differs from rows
+  const lastRow = others(page).locator('li:last-child')
+  expect(
+    await lastRow.evaluate((e) => parseFloat(getComputedStyle(e).borderBottomLeftRadius)),
+  ).toBeGreaterThan(0)
+  expect(await header.evaluate((e) => getComputedStyle(e).backgroundColor)).not.toBe(
+    await rowBox.evaluate((e) => getComputedStyle(e).backgroundColor),
+  )
+  expect(await header.evaluate((e) => parseFloat(getComputedStyle(e).borderBottomLeftRadius))).toBe(
+    0,
+  )
   await header.focus()
   await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')
