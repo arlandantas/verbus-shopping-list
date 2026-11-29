@@ -241,7 +241,7 @@ service cloud.firestore {
 
     function validItemShape(d) {
       return d.keys().hasOnly(['name', 'nameKey', 'quantity', 'unit', 'note', 'categoryId',
-          'recurring', 'status', 'markedBy', 'markedAt', 'priceCents', 'createdBy', 'createdAt'])
+          'recurring', 'status', 'markedBy', 'markedAt', 'priceCents', 'createdBy', 'createdAt', 'tag'])
         && d.keys().hasAll(['name', 'nameKey', 'quantity', 'unit', 'note', 'categoryId',
           'recurring', 'status', 'markedBy', 'markedAt', 'priceCents', 'createdBy', 'createdAt'])
         && validName(d.name)
@@ -255,6 +255,8 @@ service cloud.firestore {
         && (d.markedBy == null || d.markedBy is string)
         && (d.markedAt == null || d.markedAt is timestamp)
         && validPriceCents(d.priceCents, 10000000)
+        // ADR-0038: optional tag; list must equal ITEM_TAGS (src/domain/tags.ts, S-147).
+        && (!('tag' in d) || d.tag == null || d.tag in ['urgent', 'essential', 'wish'])
         && d.createdBy is string;
     }
 
