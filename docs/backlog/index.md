@@ -168,4 +168,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-151 | E-UX | i18n: dicionário en completo + teste de paridade de chaves | done | S-150 |
 | S-152 | E-UX | i18n: dicionário es completo | done | S-151 |
 | S-153 | E-UX | i18n: `users.locale`, cache local e seletor "Idioma" na tela Grupo | todo | S-149, S-152 |
-| S-154 | E-UX | i18n: datas e meses no idioma ativo (moeda/números seguem pt-BR) | todo | S-150 |
+| S-154 | E-UX | i18n: datas e meses no idioma ativo (moeda/números seguem pt-BR) | done | S-150 |
