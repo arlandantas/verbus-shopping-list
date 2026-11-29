@@ -1,5 +1,6 @@
 import { devices, expect, test, type Page } from '@playwright/test'
 import { strings } from '../../src/strings/pt-BR'
+import { MASTER_CATEGORY_NAMES } from '../../src/domain/listModels'
 import { skipWelcome } from './support/welcome'
 import { clearEmulators } from './support/emulator'
 import { twoMembers } from './support/members'
@@ -10,14 +11,7 @@ test.beforeEach(async () => {
 })
 
 const t = strings.categories
-const SUGGESTIONS = [
-  'Mercearia',
-  'Hortifrúti',
-  'Carnes',
-  'Laticínios',
-  'Limpeza',
-  'Higiene pessoal',
-]
+const SUGGESTIONS = MASTER_CATEGORY_NAMES
 const chip = (page: Page, name: string) =>
   page.getByRole('button', { name: t.suggestionChip(name), exact: true })
 const row = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
@@ -45,7 +39,7 @@ async function openFromFamily(page: Page) {
   await expect(page).toHaveURL(/\/categorias$/)
 }
 
-test('S-092 AC8: new group opens Categorias empty with 6 suggestions; tapping Mercearia moves it to the user list', async ({
+test('S-092 AC8: new group opens Categorias empty with 17 suggestions; tapping Grãos e massas moves it to the user list', async ({
   browser,
 }) => {
   const { ana, beto } = await twoMembers(browser, [])
@@ -55,13 +49,13 @@ test('S-092 AC8: new group opens Categorias empty with 6 suggestions; tapping Me
     for (const n of SUGGESTIONS) await expect(chip(p, n)).toBeVisible()
     await expect(p.getByRole('heading', { name: t.defaultSection })).toHaveCount(0)
   }
-  await chip(ana, 'Mercearia').click()
+  await chip(ana, 'Grãos e massas').click()
   const mine = ana.getByRole('list', { name: t.userList })
-  await expect(mine.getByRole('listitem').filter({ hasText: 'Mercearia' })).toBeVisible()
-  await expect(chip(ana, 'Mercearia')).toHaveCount(0)
+  await expect(mine.getByRole('listitem').filter({ hasText: 'Grãos e massas' })).toBeVisible()
+  await expect(chip(ana, 'Grãos e massas')).toHaveCount(0)
   await expect(chip(ana, 'Hortifrúti')).toBeVisible()
-  await expect(row(beto, 'Mercearia')).toBeVisible() // synced
-  await expect(chip(beto, 'Mercearia')).toHaveCount(0)
+  await expect(row(beto, 'Grãos e massas')).toBeVisible() // synced
+  await expect(chip(beto, 'Grãos e massas')).toHaveCount(0)
 })
 
 test('S-042 AC3: create, rename, delete sync to another member', async ({ browser }) => {
@@ -99,7 +93,7 @@ test('S-042 AC5: offline, creating Bebidas shows at once and syncs on reconnect'
 }) => {
   await signUpWithFamily(page)
   await openFromFamily(page)
-  await expect(chip(page, 'Mercearia')).toBeVisible()
+  await expect(chip(page, 'Grãos e massas')).toBeVisible()
   await context.setOffline(true)
   await createCategory(page, 'Bebidas')
   await expect(row(page, 'Bebidas')).toBeVisible()

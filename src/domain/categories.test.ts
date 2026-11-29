@@ -1,3 +1,4 @@
+import { MASTER_CATEGORY_NAMES } from './listModels'
 import { describe, expect, it } from 'vitest'
 import { strings } from '../strings/pt-BR'
 import {
@@ -98,17 +99,23 @@ describe('S-059 AC1: cartCount', () => {
   })
 })
 
-describe('S-092 AC3: categorySuggestions', () => {
-  it('returns all 6 default names in order when the group has none', () => {
-    expect(categorySuggestions([])).toEqual(DEFAULT_CATEGORIES.map((c) => c.name))
+describe('S-132: categorySuggestions from the master list', () => {
+  it('AC1: returns the 17 master names in route order when the group has none', () => {
+    const out = categorySuggestions([])
+    expect(out).toEqual([...MASTER_CATEGORY_NAMES])
+    expect(out).toHaveLength(17)
   })
-  it('drops names whose nameKey exists (accent/case-insensitive), keeps default order', () => {
-    expect(
-      categorySuggestions([{ name: 'hortifruti' }, { name: 'LIMPEZA' }, { name: 'Pet' }]),
-    ).toEqual(['Mercearia', 'Carnes', 'Laticínios', 'Higiene pessoal'])
-  })
-  it('returns nothing when all 6 exist', () => {
-    expect(categorySuggestions(DEFAULT_CATEGORIES)).toEqual([])
+  it('AC2: drops names whose nameKey exists (accent/case-insensitive)', () => {
+    const out = categorySuggestions([
+      { name: 'hortifruti' },
+      { name: 'LIMPEZA' },
+      { name: 'Pet' },
+      { name: 'Mercearia' },
+    ])
+    expect(out).toEqual(
+      MASTER_CATEGORY_NAMES.filter((n) => !['Hortifrúti', 'Limpeza', 'Pet'].includes(n)),
+    )
+    expect(out).not.toContain('Pet')
   })
 })
 

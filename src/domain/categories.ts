@@ -1,4 +1,5 @@
 import { strings } from '../strings/pt-BR'
+import { MASTER_CATEGORY_NAMES } from './listModels'
 import { toNameKey } from './nameKey'
 
 export interface CategoryLike {
@@ -7,6 +8,7 @@ export interface CategoryLike {
   order: number
 }
 
+/** Legacy (ADR-0014/0033): only legacy groups and the local seed; suggestions use the master list. */
 export const DEFAULT_CATEGORIES: readonly CategoryLike[] = [
   { id: 'mercearia', name: 'Mercearia', order: 0 },
   { id: 'hortifruti', name: 'Hortifrúti', order: 1 },
@@ -18,10 +20,10 @@ export const DEFAULT_CATEGORIES: readonly CategoryLike[] = [
 
 export const MAX_CATEGORY_ORDER = 999
 
-/** Default names (in default order) whose nameKey is not among the group's categories (S-092). */
+/** Master-list names (route order) whose nameKey is not among the group's categories (S-092). */
 export function categorySuggestions(existing: readonly { name: string }[]): string[] {
   const have = new Set(existing.map((c) => toNameKey(c.name)))
-  return DEFAULT_CATEGORIES.map((c) => c.name).filter((n) => !have.has(toNameKey(n)))
+  return MASTER_CATEGORY_NAMES.filter((n) => !have.has(toNameKey(n)))
 }
 
 /** Copy sorted by name, pt-BR, accent- and case-insensitive (S-104). */

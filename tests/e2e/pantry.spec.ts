@@ -261,7 +261,7 @@ test('S-094 AC7: Despensa groups by category in order; collapsing persists after
   await signUpWithFamily(page)
   await page.goto('/categorias')
   await page
-    .getByRole('button', { name: strings.categories.suggestionChip('Mercearia'), exact: true })
+    .getByRole('button', { name: strings.categories.suggestionChip('Grãos e massas'), exact: true })
     .click()
   await expect(page.getByRole('list', { name: strings.categories.userList })).toBeVisible()
   await page.goto('/entrar')
@@ -271,7 +271,7 @@ test('S-094 AC7: Despensa groups by category in order; collapsing persists after
     await expect(listRow(page, name)).toBeVisible()
   }
   await page.getByRole('button', { name: strings.list.edit('feijão') }).click()
-  await page.getByRole('combobox', { name: strings.item.category }).selectOption('Mercearia')
+  await page.getByRole('combobox', { name: strings.item.category }).selectOption('Grãos e massas')
   await page.getByLabel(strings.item.recurring).check()
   await page.getByRole('button', { name: strings.item.save }).click()
   await page.getByRole('button', { name: strings.list.edit('pilha') }).click()
@@ -279,13 +279,13 @@ test('S-094 AC7: Despensa groups by category in order; collapsing persists after
   await page.getByRole('button', { name: strings.item.save }).click()
   await openPantry(page)
   const headers = page.getByRole('heading', { level: 2 })
-  await expect(headers).toHaveText([/Mercearia/, new RegExp(strings.noCategory)])
-  const merc = page.getByRole('button', { name: /Mercearia/ })
+  await expect(headers).toHaveText([/Grãos e massas/, new RegExp(strings.noCategory)])
+  const merc = page.getByRole('button', { name: /Grãos e massas/ })
   await expect(merc).toHaveAttribute('aria-expanded', 'true')
   await merc.click()
   await expect(pantryRow(page, 'feijão')).toHaveCount(0)
   await page.reload()
-  await expect(page.getByRole('button', { name: /Mercearia/ })).toHaveAttribute(
+  await expect(page.getByRole('button', { name: /Grãos e massas/ })).toHaveAttribute(
     'aria-expanded',
     'false',
   )

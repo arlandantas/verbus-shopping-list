@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import type { Category } from '@/data/converters'
 import { icons } from '@/components/m3/icons'
+import { MASTER_CATEGORY_NAMES } from '@/domain/listModels'
 import { strings } from '@/strings/pt-BR'
 import { CategoriesScreen } from './CategoriesScreen'
 
@@ -97,41 +98,34 @@ describe('S-062 CategoriesScreen', () => {
 })
 
 describe('S-092 suggestions', () => {
-  it('AC4: empty group lists 6 chips; tapping one adds that category', () => {
+  it('AC4: empty group lists 17 chips; tapping one adds that category', () => {
     categories = []
     renderIt()
     const list = screen.getByRole('list', { name: t.suggestionsList })
-    expect(within(list).getAllByRole('button')).toHaveLength(6)
+    expect(within(list).getAllByRole('button')).toHaveLength(17)
     expect(screen.queryByRole('heading', { name: t.defaultSection })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: '+ Mercearia' }))
-    expect(h.addCategory).toHaveBeenCalledWith('f1', 'Mercearia', [])
+    fireEvent.click(screen.getByRole('button', { name: '+ Grãos e massas' }))
+    expect(h.addCategory).toHaveBeenCalledWith('f1', 'Grãos e massas', [])
   })
 
-  it('AC4: no suggestions section once every default name exists', () => {
-    categories = [
-      'Mercearia',
-      'Hortifrúti',
-      'Carnes',
-      'Laticínios',
-      'Limpeza',
-      'Higiene pessoal',
-    ].map((n, i) => cat(`u${i}`, n, false, i))
+  it('AC4: no suggestions section once every master name exists', () => {
+    categories = MASTER_CATEGORY_NAMES.map((n, i) => cat(`u${i}`, n, false, i))
     renderIt()
     expect(screen.queryByRole('heading', { name: t.suggestions })).not.toBeInTheDocument()
   })
 
   it('AC5: a suggestion-created category is a normal row (rename/delete); deleted, its chip returns', () => {
-    categories = [cat('r1', 'Carnes', false, 0)]
+    categories = [cat('r1', 'Grãos e massas', false, 0)]
     const { unmount } = renderIt()
-    expect(screen.getByRole('button', { name: t.renameFor('Carnes') })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '+ Carnes' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: t.renameFor('Grãos e massas') })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '+ Grãos e massas' })).not.toBeInTheDocument()
     unmount()
     categories = []
     renderIt()
-    expect(screen.getByRole('button', { name: '+ Carnes' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '+ Grãos e massas' })).toBeInTheDocument()
   })
 
-  it('AC6: legacy group with the 6 defaults shows no suggestions and keeps the lock', () => {
+  it('AC6: legacy group with the 6 defaults keeps the lock; suggestions omit existing names', () => {
     categories = [
       'Mercearia',
       'Hortifrúti',
@@ -141,7 +135,7 @@ describe('S-092 suggestions', () => {
       'Higiene pessoal',
     ].map((n, i) => cat(`d${i}`, n, true, i))
     renderIt()
-    expect(screen.queryByRole('heading', { name: t.suggestions })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '+ Carnes' })).not.toBeInTheDocument()
     expect(screen.getByRole('listitem', { name: t.defaultLocked('Carnes') })).toBeInTheDocument()
   })
 })
