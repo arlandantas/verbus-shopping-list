@@ -39,7 +39,8 @@ service cloud.firestore {
         && getAfter(userRef(request.auth.uid)).data.groupIds == before.concat([familyId]);
     }
 
-    // Isolated or batched profile update: ledger unchanged or one appended group the user is a member of.
+    // Isolated or batched profile update: ledger unchanged, one appended group the user is a member of,
+    // or (ADR-0032) exactly one id removed whose group no longer lists the user (batch or isolated).
     function validLedgerChange(before, after) {
       let b = groupsBefore(before);
       let a = groupsBefore(after);
@@ -50,7 +51,21 @@ service cloud.firestore {
           && a == b.concat([a[b.size()]])
           && a[b.size()] is string
           && !(a[b.size()] in b)
-          && isMemberAfter(a[b.size()]));
+          && isMemberAfter(a[b.size()]))
+        || (a.size() == b.size() - 1
+          && 'groupIds' in after
+          && b.removeAll(a).size() == 1
+          && b.removeAll(a)[0] is string
+          && a == b.removeAll([b.removeAll(a)[0]])
+          && !isMemberAfter(b.removeAll(a)[0]));
+    }
+
+    // ADR-0032: legacy familyId is immutable except going to null once the user left that group.
+    function validLegacyFamilyId(before, after) {
+      return after.get('familyId', null) == before.get('familyId', null)
+        || (before.get('familyId', null) is string
+          && after.get('familyId', null) == null
+          && !isMemberAfter(before.familyId));
     }
 
     // S-078: email must be the token email ('' when the token has none); updates may keep a stored value.
@@ -98,12 +113,32 @@ service cloud.firestore {
       let after = request.resource.data;
       return isSignedIn()
         && !(request.auth.uid in before.members)
+        && before.get('archived', false) != true
         && after.diff(before).affectedKeys().hasOnly(['members', 'joinCode'])
         && after.members == before.members.concat([request.auth.uid])
         && after.members.size() <= 10
         && validCode(after.joinCode)
         && get(/databases/$(database)/documents/invites/$(after.joinCode)).data.familyId == familyId
         && profileJoins(familyId);
+    }
+
+    // ADR-0032: a member leaves (only their own uid leaves `members`). The owner passes to the oldest
+    // remaining member; the last member archives the group and deletes its invite in the same batch.
+    function validLeave(familyId) {
+      let before = resource.data;
+      let after = request.resource.data;
+      return isMember(familyId)
+        && before.get('archived', false) != true
+        && after.diff(before).affectedKeys().hasOnly(['members', 'ownerId', 'archived'])
+        && after.members is list
+        && after.members == before.members.removeAll([request.auth.uid])
+        && ((after.members.size() > 0
+            && !after.diff(before).affectedKeys().hasAny(['archived'])
+            && after.ownerId == (before.ownerId == request.auth.uid ? after.members[0] : before.ownerId))
+          || (after.members.size() == 0
+            && after.get('archived', false) == true
+            && after.ownerId == before.ownerId
+            && !existsAfter(/databases/$(database)/documents/invites/$(before.inviteCode))));
     }
 
     // Invite rotation (S-077): member changes only inviteCode to a new invite created in the same batch.
@@ -325,7 +360,7 @@ service cloud.firestore {
         && (request.resource.data.email == tokenEmail()
           || request.resource.data.email == resource.data.email)
         && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.get('familyId', null) == resource.data.get('familyId', null)
+        && validLegacyFamilyId(resource.data, request.resource.data)
         && validLedgerChange(resource.data, request.resource.data);
       allow delete: if false;
     }
@@ -334,7 +369,7 @@ service cloud.firestore {
       allow read: if isSignedIn() && request.auth.uid in resource.data.members;
       allow create: if isSignedIn() && validFamilyCreate(request.resource.data, familyId);
       allow update: if validJoin(familyId) || validRotate(familyId) || validRecurringToggle(familyId)
-        || validRename(familyId);
+        || validRename(familyId) || validLeave(familyId);
       allow delete: if false;
 
       match /items/{itemId} {

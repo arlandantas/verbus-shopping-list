@@ -71,7 +71,7 @@ describe('S-078 AC1: families fields are immutable for members', () => {
   })
   it.each([
     ['ownerId', { ownerId: 'bob' }],
-    ['members', { members: ['alice'] }],
+    ['members (removing another member)', { members: ['bob'] }],
     ['members append', { members: ['alice', 'bob', 'carol'] }],
     ['createdAt', { createdAt: new Date(1) }],
     ['joinCode', { joinCode: 'WXYZ2345' }],
