@@ -109,7 +109,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-094 | E-UX | Despensa agrupada por categoria (recorrentes e "Outros itens"); roda após S-093 | done | S-092 |
 | S-095 | E-UX | Landing page para visitantes: CTA criar conta e CTA de convite (só tokens de cor) | done | S-012 |
 | S-098 | E-UX | Paleta verde do designer nos tokens M3 (semente #2E6A4F, claro e escuro) | done | S-095 |
-| S-096 | E-UX | Barra de progresso "N de M no carrinho" no topo da Lista, fixa ao rolar, oculta com lista vazia (ADR-0037); onda 4, 1ª | todo | S-095, S-145 |
+| S-096 | E-UX | Barra de progresso "N de M no carrinho" no topo da Lista, fixa ao rolar, oculta com lista vazia (ADR-0037); onda 4, 1ª | done | S-095, S-145 |
 | S-097 | E-UX | Guarda-chuva: etiqueta fixa Urgente/Essencial/Desejo por item (ADR-0038); feita por S-146..S-148, marcar `done` com a S-148 | todo | S-148 |
 | S-099 | E-UX | Guarda-chuva: i18n pt-BR/en/es, idioma no perfil (ADR-0039); feita por S-149..S-154, marcar `done` com a última | todo | S-153, S-154 |
 | E-MCP | — | Épico futuro: servidor MCP para agentes de IA/chatbot lerem e editarem a lista; exige ADR (autenticação, hospedagem fora do "sem servidor") | todo | E-UX |
