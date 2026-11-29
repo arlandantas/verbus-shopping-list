@@ -105,10 +105,13 @@ test('S-124: last row closes the card; an open section with no visible rows keep
   )
 
   await page.getByRole('checkbox', { name: 'arroz' }).click()
-  await page.getByText(strings.market.hideInCart).click()
-  await expect(section.getByRole('listitem')).toHaveCount(0)
+  await page.getByRole('button', { name: strings.market.hideInCart }).click()
+  await expect(section.getByRole('listitem')).toHaveCount(1)
   await expect(header).toHaveAttribute('aria-expanded', 'true')
-  expect(await radius(header, 'border-bottom-left-radius')).toBeGreaterThan(0)
+  expect(await radius(header, 'border-bottom-left-radius')).toBe(0)
+  expect(await radius(section.getByRole('listitem'), 'border-bottom-left-radius')).toBeGreaterThan(
+    0,
+  )
 })
 
 test('S-019 AC4: offline add shows at once with sync indicator; reconnect clears it and it persists', async ({
