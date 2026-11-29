@@ -73,14 +73,16 @@ service cloud.firestore {
       return ('email' in request.auth.token) ? request.auth.token.email : '';
     }
 
+    // ADR-0039: optional UI locale; null = automatic. Keep the enum equal to LOCALES (src/strings).
     function validUser(data) {
-      return data.keys().hasOnly(['displayName', 'email', 'familyId', 'groupIds', 'createdAt'])
+      return data.keys().hasOnly(['displayName', 'email', 'familyId', 'groupIds', 'createdAt', 'locale'])
         && data.keys().hasAll(['displayName', 'email', 'createdAt'])
         && data.displayName is string
         && data.displayName.size() >= 1 && data.displayName.size() <= 60
         && data.email is string
         && data.email.size() <= 254
         && data.createdAt is timestamp
+        && (!('locale' in data) || data.locale == null || data.locale in ['pt-BR', 'en', 'es'])
         && (!('groupIds' in data) || (data.groupIds is list && data.groupIds.size() <= 10))
         && (!('familyId' in data)
           || data.familyId == null
