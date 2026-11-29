@@ -14,13 +14,21 @@
 3. Cada linha tem checkbox; o que já está pendente na lista vem desmarcado com "Já está na lista". Máximo 100 itens por colagem.
 4. "Adicionar (N)" grava tudo de uma vez no grupo ativo, inclusive offline; "Cancelar" não grava nada.
 
+## Progresso do carrinho (ADR-0037)
+- No topo da Lista, fixa ao rolar: "N de M no carrinho" + barra; conta itens (1 por item, ocultos no carrinho inclusos), independe de preços.
+- Some com a lista vazia; com tudo marcado: "Tudo no carrinho". `role="progressbar"` com valores e texto acessíveis.
+
 ## Linha do item
 - Checkbox à esquerda; tocar na linha marca/desmarca "no carrinho" (ver `40-market-mode.md`).
-- Nome, quantidade + unidade, observação, valor (se houver, em qualquer status) e "quem marcou" (itens no carrinho ficam riscados).
+- Nome, chip da etiqueta (se houver, ADR-0038), quantidade + unidade, observação, valor (se houver, em qualquer status) e "quem marcou" (itens no carrinho ficam riscados; o chip não).
 - Botão editar à direita abre o sheet "Editar item".
 
+## Etiqueta (ADR-0038)
+- Conjunto fixo: Urgente, Essencial, Desejo; no máximo uma por item, opcional. Itens antigos ficam sem etiqueta.
+- Só exibe: não filtra nem ordena a lista. Não vai para Despensa, autocompletar nem Histórico; adicionar/colar cria sem etiqueta.
+
 ## Editar item (bottom sheet)
-1. Título "Editar item". Campos: nome (editável), quantidade, unidade, categoria, observação, recorrente mensal (só com a recorrência ligada no grupo, ADR-0028), "Já coloquei no carrinho", valor (R$).
+1. Título "Editar item". Campos: nome (editável), quantidade, unidade, categoria, etiqueta (escolha única: Sem etiqueta, Urgente, Essencial, Desejo), observação, recorrente mensal (só com a recorrência ligada no grupo, ADR-0028), "Já coloquei no carrinho", valor (R$).
 2. Ações: Apagar (pede confirmação), Cancelar e Salvar. Fechar sem salvar não grava nada.
 3. Renomear vale só para este item; a Despensa e o autocompletar passam a usar o nome novo. Compras passadas mantêm o nome antigo.
 4. Valor e carrinho são independentes (ADR-0022): informar o valor não marca o item (dá para anotar o preço só para conferir); "Já coloquei no carrinho" muda só o status e não apaga o valor.

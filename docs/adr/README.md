@@ -40,3 +40,6 @@ Uma decisão por arquivo (`docs/templates/adr.md`). Nunca editar o conteúdo de 
 | [0034](0034-optional-prices-per-group.md) | Preços e mercado opcionais por grupo (emenda 0015, 0022, 0012) | aceito |
 | [0035](0035-deleted-item-hidden-from-history.md) | Item apagado some do histórico: `removed` em `purchaseLines` (emenda 0012, 0021) | aceito |
 | [0036](0036-list-route-and-signed-in-landing.md) | Lista em `/lista`; `/` é a landing (logada no navegador, Lista no app instalado) | aceito |
+| [0037](0037-cart-progress-bar.md) | Barra de progresso do carrinho na Lista (conta itens, fixa, oculta vazia) | aceito |
+| [0038](0038-item-tag.md) | Etiqueta opcional por item: Urgente, Essencial, Desejo (emenda 0008) | aceito |
+| [0039](0039-i18n-ui-locale-in-profile.md) | i18n da interface (pt-BR, en, es) com idioma no perfil (emenda 0003/0024) | aceito |

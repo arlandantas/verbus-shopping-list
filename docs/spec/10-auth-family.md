@@ -27,7 +27,7 @@
 - Login
 - Criar ou entrar em grupo
 - Aviso de instalação por plataforma
-- Aba Grupo (`/grupo`): nome do grupo ativo, convite (código, copiar e compartilhar com ícones), criar novo grupo, entrar em outro grupo, acesso a Categorias e sair (ícone `logout` na barra superior). Ver `05-ui-shell.md`.
+- Aba Grupo (`/grupo`): nome do grupo ativo, convite (código, copiar e compartilhar com ícones), criar novo grupo, entrar em outro grupo, acesso a Categorias e sair (ícone `logout` na barra superior). Ver `05-ui-shell.md`. No fim da tela, seção "Sua conta" com "Idioma" (vale para o usuário em todos os grupos; salvo em `users.locale`, ADR-0039).
 
 ## Notas
 - Aviso de instalação por plataforma (ver `80-tech-requirements.md`).

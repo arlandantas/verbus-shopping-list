@@ -24,3 +24,11 @@
 - Diálogo (confirmações, "Entenda melhor" da Despensa).
 - Snackbar (confirmações breves com "Desfazer", ex.: item adicionado ao carrinho).
 - Botão segmentado (agrupamento do Histórico), chave (ocultar itens no carrinho).
+- Chip de etiqueta (linha do item e sheet "Editar item", ADR-0038); barra de progresso do carrinho (ADR-0037).
+
+## Idioma (ADR-0039)
+1. Interface em pt-BR, en ou es. Textos em `src/strings/` (pt-BR é a fonte e o tipo; `en/`, `es/` espelham os módulos); componentes importam de `@/strings`.
+2. Ordem: idioma do perfil > último escolhido neste aparelho > idioma do navegador (`pt*`, `en*`, `es*`) > pt-BR. Antes do login: aparelho > navegador.
+3. Seletor "Idioma" na tela Grupo (seção "Sua conta", no fim): Automático, Português (Brasil), English, Español; troca na hora, sem recarregar nem sair.
+4. Não se traduzem: itens, categorias, modelos de lista, unidades, manifest. Moeda e números seguem pt-BR ("R$ 12,90") em qualquer idioma; datas e meses seguem o idioma ativo.
+5. Rótulos acessíveis seguem o idioma ativo (o item 2 de "Visual" vale para cada idioma).

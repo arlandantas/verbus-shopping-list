@@ -4,6 +4,7 @@ Detalhe da história: `stories/S-NNN.md`. Linhas `E-Mx` são épicos: o Arquitet
 Ordem = ordem de execução. Tudo até S-068 roda só com emuladores (sem input do usuário); S-013 (Firebase real) concluída.
 E-SEC/E-M6 (ADR-0023): regras S-075..S-079 → PWA S-080..S-083 → web S-084..S-086; tudo sem input do usuário.
 E-LISTS (ADR-0024): S-087..S-092 rodam no fim, depois de S-086 (não logo após S-079): S-087 reescreve `users`/`families` em `firestore.rules` e as suítes de S-076..S-079, S-088 mexe no seed que S-086 também toca, e o portão de lançamento da ADR-0023 não deve atrasar. Tudo sem input do usuário.
+V0.2 onda 4 (ADR-0037..0039): S-096 → S-146 → S-147 → S-148 → S-149 → S-150 → S-151 → S-152 → S-153 → S-154. S-146 e S-149 tocam `firestore.rules`: revisão adversarial (ADR-0023). S-150 depois de S-096/S-148 para os textos novos já entrarem na troca.
 E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) → lista/mercado (S-058..S-060) → demais telas (S-061..S-065) → histórico por compra (S-066) → editar histórico (S-067, S-068).
 | ID | Marco | Título | Status | Deps |
 |---|---|---|---|---|
@@ -108,9 +109,9 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-094 | E-UX | Despensa agrupada por categoria (recorrentes e "Outros itens"); roda após S-093 | done | S-092 |
 | S-095 | E-UX | Landing page para visitantes: CTA criar conta e CTA de convite (só tokens de cor) | done | S-012 |
 | S-098 | E-UX | Paleta verde do designer nos tokens M3 (semente #2E6A4F, claro e escuro) | done | S-095 |
-| S-096 | E-UX | Barra de progresso de itens no carrinho sobre o total, no topo da Lista (inspirada no doc do designer); pós-MVP | todo | S-095 |
-| S-097 | E-UX | Etiqueta por item (ex.: Urgente, Desejo, Essencial): campo novo no modelo, regras e sheet de edição; exige ADR; pós-MVP | todo | S-095 |
-| S-099 | E-UX | i18n: strings em pt-BR, en e es (módulo de traduções, seletor de idioma, padrão pelo navegador); exige ADR; pós-MVP | todo | S-095 |
+| S-096 | E-UX | Barra de progresso "N de M no carrinho" no topo da Lista, fixa ao rolar, oculta com lista vazia (ADR-0037); onda 4, 1ª | todo | S-095, S-145 |
+| S-097 | E-UX | Guarda-chuva: etiqueta fixa Urgente/Essencial/Desejo por item (ADR-0038); feita por S-146..S-148, marcar `done` com a S-148 | todo | S-148 |
+| S-099 | E-UX | Guarda-chuva: i18n pt-BR/en/es, idioma no perfil (ADR-0039); feita por S-149..S-154, marcar `done` com a última | todo | S-153, S-154 |
 | E-MCP | — | Épico futuro: servidor MCP para agentes de IA/chatbot lerem e editarem a lista; exige ADR (autenticação, hospedagem fora do "sem servidor") | todo | E-UX |
 | S-100 | E-UX | Nome "Nosso Carrinho" no app, aba, manifest e landing; ícone PWA de carrinho simples (placeholder verde) | done | S-098 |
 | S-101 | M6 | Aviso de instalação em todas as plataformas (Chromium com botão, iOS, Mac Safari, Firefox Android) | done | S-080 |
@@ -159,3 +160,12 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-134 | LISTMODELS | (ideia, não construir) Ordem de categorias por mercado ("ordem do meu mercado"); só discussão futura com o autor, sem arquivo de história | blocked | S-133 |
 | S-135 | UX | Sugestão: botões Adicionar/Começar vazia escondidos atrás da barra de abas (achado na validação da onda 1) | done | S-133 |
 | S-143 | UX | Histórico: remover uma linha de compra já finalizada (ação por linha; usa `removed` da S-106, totais mantêm valor; muda a spec 50 "Não há apagar linha") | blocked | S-106 |
+| S-146 | E-UX | Regras: `tag` opcional em `items` (enum ou null; legado sem chave; suíte adversarial; ADR-0038) | todo | S-139 |
+| S-147 | E-UX | Etiqueta: `ITEM_TAGS`, conversor (ausente → null) e `setItemTag` parcial/offline | todo | S-146 |
+| S-148 | E-UX | Etiqueta: chip na linha e escolha única no sheet "Editar item" | todo | S-147 |
+| S-149 | E-UX | Regras: `locale` opcional no perfil `users` (enum ou null; só o dono; suíte adversarial; ADR-0039) | todo | S-136 |
+| S-150 | E-UX | i18n: `@/strings` com binding vivo, `setLocale`/`resolveLocale`, remontagem; troca mecânica dos imports | todo | S-096, S-148 |
+| S-151 | E-UX | i18n: dicionário en completo + teste de paridade de chaves | todo | S-150 |
+| S-152 | E-UX | i18n: dicionário es completo | todo | S-151 |
+| S-153 | E-UX | i18n: `users.locale`, cache local e seletor "Idioma" na tela Grupo | todo | S-149, S-152 |
+| S-154 | E-UX | i18n: datas e meses no idioma ativo (moeda/números seguem pt-BR) | todo | S-150 |
