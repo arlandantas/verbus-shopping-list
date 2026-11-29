@@ -133,7 +133,10 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-117 | UX | Despensa manual (sem retorno automático) + botão "Marcar todos como faltando"; ADR-0030 | done | S-105 |
 | S-118 | UX | Criador renomeia o grupo (regras + convite); ADR-0030 | done | S-108 |
 | S-119 | UX | Landing: novas funcionalidades (colar lista, vários grupos, Despensa) e rodapé "Desenvolvido por Arlan Dantas" | done | S-118 |
-| S-120 | UX | Sair de um grupo (dono passa ao mais antigo); último membro arquiva o grupo; exige ADR 0032 e regras | todo | S-118 |
+| S-136 | UX | Regras: sair do grupo, arquivar e encolher `groupIds` (suíte adversarial; ADR-0032) | todo | S-118 |
+| S-137 | UX | Dados: `leaveGroup` (lote, posse, arquivar, convite), retry de corrida e `reconcileGroupLedger` | todo | S-136 |
+| S-138 | UX | UI: "Sair do grupo" com confirmação, próximo grupo ou criar/entrar, reconciliação ao abrir | todo | S-137 |
+| S-120 | UX | Guarda-chuva: sair de um grupo (dono passa ao mais antigo); último membro arquiva (ADR-0032); feita por S-136..S-138, marcar `done` com a S-138 | todo | S-138 |
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
 | S-122 | UX | Landing no navegador para logado (mostra que está logado); lista como home no app instalado; mexe na spec 12 | todo | S-121 |
 | S-127 | UX | Preços/mercado como função ativável por grupo (como a Despensa); exige ADR e regras | todo | S-118 |
@@ -143,7 +146,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-126 | UX | Finalizar compra: checkbox "Informar preços", mercado com 3 últimos + filtro | todo | S-127 |
 | S-128 | UX | Seletor de grupos na barra superior (opção A: chip com avatar, decidida) | done | S-118 |
 | S-129 | UX | (standby) Notificações push com resumo/atraso (digest); pós-MVP, exige ADR (Cloud Functions, Blaze) | todo | S-122 |
-| S-130 | UX | Dono remove membro do grupo (regras, confirmação) | todo | S-120 |
+| S-130 | UX | Dono remove membro do grupo (regras, confirmação) | todo | S-120, S-136 |
 | S-131 | LISTMODELS | Lista-mestre com marca `essencial`: modelos Essencial, Completo e Churrasco (dados; spec 13/14, ADR-0033) | done | S-111 |
 | S-132 | LISTMODELS | Categorias sugeridas vêm da lista-mestre; `DEFAULT_CATEGORIES` vira legado | done | S-131 |
 | S-133 | LISTMODELS | Tela de sugestão: escolher Essencial/Completo/Churrasco; Bebê e Pet desmarcadas | done | S-131 |
