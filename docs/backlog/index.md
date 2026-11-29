@@ -134,7 +134,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-118 | UX | Criador renomeia o grupo (regras + convite); ADR-0030 | done | S-108 |
 | S-119 | UX | Landing: novas funcionalidades (colar lista, vários grupos, Despensa) e rodapé "Desenvolvido por Arlan Dantas" | done | S-118 |
 | S-136 | UX | Regras: sair do grupo, arquivar e encolher `groupIds` (suíte adversarial; ADR-0032) | done | S-118 |
-| S-137 | UX | Dados: `leaveGroup` (lote, posse, arquivar, convite), retry de corrida e `reconcileGroupLedger` | todo | S-136 |
+| S-137 | UX | Dados: `leaveGroup` (lote, posse, arquivar, convite), retry de corrida e `reconcileGroupLedger` | done | S-136 |
 | S-138 | UX | UI: "Sair do grupo" com confirmação, próximo grupo ou criar/entrar, reconciliação ao abrir | todo | S-137 |
 | S-120 | UX | Guarda-chuva: sair de um grupo (dono passa ao mais antigo); último membro arquiva (ADR-0032); feita por S-136..S-138, marcar `done` com a S-138 | todo | S-138 |
 | S-121 | UX | Landing: CTA final "Recebi um convite" leva ao formulário; remover toast "Pronto para usar sem internet" | done | S-119 |
