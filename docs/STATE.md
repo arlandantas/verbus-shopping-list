@@ -1,7 +1,7 @@
 # Estado atual
 
-**Fase:** produção (https://nossocarrinho.web.app) publicada em 2026-11-30 (regras e hosting) com tudo até S-176: histórico desligável por grupo, preferências da lista, lista vazia, ocultar marcados, Criar grupo com "Funções do grupo" e landing nova. Em uso diário pelo autor. Todos os épicos estão `done`.
-**Verificação (2026-11-30):** `pnpm ci:local` verde: audit ok; rules 613; data 91; `check:bundle` ok; E2E 152/152. gitleaks não instalado (pulado). Landing e Criar grupo conferidos no navegador a 375×667.
+**Fase:** produção (https://nossocarrinho.web.app) publicada em 2026-11-30 (regras e hosting) com tudo até S-177 (seletor de idioma na landing): histórico desligável por grupo, preferências da lista, lista vazia, ocultar marcados, Criar grupo com "Funções do grupo" e landing nova. Em uso diário pelo autor. Todos os épicos estão `done`.
+**Verificação (2026-11-30):** `pnpm ci:local` verde: audit ok; rules 613; data 91; `check:bundle` ok; E2E 153/153. gitleaks não instalado (pulado). Landing e Criar grupo conferidos no navegador a 375×667.
 
 ## Como testar
 `pnpm dev:local` (reinicie se já estiver rodando) + roteiro em `docs/manual-test.md`. Contas Ana, Beto, Carla no login (só emulador).
