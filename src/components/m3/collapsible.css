@@ -57,7 +57,7 @@
 .m3-section__list > li {
   position: relative;
   border-radius: 0;
-  background: var(--md-sys-color-surface);
+  background: var(--md-sys-color-surface-container-low);
   padding-inline: 4px 8px;
 }
 .m3-section__list > li + li::before {
