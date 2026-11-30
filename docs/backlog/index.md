@@ -175,8 +175,8 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-158 | UX | TagPicker por setas, legend sem estilo inline, remover `strings.market.counter` duplicada | done | S-155 |
 | S-159 | UX | Testes: `leaveGroup` concorrente e retry real, E2E lê `users.locale` no emulador, guarda de paleta completa | done | S-156 |
 | S-160 | UX | Lista: engrenagem no topo direito com bottom sheet de preferências por aparelho (ocultar marcados, barra de progresso, agrupar, ordenar, tela ligada…) | todo | S-096 |
-| S-161 | UX | Barra de progresso com trilho visível (fundo na parte vazia) | todo | S-096 |
-| S-162 | UX | Linhas de item das categorias com fundo de card e regra de raios | todo | — |
+| S-161 | UX | Barra de progresso com trilho visível (fundo na parte vazia) | done | S-096 |
+| S-162 | UX | Linhas de item das categorias com fundo de card e regra de raios | done | — |
 | S-163 | UX | Nova posição do "Finalizar compra" (FAB, barra de resumo topo/rodapé); aguarda escolha do autor | todo | S-160 |
 | S-164 | UX | Explicar "Finalizar compra" no primeiro check; modo sem histórico (exige ADR, discutir ao pegar) | todo | S-163 |
 | S-165 | UX | Checkbox: ícone de check torto | todo | — |
