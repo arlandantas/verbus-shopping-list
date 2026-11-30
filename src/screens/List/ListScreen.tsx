@@ -7,6 +7,8 @@ import { Button } from '@/components/m3/Button'
 import { Dialog } from '@/components/m3/Dialog'
 import { TopAppBar } from '@/components/m3/TopAppBar'
 import { CategorySections } from '@/components/CategorySections'
+import { CartIllustration } from '@/components/CartIllustration'
+import { EmptyState } from '@/components/EmptyState'
 import { EditItemSheet } from '@/components/EditItemSheet'
 import { IconButton } from '@/components/m3/IconButton'
 import { useLocalPref } from '@/hooks/useLocalPref'
@@ -116,7 +118,7 @@ export function ListScreen() {
           onFinish={() => navigate('/finalizar')}
         />
       )}
-      {historyOn && list.length > 0 && done === list.length && (
+      {historyOn && !hideBought && list.length > 0 && done === list.length && (
         <p className="px-4 pb-2 text-on-surface-variant">{strings.market.allDone}</p>
       )}
       <AddItemBar
@@ -128,10 +130,23 @@ export function ListScreen() {
         inputRef={addRef}
       />
       {items?.length === 0 && (
-        <div className="p-4">
-          <p>{strings.list.empty}</p>
-          <Button onClick={() => addRef.current?.focus()}>{strings.list.emptyAction}</Button>
-        </div>
+        <EmptyState
+          illustration={<CartIllustration />}
+          title={strings.emptyState.title}
+          hint={strings.emptyState.hint}
+          action={{ label: strings.emptyState.action, onClick: () => addRef.current?.focus() }}
+        />
+      )}
+      {hideBought && items && items.length > 0 && done === items.length && (
+        <EmptyState
+          illustration={<CartIllustration />}
+          title={strings.emptyState.allInCartTitle}
+          hint={strings.emptyState.allInCartHint}
+          action={{
+            label: strings.emptyState.showChecked,
+            onClick: () => prefs.setShowChecked(true),
+          }}
+        />
       )}
       {items && categories && (
         <CategorySections

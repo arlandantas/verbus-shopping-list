@@ -4,6 +4,7 @@ import { install } from './install.ts'
 import { landing } from './landing.ts'
 import { leave } from './leave.ts'
 import { account } from './locale.ts'
+import { emptyState } from './emptyState.ts'
 import { historyToggle } from './historyToggle.ts'
 import { historyOff } from './historyOff.ts'
 import { prices } from './prices.ts'
@@ -113,13 +114,12 @@ export const strings = {
   },
   install,
   nav: { label: 'Principal', list: 'Lista' },
+  emptyState,
   back: 'Voltar',
   list: {
     addLabel: 'Novo item',
     addPlaceholder: 'Adicionar item',
     add: 'Adicionar',
-    empty: 'Sua lista está vazia.',
-    emptyAction: 'Adicionar primeiro item',
     pendingSync: 'pendente de sincronização',
     addedToCart: 'Item adicionado ao carrinho',
     undo: 'Desfazer',

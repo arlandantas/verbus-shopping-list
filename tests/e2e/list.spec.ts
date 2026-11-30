@@ -63,7 +63,7 @@ test('S-019 AC2: empty or blank input adds nothing and the button is disabled', 
   await expect(add).toBeDisabled()
   await field(page).press('Enter')
   await expect(page.getByRole('listitem')).toHaveCount(0)
-  await expect(page.getByText(strings.list.empty)).toBeVisible()
+  await expect(page.getByRole('heading', { name: strings.emptyState.title })).toBeVisible()
 })
 
 test('S-019 AC3: toggling the checkbox checks an item (struck through) and back', async ({
@@ -155,7 +155,7 @@ test('S-019 AC6: empty list shows a pt-BR message; header has family name and /g
   page,
 }) => {
   await setupFamily(page)
-  await expect(page.getByText(strings.list.empty)).toBeVisible()
+  await expect(page.getByRole('heading', { name: strings.emptyState.title })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Casa' })).toBeVisible()
   await page.getByRole('link', { name: strings.family.title, exact: true }).click()
   await expect(page).toHaveURL(/\/grupo$/)
@@ -255,4 +255,30 @@ test('S-160 AC1-AC6/AC8: preferences sheet toggles each option and persists afte
   for (const l of ['showChecked', 'showProgress', 'showTags', 'showQuantities'] as const)
     await expect(sheet.getByRole('switch', { name: strings.listPrefs[l] })).not.toBeChecked()
   await expect(sheet.getByRole('switch', { name: strings.listPrefs.keepAwake })).not.toBeChecked()
+})
+
+test('S-174 AC8: empty state is centered in the free area at 375 px, no console errors', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.setViewportSize({ width: 375, height: 700 })
+  await setupFamily(page)
+  const title = page.getByRole('heading', { name: strings.emptyState.title })
+  await expect(title).toBeVisible()
+  const block = await page.locator('.empty-state').boundingBox()
+  const bar = await page.getByLabel(strings.list.addLabel).boundingBox()
+  const t = await title.boundingBox()
+  expect(block && bar && t).toBeTruthy()
+  expect(block!.y + block!.height).toBeLessThanOrEqual(bar!.y + 1)
+  const mid = block!.y + block!.height / 2
+  expect(Math.abs(t!.y + t!.height / 2 - mid)).toBeLessThan(block!.height / 4)
+  expect(block!.x).toBeGreaterThanOrEqual(0)
+  expect(block!.x + block!.width).toBeLessThanOrEqual(375)
+  expect(Math.abs(t!.x + t!.width / 2 - 187.5)).toBeLessThan(2)
+  expect(t!.y).toBeGreaterThan(block!.y)
+  expect(t!.y + t!.height).toBeLessThan(block!.y + block!.height)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  expect(errors).toEqual([])
 })

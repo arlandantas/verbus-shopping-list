@@ -5,8 +5,6 @@ export const list: Strings['list'] = {
   addLabel: 'New item',
   addPlaceholder: 'Add item',
   add: 'Add',
-  empty: 'Your list is empty.',
-  emptyAction: 'Add first item',
   pendingSync: 'pending sync',
   addedToCart: 'Item added to cart',
   undo: 'Undo',

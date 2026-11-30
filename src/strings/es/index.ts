@@ -1,6 +1,7 @@
 // Revisão do autor pendente (remover esta nota quando o autor aprovar o texto em espanhol).
 import type { Strings } from '..'
 import { authErrors, login } from './auth'
+import { emptyState } from './emptyState'
 import { checkout, history, list, market, markedBy } from './list'
 import { extras } from './extras'
 import { family, groups, install, invite } from './family'
@@ -35,6 +36,7 @@ export const es: Strings = {
   nav: { label: 'Principal', list: 'Lista' },
   back: 'Volver',
   list,
+  emptyState,
   markedBy,
   market,
   checkout,

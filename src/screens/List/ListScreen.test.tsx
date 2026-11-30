@@ -210,22 +210,40 @@ describe('S-058 AC7: snackbar Desfazer', () => {
   })
 })
 
-describe('S-112: empty list action', () => {
-  it('S-112 AC1: empty list shows the button; with items it does not', () => {
+describe('S-174: empty state', () => {
+  afterEach(() => window.localStorage.clear())
+  const emptyBtn = () => screen.getByRole('button', { name: strings.emptyState.action })
+
+  it('S-174 AC5: empty list shows title, hint and the action; with items it does not', () => {
     itemsState.items = []
     const view = renderIt()
-    expect(screen.getByRole('button', { name: strings.list.emptyAction })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: strings.emptyState.title })).toBeInTheDocument()
+    expect(screen.getByText(strings.emptyState.hint)).toBeInTheDocument()
+    expect(emptyBtn()).toBeInTheDocument()
     view.unmount()
     itemsState.items = [mk()]
     renderIt()
-    expect(screen.queryByRole('button', { name: strings.list.emptyAction })).toBeNull()
+    expect(screen.queryByRole('heading', { name: strings.emptyState.title })).toBeNull()
   })
 
-  it('S-112 AC2: the button focuses the add field', () => {
+  it('S-174 AC5: the action focuses the add field', () => {
     itemsState.items = []
     renderIt()
-    fireEvent.click(screen.getByRole('button', { name: strings.list.emptyAction }))
+    fireEvent.click(emptyBtn())
     expect(screen.getByLabelText('campo')).toHaveFocus()
+  })
+
+  it('S-174 AC6: only checked items hidden shows the all-in-cart variant; link shows them', () => {
+    window.localStorage.setItem('verbus.ui.showChecked', 'false')
+    itemsState.items = [mk({ status: 'bought' })]
+    renderIt()
+    expect(
+      screen.getByRole('heading', { name: strings.emptyState.allInCartTitle }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: strings.emptyState.title })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: strings.emptyState.showChecked }))
+    expect(screen.queryByRole('heading', { name: strings.emptyState.allInCartTitle })).toBeNull()
+    expect(screen.getByRole('checkbox', { name: 'arroz' })).toBeInTheDocument()
   })
 })
 
