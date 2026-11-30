@@ -2,7 +2,6 @@
 export function CartIllustration() {
   return (
     <svg viewBox="0 0 200 200" width="100%" height="100%" fill="none" focusable="false">
-      <circle cx="100" cy="100" r="86" fill="var(--md-sys-color-primary-container)" />
       <g
         stroke="var(--md-sys-color-primary)"
         strokeWidth="8"
