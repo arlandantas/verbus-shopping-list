@@ -94,7 +94,13 @@ export function ListScreen() {
     if (item.status === 'pending') {
       setUndo({ itemId: item.id, key: Date.now() + Math.random() })
       hint.onChecked()
-      if (prefs.vibrate) navigator.vibrate(15)
+      if (prefs.vibrate) {
+        try {
+          navigator.vibrate(15)
+        } catch {
+          // vibration is a nicety; never block checking an item
+        }
+      }
     } else setUndo(null)
   }
   const list = items ?? []

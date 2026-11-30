@@ -10,7 +10,7 @@ export const listPrefs = {
   showQuantities: 'Mostrar quantidades',
   groupByCategory: 'Agrupar por categoria',
   sort: 'Ordenar',
-  sortAdded: 'Ordem de adição',
+  sortAdded: 'Adição',
   sortAlpha: 'A–Z',
   sortTag: 'Por etiqueta',
   vibrate: 'Vibrar ao marcar',

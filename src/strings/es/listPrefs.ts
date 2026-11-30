@@ -11,7 +11,7 @@ export const listPrefs: Strings['listPrefs'] = {
   showQuantities: 'Mostrar cantidades',
   groupByCategory: 'Agrupar por categoría',
   sort: 'Ordenar',
-  sortAdded: 'Orden de adición',
+  sortAdded: 'Adición',
   sortAlpha: 'A–Z',
   sortTag: 'Por etiqueta',
   vibrate: 'Vibrar al marcar',
