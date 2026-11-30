@@ -102,7 +102,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await page.waitForTimeout(400)
         // Thumb rests on the left when off and on the right when on: that edge, top and bottom match.
         expectEqualGaps(await gaps(page, track, thumb), (await sw.isChecked()) ? 'right' : 'left')
-        await sw.click({ force: true })
+        // The invisible input overlays the track and sits near the fixed tab bar, so pointer hit-testing is
+        // unreliable here: toggle with the keyboard (same change event as a tap).
+        await sw.focus()
+        await page.keyboard.press('Space')
         await expect(sw).toBeChecked({ checked: n === 0 ? !before : before })
       }
     })
