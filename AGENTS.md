@@ -21,6 +21,7 @@ This file follows the AGENTS.md convention and is the single entry point for any
 | `firestore.rules`, data layer, `tests/rules/**` | `docs/rules/firestore.md` |
 | `src/**`, `public/**`, `index.html`             | `docs/rules/frontend.md`  |
 | any test file                                   | `docs/rules/testing.md`   |
+| waiting on a long job, background commands, emulators | `docs/rules/shell.md` |
 
 ## Commands
 
@@ -51,8 +52,9 @@ Logs and history live in git, not in docs. Never append to STATE.md; rewrite it.
 2. Delegate to the `builder` role with: story id + the spec/ADR paths the story lists. Nothing else.
 3. Delegate the diff to the `reviewer` role. Max 2 builder↔reviewer rounds, then ask the user.
 4. On approval: set status `done` in index.md, rewrite STATE.md, commit.
-5. Before closing a delivery or release round (and before any push to main that deploys): run `pnpm ci:local` and report its summary; never skip a failed step.
-6. Decide reversible choices alone and record them as an ADR. Ask the user only when blocked
+5. Never hand a builder a wait loop; long jobs run in background and report on completion (`docs/rules/shell.md`). At the end of a round, check for stray `until`/`sleep` processes and kill them by PID.
+6. Before closing a delivery or release round (and before any push to main that deploys): run `pnpm ci:local` and report its summary; never skip a failed step.
+7. Decide reversible choices alone and record them as an ADR. Ask the user only when blocked
    (credentials, Firebase project, real devices, real NFC-e samples, scope changes).
 
 ## Roles (`docs/agents/`)

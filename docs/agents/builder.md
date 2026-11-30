@@ -7,3 +7,5 @@ Process: write failing tests per acceptance criterion → implement the minimum 
 Rules: stay in the story's scope; no drive-by refactors; files ≤300 lines; if ambiguous or blocked, stop and report instead of guessing; never touch credentials or `.env` files.
 
 Report (≤150 words): what changed, test results, files touched, open issues.
+
+Shell: read `docs/rules/shell.md` before running long commands. No `until`/`while` + `sleep` wait loops and no `pgrep -f` on your own command text; background mode plus its completion notice, hard `timeout`s, and stop your own leftover processes by PID before you report.
