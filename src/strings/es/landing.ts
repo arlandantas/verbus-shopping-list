@@ -21,7 +21,7 @@ export const landing: Strings['landing'] = {
   inviteLabel: 'Enlace o código de invitación',
   inviteInvalid: 'Invitación no válida. Revisa el enlace o el código.',
   inviteContinue: 'Continuar',
-  heroNote: 'Sin tarjeta, sin anuncios. Funciona incluso sin conexión.',
+  heroNote: 'Sin tarjeta, sin anuncios. Cada grupo activa solo lo que usa.',
   mockTitle: 'Compra del mes',
   mockItems: ['Arroz 5 kg', 'Leche entera', 'Café', 'Detergente para ropa'],
   mockWho: 'Marcado por Ana',
@@ -35,7 +35,7 @@ export const landing: Strings['landing'] = {
     {
       icon: 'shopping_cart',
       title: 'Modo tienda',
-      text: 'Marca ítems en el carrito con un toque, con una sola mano, y ve quién tomó cada ítem.',
+      text: 'Marca ítems en el carrito con un toque, con una sola mano, y ve quién tomó cada ítem. Agrupa por categoría, ordena y oculta lo que ya está en el carrito.',
     },
     {
       icon: 'kitchen',
@@ -45,24 +45,30 @@ export const landing: Strings['landing'] = {
     {
       icon: 'checklist',
       title: 'Pega tu lista',
-      text: 'Copia desde WhatsApp o Notas y agrega varios ítems de una vez, con cantidad y categoría ya completadas.',
+      text: 'Copia desde WhatsApp o Notas y agrega varios ítems de una vez. Un grupo nuevo recibe ítems sugeridos para empezar.',
     },
     {
-      icon: 'category',
-      title: 'Varios grupos y categorías',
-      text: 'Casa, viaje, asado: cada grupo tiene su propia lista, sus propias categorías y un conjunto de ítems sugeridos para empezar.',
+      icon: 'settings',
+      title: 'Tú eliges las funciones del grupo',
+      text: 'Casa, viaje, asado: cada grupo tiene su propia lista. Despensa, historial y precios se activan y desactivan sin borrar nada.',
     },
     {
       icon: 'history',
-      title: 'Historial y precios',
-      text: 'Mira qué se compró, en qué tienda y cuánto costó cada compra.',
+      title: 'Historial y precios, si quieres',
+      text: 'Opcional por grupo: mira qué se compró, en qué tienda y cuánto costó cada compra.',
     },
   ],
   stepsTitle: 'Cómo funciona',
   steps: [
     { title: 'Crea tu cuenta', text: 'Con correo y contraseña o con Google, en segundos.' },
-    { title: 'Invita a tu grupo', text: 'Crea un grupo y comparte el enlace de invitación.' },
-    { title: 'Compra sin olvidar nada', text: 'Todos siguen la lista, incluso sin conexión.' },
+    {
+      title: 'Crea tu grupo',
+      text: 'Ponle un nombre y elige las funciones: Despensa, historial y precios.',
+    },
+    {
+      title: 'Invita y compren juntos',
+      text: 'Comparte el enlace de invitación. Todos siguen la lista, incluso sin conexión.',
+    },
   ],
   offlineTitle: 'Instálala en tu celular y úsala como una app',
   offlineText:

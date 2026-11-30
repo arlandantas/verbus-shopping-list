@@ -20,7 +20,7 @@ export const landing = {
   inviteLabel: 'Link ou código do convite',
   inviteInvalid: 'Convite inválido. Confira o link ou o código.',
   inviteContinue: 'Continuar',
-  heroNote: 'Sem cartão, sem anúncios. Funciona até sem internet.',
+  heroNote: 'Sem cartão, sem anúncios. Cada grupo liga só o que usa.',
   mockTitle: 'Mercado do mês',
   mockItems: ['Arroz 5 kg', 'Leite integral', 'Café', 'Sabão em pó'],
   mockWho: 'Marcado por Ana',
@@ -34,7 +34,7 @@ export const landing = {
     {
       icon: 'shopping_cart',
       title: 'Modo mercado',
-      text: 'Marque no carrinho com um toque, com uma mão, e veja quem pegou cada item.',
+      text: 'Marque no carrinho com um toque, com uma mão, e veja quem pegou cada item. Agrupe por categoria, ordene e oculte o que já está no carrinho.',
     },
     {
       icon: 'kitchen',
@@ -44,24 +44,30 @@ export const landing = {
     {
       icon: 'checklist',
       title: 'Cole sua lista',
-      text: 'Copie do WhatsApp ou das Notas e adicione vários itens de uma vez, já com quantidade e categoria.',
+      text: 'Copie do WhatsApp ou das Notas e adicione vários itens de uma vez, Grupo novo ganha uma sugestão de itens para começar.',
     },
     {
-      icon: 'category',
-      title: 'Vários grupos e categorias',
-      text: 'Casa, viagem, churrasco: cada grupo tem a sua lista, as suas categorias e uma sugestão de itens para começar.',
+      icon: 'settings',
+      title: 'Você escolhe as funções do grupo',
+      text: 'Casa, viagem, churrasco: cada grupo tem a sua lista. Despensa, histórico e preços ligam e desligam sem apagar nada.',
     },
     {
       icon: 'history',
-      title: 'Histórico e preços',
-      text: 'Veja o que foi comprado, em qual mercado e quanto custou cada compra.',
+      title: 'Histórico e preços, se quiser',
+      text: 'Opcional por grupo: veja o que foi comprado, em qual mercado e quanto custou cada compra.',
     },
   ],
   stepsTitle: 'Como funciona',
   steps: [
     { title: 'Crie sua conta', text: 'Com e-mail e senha ou com o Google, em segundos.' },
-    { title: 'Convide seu grupo', text: 'Crie um grupo e compartilhe o link do convite.' },
-    { title: 'Compre sem esquecer nada', text: 'Todos acompanham a lista, mesmo offline.' },
+    {
+      title: 'Crie seu grupo',
+      text: 'Dê um nome e escolha as funções: Despensa, histórico e preços.',
+    },
+    {
+      title: 'Convide e compre junto',
+      text: 'Compartilhe o link do convite. Todos acompanham a lista, mesmo offline.',
+    },
   ],
   offlineTitle: 'Instale no celular, use como app',
   offlineText:

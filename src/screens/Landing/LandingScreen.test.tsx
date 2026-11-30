@@ -44,15 +44,26 @@ describe('LandingScreen', () => {
     expect(lead.textContent).not.toMatch(/não pode faltar/i)
   })
 
-  it('S-119 AC1: lists the latest features (paste list, groups, pantry)', () => {
+  it('S-176 AC2: 6 cards, 3 steps, per-group features headings, no old groups card', () => {
     setup()
+    expect(t.features).toHaveLength(6)
+    expect(t.steps).toHaveLength(3)
     for (const title of [
       'Cole sua lista',
-      'Vários grupos e categorias',
       'Despensa do que não pode faltar',
+      'Você escolhe as funções do grupo',
+      'Histórico e preços, se quiser',
     ])
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Vários grupos e categorias' })).toBeNull()
     expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(t.features.length)
+  })
+
+  it('S-176 AC3: hero note and step 1 text are on screen', () => {
+    setup()
+    expect(screen.getByText(t.heroNote)).toBeInTheDocument()
+    expect(screen.getByText(t.steps[1]!.text)).toBeInTheDocument()
+    expect(t.heroNote).toBe('Sem cartão, sem anúncios. Cada grupo liga só o que usa.')
   })
 
   it('S-119 AC2: footer credits the developer with a safe external link', () => {
