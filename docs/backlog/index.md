@@ -184,8 +184,8 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-169 | UX | Regras: chave `historyEnabled` no grupo (criar + alternar) e concluir/desfazer nas regras atuais (suíte adversarial; ADR-0040) | done | S-164 |
 | S-170 | UX | Dados: `historyEnabled` no conversor, `setHistoryEnabled`, `concludeItem`/`restoreItem` (catálogo mínimo), `pricesOn` | done | S-169 |
 | S-171 | UX | UI: switch do histórico no Grupo (bloqueia com marcados), preços desabilitados, aba e rotas de histórico/checkout ocultas | done | S-170 |
-| S-172 | UX | Lista com histórico desligado: marcar conclui, snackbar Desfazer, sem barra de resumo nem aviso do 1º check; E2E | todo | S-171 |
-| S-167 | UX | Guarda-chuva: histórico de compras desligável por grupo (ADR-0040); feita por S-169..S-172, marcar `done` com a S-172 | todo | S-172 |
+| S-172 | UX | Lista com histórico desligado: marcar conclui, snackbar Desfazer, sem barra de resumo nem aviso do 1º check; E2E | done | S-171 |
+| S-167 | UX | Guarda-chuva: histórico de compras desligável por grupo (ADR-0040); feita por S-169..S-172, marcar `done` com a S-172 | done | S-172 |
 | S-168 | UX | Preferências da lista: agrupar por categoria, ordenar, vibração ao marcar | done | S-160 |
 | S-173 | UX | Criar grupo: onboarding dos toggles preços, Despensa e histórico (formulário e tela do Grupo com mesmas explicações); começa pelo architect com o autor | todo | S-170 |
 | S-174 | UX | Lista vazia: estado ilustrado centralizado (SVG translúcido, "Lista vazia", link "Adicionar item", variante "Tudo no carrinho"); componente `EmptyState` reutilizável | todo | S-163 |
