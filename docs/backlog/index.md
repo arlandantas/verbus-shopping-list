@@ -188,3 +188,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-167 | UX | Guarda-chuva: histórico de compras desligável por grupo (ADR-0040); feita por S-169..S-172, marcar `done` com a S-172 | todo | S-172 |
 | S-168 | UX | Preferências da lista: agrupar por categoria, ordenar, vibração ao marcar | done | S-160 |
 | S-173 | UX | Criar grupo: onboarding dos toggles preços, Despensa e histórico (formulário e tela do Grupo com mesmas explicações); começa pelo architect com o autor | todo | S-170 |
+| S-174 | UX | Lista vazia: estado ilustrado centralizado (SVG translúcido, "Lista vazia", link "Adicionar item", variante "Tudo no carrinho"); componente `EmptyState` reutilizável | todo | S-163 |
