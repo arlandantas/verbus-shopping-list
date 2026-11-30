@@ -4,6 +4,7 @@ import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
 import { Snackbar } from '@/components/m3/Snackbar'
 import { Button } from '@/components/m3/Button'
+import { Dialog } from '@/components/m3/Dialog'
 import { TopAppBar } from '@/components/m3/TopAppBar'
 import { CategorySections } from '@/components/CategorySections'
 import { EditItemSheet } from '@/components/EditItemSheet'
@@ -24,6 +25,7 @@ import { ItemRow } from './ItemRow'
 import { ListPrefsSheet } from './ListPrefsSheet'
 import { PasteListSheet } from './PasteListSheet'
 import { useCatalog } from './useCatalog'
+import { useCheckHint } from './useCheckHint'
 import { useItems } from './useItems'
 import { useListPrefs, useWakeLock } from './useListPrefs'
 
@@ -49,6 +51,7 @@ export function ListScreen() {
   const prefs = useListPrefs()
   const [prefsOpen, setPrefsOpen] = useState(false)
   useWakeLock(prefs.keepAwake)
+  const hint = useCheckHint(familyId, items)
   const hideBought = !prefs.showChecked
   const pendingKeys = useMemo(
     () => new Set((items ?? []).filter((i) => i.status === 'pending').map((i) => i.nameKey)),
@@ -88,8 +91,10 @@ export function ListScreen() {
   }
   const onToggle = (item: Item) => {
     toggleItemStatus(familyId, item)
-    if (item.status === 'pending') setUndo({ itemId: item.id, key: Date.now() + Math.random() })
-    else setUndo(null)
+    if (item.status === 'pending') {
+      setUndo({ itemId: item.id, key: Date.now() + Math.random() })
+      hint.onChecked()
+    } else setUndo(null)
   }
   const list = items ?? []
   const done = list.filter((i) => i.status === 'bought').length
@@ -182,6 +187,18 @@ export function ListScreen() {
           onClose={() => setPasted(null)}
         />
       )}
+      <Dialog
+        open={hint.open}
+        title={strings.checkHint.title}
+        onClose={hint.close}
+        actions={
+          <Button variant="text" onClick={hint.close}>
+            {strings.checkHint.ok}
+          </Button>
+        }
+      >
+        <p>{strings.checkHint.body}</p>
+      </Dialog>
       {prefsOpen && <ListPrefsSheet prefs={prefs} onClose={() => setPrefsOpen(false)} />}
       {switching && <GroupSwitcher onClose={() => setSwitching(false)} />}
       {editing && categories && (

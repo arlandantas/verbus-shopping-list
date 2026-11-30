@@ -30,6 +30,7 @@ vi.mock('@/app/FamilyProvider', () => ({
 }))
 vi.mock('@/app/AuthProvider', () => ({ useAuth: () => ({ user: { uid: 'u1' } }) }))
 vi.mock('@/hooks/useMemberNames', () => ({ useMemberNames: () => ({}) }))
+vi.mock('@/hooks/useHistory', () => ({ usePurchases: () => [] }))
 vi.mock('./useItems', () => ({ useItems: () => itemsState.items }))
 vi.mock('@/hooks/useCategories', () => ({
   useCategories: () => [{ id: 'c1', name: 'Mercearia', isDefault: true, order: 1 }],

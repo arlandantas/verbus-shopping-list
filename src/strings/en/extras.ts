@@ -1,5 +1,6 @@
 import type { ItemTag } from '@/domain/tags'
 import type { Strings } from '..'
+import { checkHint } from './checkHint'
 import { listPrefs } from './listPrefs'
 
 export const progress: Strings['progress'] = {
@@ -23,4 +24,4 @@ export const historyRemoved: Strings['historyRemoved'] = {
   allRemoved: 'Items removed. The amount still counts toward the total.',
 }
 
-export const extras = { listPrefs, progress, tags, historyRemoved }
+export const extras = { checkHint, listPrefs, progress, tags, historyRemoved }
