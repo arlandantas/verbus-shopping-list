@@ -179,6 +179,6 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-162 | UX | Linhas de item das categorias com fundo de card e regra de raios | done | — |
 | S-163 | UX | Barra de resumo no topo com botão "Finalizar" (desabilitado sem marcados), fundida com a barra de progresso; decisão B do autor | todo | S-161 |
 | S-164 | UX | Aviso (dialog) no primeiro check explicando Finalizar, uma vez por aparelho | todo | S-163 |
-| S-165 | UX | Checkbox: ícone de check torto | todo | — |
-| S-166 | UX | Switch: folga do polegar igual nos quatro lados | todo | — |
+| S-165 | UX | Checkbox: ícone de check torto | done | — |
+| S-166 | UX | Switch: folga do polegar igual nos quatro lados | done | — |
 | S-167 | UX | Histórico de compras desligável por grupo (conclui ao marcar, aba oculta, preços desabilitado); exige ADR e regras adversariais | todo | S-164 |
