@@ -1,7 +1,7 @@
 # Estado atual
 
-**Fase:** produção (https://nossocarrinho.web.app) tem o hosting publicado em 2026-11-29 com S-155..S-166 e as regras da V0.2. Em uso diário pelo autor. Todos os épicos estão `done`.
-**Verificação (2026-11-30):** `pnpm ci:local` verde numa execução: audit ok; unit 760; rules 613; data 91; `check:bundle` ok; E2E 152/152. gitleaks não instalado (pulado).
+**Fase:** produção (https://nossocarrinho.web.app) publicada em 2026-11-30 (regras e hosting) com tudo até S-176: histórico desligável por grupo, preferências da lista, lista vazia, ocultar marcados, Criar grupo com "Funções do grupo" e landing nova. Em uso diário pelo autor. Todos os épicos estão `done`.
+**Verificação (2026-11-30):** `pnpm ci:local` verde: audit ok; rules 613; data 91; `check:bundle` ok; E2E 152/152. gitleaks não instalado (pulado). Landing e Criar grupo conferidos no navegador a 375×667.
 
 ## Como testar
 `pnpm dev:local` (reinicie se já estiver rodando) + roteiro em `docs/manual-test.md`. Contas Ana, Beto, Carla no login (só emulador).
@@ -10,9 +10,7 @@
 Deploy manual: `pnpm deploy` (hosting) e `pnpm exec firebase deploy --project prod --only firestore:rules`. Sem workflows no GitHub: `pnpm ci:local` é o CI (ADR-0031). Shell e emuladores: `docs/rules/shell.md`.
 
 ## Próximo passo
-**Não publicado** (commits locais desde o último deploy): S-167..S-172 histórico desligável por grupo (ADR-0040; `firestore.rules` mudou: `historyEnabled`), S-168, S-174, S-175, **S-173a/b** (Criar grupo com "Funções do grupo"; `createFamily` grava só chaves desligadas, ADR-0034 emendada) e **S-176** (textos da landing). Publicar exige hosting **e** regras, só sob comando do autor.
-**Aguardando o autor:** (1) deploy; (2) olhar a landing e o formulário Criar grupo no `pnpm dev:local`; (3) S-143 (bloqueada).
-Standby: S-129, S-113, S-114, E-MCP, S-134.
+**Nada pendente de publicação.** Aguardando o autor: S-143 (bloqueada). Standby: S-129, S-113, S-114, E-MCP, S-134.
 Regras do autor: publicar só sob comando dele; validar no browser local antes do teste dele; E2E só no fim de cada onda.
 
 ## Decisões do autor
