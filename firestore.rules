@@ -95,7 +95,7 @@ service cloud.firestore {
     }
 
     function validFamilyCreate(data, familyId) {
-      return data.keys().hasOnly(['name', 'members', 'ownerId', 'inviteCode', 'createdAt', 'recurringEnabled', 'pricesEnabled'])
+      return data.keys().hasOnly(['name', 'members', 'ownerId', 'inviteCode', 'createdAt', 'recurringEnabled', 'pricesEnabled', 'historyEnabled'])
         && data.keys().hasAll(['name', 'members', 'ownerId', 'inviteCode', 'createdAt'])
         && data.name is string
         && data.name.size() >= 1 && data.name.size() <= 60
@@ -108,6 +108,7 @@ service cloud.firestore {
         && data.createdAt == request.time
         && data.get('recurringEnabled', true) is bool
         && data.get('pricesEnabled', true) is bool
+        && data.get('historyEnabled', true) is bool
         && profileJoins(familyId);
     }
 
@@ -185,6 +186,14 @@ service cloud.firestore {
       return isMember(familyId)
         && after.diff(resource.data).affectedKeys().hasOnly(['pricesEnabled'])
         && after.pricesEnabled is bool;
+    }
+
+    // ADR-0040: any member toggles the optional purchase-history feature; nothing else changes.
+    function validHistoryToggle(familyId) {
+      let after = request.resource.data;
+      return isMember(familyId)
+        && after.diff(resource.data).affectedKeys().hasOnly(['historyEnabled'])
+        && after.historyEnabled is bool;
     }
 
     // ADR-0030: only the creator renames the group; nothing else changes.
@@ -397,7 +406,7 @@ service cloud.firestore {
     match /families/{familyId} {
       allow read: if isSignedIn() && request.auth.uid in resource.data.members;
       allow create: if isSignedIn() && validFamilyCreate(request.resource.data, familyId);
-      allow update: if validJoin(familyId) || validRotate(familyId) || validRecurringToggle(familyId) || validPricesToggle(familyId)
+      allow update: if validJoin(familyId) || validRotate(familyId) || validRecurringToggle(familyId) || validPricesToggle(familyId) || validHistoryToggle(familyId)
         || validRename(familyId) || validLeave(familyId)
         || validRemoveMember(familyId);
       allow delete: if false;
