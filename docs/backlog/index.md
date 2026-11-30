@@ -193,3 +193,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-174 | UX | Lista vazia: estado ilustrado centralizado (SVG translúcido, "Lista vazia", link "Adicionar item", variante "Tudo no carrinho"); componente `EmptyState` reutilizável | done | S-163 |
 | S-175 | UX | Categoria: botão "Ocultar itens no carrinho" acima dos marcados depois de mostrar (revelação reversível; reset pela preferência) | done | S-168 |
 | S-176 | UX | Landing: atualizar o conteúdo (funções opcionais por grupo, preferências da lista, passos com Criar grupo), só textos pt-BR/en/es | done | S-173b |
+| S-177 | UX | Landing: seletor de idioma compacto na barra superior só para visitante (Automático + idiomas; grava cache por aparelho, sem recarregar) | done | S-176 |
