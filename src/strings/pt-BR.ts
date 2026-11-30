@@ -60,10 +60,15 @@ export const strings = {
     },
     prices,
     historyToggle,
+    features: {
+      title: 'Funções do grupo',
+      createNote: 'Você pode mudar tudo depois na tela do Grupo.',
+      groupNote: 'Desligar não apaga nada: ao religar, tudo volta.',
+    },
     recurring: {
       label: 'Usar a Despensa',
       explain:
-        'Guarde os itens que você sempre compra, como arroz e café. Quando acabarem, é só marcar como "Falta" e eles entram na lista.',
+        'Guarde o que vocês sempre compram, como arroz e café, e marque "Falta" quando acabar para o item voltar à lista.',
     },
     join: {
       title: 'Já tem um código?',

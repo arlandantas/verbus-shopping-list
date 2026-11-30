@@ -169,3 +169,27 @@ describe('S-151 dictionary parity', () => {
     })
   })
 })
+
+describe('S-173a group feature texts', () => {
+  const keys = [
+    'family.recurring.explain',
+    'family.historyToggle.explain',
+    'family.prices.explain',
+  ] as const
+
+  describe.each(registeredLocales())('%s', (locale) => {
+    const leaves = flatten(getDictionary(locale))
+
+    it.each(keys)('S-173a AC2: %s is one sentence of at most 140 chars', (key) => {
+      const text = String(leaves.get(key))
+      expect(text.length).toBeLessThanOrEqual(140)
+      expect(text.indexOf('.')).toBe(text.length - 1)
+      expect(text.split('.').length - 1).toBe(1)
+    })
+
+    it('S-173a AC1: features block exists', () => {
+      for (const k of ['title', 'createNote', 'groupNote'])
+        expect(String(leaves.get(`family.features.${k}`)).length).toBeGreaterThan(0)
+    })
+  })
+})

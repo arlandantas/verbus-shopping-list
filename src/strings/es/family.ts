@@ -20,10 +20,15 @@ export const family: Strings['family'] = {
   rename: { row: 'Renombrar grupo', title: 'Renombrar grupo', save: 'Guardar', cancel: 'Cancelar' },
   prices,
   historyToggle,
+  features: {
+    title: 'Funciones del grupo',
+    createNote: 'Puedes cambiar todo después en la pantalla del Grupo.',
+    groupNote: 'Desactivar no borra nada: al volver a activarlo, todo regresa.',
+  },
   recurring: {
     label: 'Usar la Despensa',
     explain:
-      'Guarda los ítems que siempre compras, como arroz y café. Cuando se acaben, solo márcalos como "Falta" y pasan a la lista.',
+      'Guarda lo que siempre compran, como arroz y café, y márcalo como "Falta" cuando se acabe para que vuelva a la lista.',
   },
   join: {
     title: '¿Ya tienes un código?',

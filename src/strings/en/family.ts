@@ -20,10 +20,15 @@ export const family: Strings['family'] = {
   rename: { row: 'Rename group', title: 'Rename group', save: 'Save', cancel: 'Cancel' },
   prices,
   historyToggle,
+  features: {
+    title: 'Group features',
+    createNote: 'You can change all of this later on the Group screen.',
+    groupNote: 'Turning one off deletes nothing: turn it back on and everything returns.',
+  },
   recurring: {
     label: 'Use the Pantry',
     explain:
-      'Keep the items you always buy, like rice and coffee. When they run out, just mark them as "Missing" and they go on the list.',
+      'Keep what you always buy, like rice and coffee, and mark it "Missing" when it runs out so it goes back on the list.',
   },
   join: {
     title: 'Already have a code?',

@@ -2,7 +2,7 @@
 export const historyToggle = {
   label: 'Registrar histórico de compras',
   explain:
-    'Ao finalizar a compra, ela vai para o histórico. Desligado, marcar um item o conclui na hora, sem Finalizar nem histórico; o que já foi gravado fica guardado.',
+    'Ao tocar em Finalizar compra, a compra vai para o Histórico; desligado, marcar um item já o tira da lista.',
   blocked: 'Finalize a compra atual antes de desligar o histórico',
   pricesNeedHistory: 'Ligue o histórico para registrar preços',
 }
