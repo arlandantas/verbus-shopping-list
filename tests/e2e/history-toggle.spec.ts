@@ -9,8 +9,7 @@ test.beforeEach(async () => {
 })
 
 const t = strings.family.historyToggle
-const nav = (page: Page) =>
-  page.getByRole('navigation', { name: strings.nav.label })
+const nav = (page: Page) => page.getByRole('navigation', { name: strings.nav.label })
 
 /** The invisible input sits under the tab bar's reach: toggle by keyboard instead of a forced pointer click. */
 async function toggle(page: Page, sw: Locator) {
