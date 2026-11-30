@@ -17,8 +17,9 @@ export function HistoryToggle({ familyId, checked }: Props) {
   const items = useItems(familyId)
   const [blocked, setBlocked] = useState(false)
   function change(value: boolean) {
-    if (!value && items?.some((i) => i.status === 'bought')) {
-      setBlocked(true)
+    // Items still loading: can't tell whether any is in the cart, so turning off waits.
+    if (!value && (items === null || items.some((i) => i.status === 'bought'))) {
+      setBlocked(items !== null)
       return
     }
     setBlocked(false)
@@ -36,6 +37,7 @@ export function HistoryToggle({ familyId, checked }: Props) {
             label=""
             aria-label={t.label}
             checked={checked}
+            disabled={checked && items === null}
             onChange={(e) => change(e.target.checked)}
           />
         }

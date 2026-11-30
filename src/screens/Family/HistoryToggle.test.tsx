@@ -8,7 +8,7 @@ import { ItemRow } from '@/screens/List/ItemRow'
 import { strings } from '@/strings'
 
 const h = vi.hoisted(() => ({
-  items: [] as { status: string }[],
+  items: [] as { status: string }[] | null,
   family: { pricesEnabled: true, historyEnabled: true, recurringEnabled: true },
 }))
 vi.mock('@/data/families', () => ({ setHistoryEnabled: vi.fn(() => Promise.resolve()) }))
@@ -40,6 +40,15 @@ describe('HistoryToggle (S-171)', () => {
     expect(setHistoryEnabled).not.toHaveBeenCalled()
     expect(sw()).toBeChecked()
     expect(screen.getByRole('alert')).toHaveTextContent(t.blocked)
+  })
+  it('S-171 AC2: while items are still loading, turning off waits (switch disabled, no write)', async () => {
+    const { setHistoryEnabled } = await import('@/data/families')
+    vi.mocked(setHistoryEnabled).mockClear()
+    h.items = null
+    render(<HistoryToggle familyId="f1" checked />)
+    expect(sw()).toBeDisabled()
+    fireEvent.click(sw())
+    expect(setHistoryEnabled).not.toHaveBeenCalled()
   })
   it('S-171 AC2: turning on is never blocked', async () => {
     const { setHistoryEnabled } = await import('@/data/families')
