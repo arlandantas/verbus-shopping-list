@@ -17,6 +17,9 @@
 - Categorias colapsáveis: o cabeçalho mostra nome, "no carrinho/total" (ex.: 2/5) e ícone de recolher. Estado lembrado no aparelho.
 - Botão "Finalizar" na barra de resumo (junto do contador e do trilho), desabilitado até haver ≥1 item no carrinho (S-163; ver `50-`).
 
+## Histórico desligado (ADR-0040, S-172)
+- Com `historyEnabled` falso, marcar **conclui**: o item sai da lista na hora, snackbar "Concluído: {nome}" com "Desfazer" (volta pendente). Sem carrinho, sem barra de resumo nem "Finalizar", sem "quem marcou". Item já marcado (corrida entre aparelhos) é concluído no próximo toque.
+
 ## Notas
 - Conflitos: atualização por campo, a última marcação vence.
 - Atualização otimista, resposta imediata ao toque.

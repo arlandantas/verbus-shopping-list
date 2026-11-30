@@ -17,5 +17,11 @@
 ## Tela
 - Histórico (aba): meses; mês com as duas visões.
 
+## Histórico desligável por grupo (ADR-0040, S-169..S-172)
+- Chave `historyEnabled` no grupo (ausente = ligado). Switch "Registrar histórico de compras" só na tela do Grupo; qualquer membro alterna. Criar grupo não pergunta.
+- Desligar com itens no carrinho é bloqueado: "Finalize a compra atual antes de desligar o histórico".
+- Desligado: sem Finalizar (barra de resumo some, `/finalizar` volta à Lista), sem aba Histórico (`/historico*` volta à Lista), sem aviso do primeiro check (S-164). Marcar um item o conclui (ver `40-`): nada vai para `purchases`/`purchaseLines`/`cycles`; só a entrada do catálogo é atualizada, para a Despensa (ver `30-`).
+- Dados antigos ficam no Firestore; religar mostra o histórico e Finalizar de novo.
+
 ## Dados
 - `purchases`, `purchaseLines` e `cycles` em `70-data-model.md` (ADR-0012/0013/0021).

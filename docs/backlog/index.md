@@ -181,5 +181,9 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-164 | UX | Aviso (dialog) no primeiro check explicando Finalizar, uma vez por aparelho | done | S-163 |
 | S-165 | UX | Checkbox: ícone de check torto | done | — |
 | S-166 | UX | Switch: folga do polegar igual nos quatro lados | done | — |
-| S-167 | UX | Histórico de compras desligável por grupo (conclui ao marcar, aba oculta, preços desabilitado); exige ADR e regras adversariais | todo | S-164 |
+| S-169 | UX | Regras: chave `historyEnabled` no grupo (criar + alternar) e concluir/desfazer nas regras atuais (suíte adversarial; ADR-0040) | todo | S-164 |
+| S-170 | UX | Dados: `historyEnabled` no conversor, `setHistoryEnabled`, `concludeItem`/`restoreItem` (catálogo mínimo), `pricesOn` | todo | S-169 |
+| S-171 | UX | UI: switch do histórico no Grupo (bloqueia com marcados), preços desabilitados, aba e rotas de histórico/checkout ocultas | todo | S-170 |
+| S-172 | UX | Lista com histórico desligado: marcar conclui, snackbar Desfazer, sem barra de resumo nem aviso do 1º check; E2E | todo | S-171 |
+| S-167 | UX | Guarda-chuva: histórico de compras desligável por grupo (ADR-0040); feita por S-169..S-172, marcar `done` com a S-172 | todo | S-172 |
 | S-168 | UX | Preferências da lista: agrupar por categoria, ordenar, vibração ao marcar | todo | S-160 |

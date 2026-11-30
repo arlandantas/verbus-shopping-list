@@ -23,5 +23,8 @@
 - Campo `recurringEnabled` no grupo; ausente = ligado. Switch "Usar a Despensa" (com explicação curta, S-115) ao criar o grupo (padrão ligado) e na tela do Grupo; qualquer membro alterna.
 - Desligado: sem aba Despensa (`/despensa` volta à Lista), sem "Recorrente mensal" no item, e sem o botão em massa. Dados ficam; religar restaura.
 
+## Histórico desligado (ADR-0040)
+- Concluir um item grava só a entrada do catálogo (nome, quantidade, unidade, categoria, `lastUsedAt`; `recurring` intacto). A Despensa segue funcionando: o recorrente concluído volta a "Tenho em casa"; o não recorrente entra em "Outros itens já usados".
+
 ## Notas
 - Recorrência mora no catálogo; estado da Despensa (falta / tenho / no carrinho) é derivado da lista, sem campo novo (ADR-0010).

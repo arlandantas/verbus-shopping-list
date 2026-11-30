@@ -43,3 +43,4 @@ Uma decisão por arquivo (`docs/templates/adr.md`). Nunca editar o conteúdo de 
 | [0037](0037-cart-progress-bar.md) | Barra de progresso do carrinho na Lista (conta itens, fixa, oculta vazia) | aceito |
 | [0038](0038-item-tag.md) | Etiqueta opcional por item: Urgente, Essencial, Desejo (emenda 0008) | aceito |
 | [0039](0039-i18n-ui-locale-in-profile.md) | i18n da interface (pt-BR, en, es) com idioma no perfil (emenda 0003/0024) | aceito |
+| [0040](0040-history-off.md) | Histórico de compras desligável por grupo: marcar conclui, aba oculta (emenda 0012, 0034) | aceito |

@@ -16,3 +16,4 @@
 3. Ao finalizar a compra, pergunta opcional do mercado e registro da data. Só itens no carrinho vão para o histórico (com o valor); pendentes ficam na lista mantendo o valor anotado, fora de qualquer total.
 4. O histórico guarda preço, mercado e data de cada item comprado, preparando a comparação mês a mês e entre mercados (V1). Valor e quantidade podem ser corrigidos depois (ADR-0021).
 5. Por grupo, a chave `pricesEnabled` (ausente = ligado, ADR-0034) esconde campo e valor na Lista e no editar item; o histórico segue mostrando o já gravado.
+6. Com o histórico desligado (`historyEnabled` falso, ADR-0040), preço efetivo = desligado: o switch de preços aparece desligado e desabilitado ("Ligue o histórico para registrar preços") e os campos de valor somem como no item 5. `pricesEnabled` gravado não muda; religar o histórico restaura a escolha.
