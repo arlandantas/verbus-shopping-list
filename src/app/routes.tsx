@@ -52,6 +52,7 @@ function HomeRoute(): ReactNode {
 function FamilyRoutes(): ReactNode {
   const family = useFamily()
   const { status } = family
+  const historyOff = family.family?.historyEnabled === false
   if (status === 'loading') return <Loading />
   if (status === 'error')
     return (
@@ -88,9 +89,18 @@ function FamilyRoutes(): ReactNode {
           <Route path="/sugestao" element={<SuggestScreen />} />
           <Route path={LIST_PATH} element={<ListScreen />} />
           <Route path="/mercado" element={<Navigate to={LIST_PATH} replace />} />
-          <Route path="/finalizar" element={<CheckoutScreen />} />
-          <Route path="/historico" element={<HistoryScreen />} />
-          <Route path="/historico/:cycle" element={<CycleScreen />} />
+          <Route
+            path="/finalizar"
+            element={historyOff ? <Navigate to={LIST_PATH} replace /> : <CheckoutScreen />}
+          />
+          <Route
+            path="/historico"
+            element={historyOff ? <Navigate to={LIST_PATH} replace /> : <HistoryScreen />}
+          />
+          <Route
+            path="/historico/:cycle"
+            element={historyOff ? <Navigate to={LIST_PATH} replace /> : <CycleScreen />}
+          />
           <Route
             path="/despensa"
             element={

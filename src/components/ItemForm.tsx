@@ -8,6 +8,7 @@ import { TagPicker } from '@/components/TagPicker'
 import { MoneyField } from '@/components/m3/MoneyField'
 import { Select } from '@/components/m3/Select'
 import { TextField } from '@/components/m3/TextField'
+import { pricesOn } from '@/domain/features'
 import { parseQuantity } from '@/domain/quantity'
 import { formatBRL, parsePriceBRL } from '@/domain/price'
 import type { ItemTag } from '@/domain/tags'
@@ -31,7 +32,7 @@ interface Props {
 /** Fields + footer of the "Editar item" sheet. Price and cart status are independent (ADR-0022). */
 export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props) {
   const { family } = useFamily()
-  const pricesOn = family?.pricesEnabled !== false
+  const showPrice = !family || pricesOn(family)
   const [name, setName] = useState(item.name)
   const [quantity, setQuantity] = useState(String(item.quantity).replace('.', ','))
   const [unit, setUnit] = useState<Unit>(item.unit)
@@ -62,7 +63,7 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
     const newNote = note.trim() === '' ? null : note.trim()
     if (newNote !== item.note) patch.note = newNote
     if (recurring !== item.recurring) patch.recurring = recurring
-    if (pricesOn && parsedPrice.cents !== item.priceCents) patch.priceCents = parsedPrice.cents
+    if (showPrice && parsedPrice.cents !== item.priceCents) patch.priceCents = parsedPrice.cents
     if (inCart !== bought) patch.status = inCart ? 'bought' : 'pending'
     if (tag !== item.tag) onSave(patch, { tag })
     else onSave(patch)
@@ -132,7 +133,7 @@ export function ItemForm({ item, categories, onSave, onCancel, onDelete }: Props
         checked={inCart}
         onChange={(e) => setInCart(e.target.checked)}
       />
-      {pricesOn && <MoneyField label={strings.item.price} value={price} onChange={setPrice} />}
+      {showPrice && <MoneyField label={strings.item.price} value={price} onChange={setPrice} />}
       <div className="flex items-center gap-2 pt-2">
         <Button
           variant="text"

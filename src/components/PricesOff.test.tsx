@@ -7,7 +7,12 @@ import { ItemForm } from './ItemForm'
 
 const h = vi.hoisted(() => ({ on: false as boolean | undefined }))
 vi.mock('@/app/FamilyProvider', () => ({
-  useFamily: () => ({ family: h.on === undefined ? {} : { pricesEnabled: h.on } }),
+  useFamily: () => ({
+    family:
+      h.on === undefined
+        ? { pricesEnabled: true, historyEnabled: true }
+        : { pricesEnabled: h.on, historyEnabled: true },
+  }),
 }))
 
 const item: Item = {

@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { useFamily } from '@/app/FamilyProvider'
 import type { Item } from '@/data/converters'
 import { formatQuantity } from '@/domain/itemText'
+import { pricesOn } from '@/domain/features'
 import { formatBRL } from '@/domain/price'
 import { Checkbox } from '@/components/m3/Checkbox'
 import { IconButton } from '@/components/m3/IconButton'
@@ -57,7 +58,7 @@ export function ItemRow({
       ))}
       trailing={
         <>
-          {family?.pricesEnabled !== false && item.priceCents != null && (
+          {(!family || pricesOn(family)) && item.priceCents != null && (
             <span>{formatBRL(item.priceCents)}</span>
           )}
           <IconButton

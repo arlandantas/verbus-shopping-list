@@ -5,6 +5,7 @@ import { FamilyScreen } from './FamilyScreen'
 import { strings } from '@/strings'
 
 const h = vi.hoisted(() => ({ remove: vi.fn(), online: true, owner: 'u1' }))
+vi.mock('@/screens/List/useItems', () => ({ useItems: () => [] }))
 vi.mock('@/data/auth', () => ({ signOut: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({ leaveGroup: vi.fn() }))
 vi.mock('@/data/removeMember', () => ({ removeMember: h.remove }))

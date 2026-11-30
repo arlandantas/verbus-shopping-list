@@ -18,7 +18,7 @@ vi.mock('react-router', async (orig) => ({
 vi.mock('@/data/items', () => ({ addItem, toggleItemStatus, setItemStatus }))
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({
-    family: { id: 'f1', name: 'Casa' },
+    family: { id: 'f1', name: 'Casa', pricesEnabled: true, historyEnabled: true },
     groups: groupsState.groups,
     setActiveGroup: vi.fn(),
   }),

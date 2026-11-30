@@ -19,6 +19,7 @@ import { useMemberNames } from '@/hooks/useMemberNames'
 import { Loading } from '@/components/Loading'
 import { strings } from '@/strings'
 import { fireAndForget } from '@/data/writeErrors'
+import { HistoryToggle } from './HistoryToggle'
 import { PricesToggle } from './PricesToggle'
 import { RecurringToggle } from './RecurringToggle'
 import { RenameGroup } from './RenameGroup'
@@ -139,9 +140,12 @@ export function FamilyScreen() {
           checked={family.family.recurringEnabled}
           onChange={(v) => fireAndForget(setRecurringEnabled(family.family.id, v))}
         />
+        <HistoryToggle familyId={family.family.id} checked={family.family.historyEnabled} />
         <PricesToggle
           asRow
-          checked={family.family.pricesEnabled}
+          checked={family.family.pricesEnabled && family.family.historyEnabled}
+          disabled={!family.family.historyEnabled}
+          note={family.family.historyEnabled ? undefined : t.historyToggle.pricesNeedHistory}
           onChange={(v) => fireAndForget(setPricesEnabled(family.family.id, v))}
         />
         <InviteCard

@@ -1,6 +1,7 @@
 import type { Strings } from '..'
 import { leave } from './leave'
 import { account } from './locale'
+import { historyToggle } from './historyToggle'
 import { prices } from './prices'
 
 export const family: Strings['family'] = {
@@ -18,6 +19,7 @@ export const family: Strings['family'] = {
   account,
   rename: { row: 'Renombrar grupo', title: 'Renombrar grupo', save: 'Guardar', cancel: 'Cancelar' },
   prices,
+  historyToggle,
   recurring: {
     label: 'Usar la Despensa',
     explain:

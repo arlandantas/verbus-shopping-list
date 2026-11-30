@@ -11,6 +11,7 @@ const h = vi.hoisted(() => ({
   members: ['u1', 'u2'],
   owner: 'u1',
 }))
+vi.mock('@/screens/List/useItems', () => ({ useItems: () => [] }))
 vi.mock('@/data/auth', () => ({ signOut: vi.fn() }))
 vi.mock('@/data/removeMember', () => ({ removeMember: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({ leaveGroup: h.leave }))

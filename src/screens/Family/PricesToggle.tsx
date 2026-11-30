@@ -6,19 +6,21 @@ interface Props {
   checked: boolean
   onChange: (value: boolean) => void
   disabled?: boolean
+  /** Replaces the explanation (e.g. why it is disabled). */
+  note?: string
   /** Render as a Grupo-screen card row instead of a plain switch. */
   asRow?: boolean
 }
 
 /** "Registrar preços e mercado" switch with its explanation (ADR-0034); shared by create form and Grupo screen. */
-export function PricesToggle({ checked, onChange, disabled, asRow }: Props) {
+export function PricesToggle({ checked, onChange, disabled, note, asRow }: Props) {
   const t = strings.family.prices
   if (asRow) {
     return (
       <GroupRow
         icon="storefront"
         title={t.label}
-        supporting={t.explain}
+        supporting={note ?? t.explain}
         asLabel
         trailing={
           <Switch
@@ -26,7 +28,7 @@ export function PricesToggle({ checked, onChange, disabled, asRow }: Props) {
             aria-label={t.label}
             checked={checked}
             disabled={disabled}
-            onChange={(e) => onChange(e.target.checked)}
+            onChange={(e) => !disabled && onChange(e.target.checked)}
           />
         }
       />
@@ -38,9 +40,9 @@ export function PricesToggle({ checked, onChange, disabled, asRow }: Props) {
         label={t.label}
         checked={checked}
         disabled={disabled}
-        onChange={(e) => onChange(e.target.checked)}
+        onChange={(e) => !disabled && onChange(e.target.checked)}
       />
-      <p className="m-0 text-sm text-on-surface-variant">{t.explain}</p>
+      <p className="m-0 text-sm text-on-surface-variant">{note ?? t.explain}</p>
     </div>
   )
 }

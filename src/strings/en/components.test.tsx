@@ -6,6 +6,7 @@ import { FamilyScreen } from '@/screens/Family/FamilyScreen'
 import { CartProgress } from '@/screens/List/CartProgress'
 import { setLocale } from '@/strings'
 
+vi.mock('@/screens/List/useItems', () => ({ useItems: () => [] }))
 vi.mock('@/data/removeMember', () => ({ removeMember: vi.fn() }))
 vi.mock('@/data/leaveGroup', () => ({
   leaveGroup: vi.fn(),

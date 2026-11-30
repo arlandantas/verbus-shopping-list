@@ -5,12 +5,14 @@ import { LIST_PATH } from '@/app/paths'
 import { InstallHint } from '@/components/InstallHint'
 import { strings } from '@/strings'
 
-function destinations(recurringEnabled: boolean): NavDestination[] {
+function destinations(recurringEnabled: boolean, historyEnabled: boolean): NavDestination[] {
   const pantryTab: NavDestination = { to: '/despensa', label: strings.pantry.link, icon: 'kitchen' }
   return [
     { to: LIST_PATH, label: strings.nav.list, icon: 'checklist', also: ['/finalizar', '/item'] },
     ...(recurringEnabled ? [pantryTab] : []),
-    { to: '/historico', label: strings.history.link, icon: 'history' },
+    ...(historyEnabled
+      ? [{ to: '/historico', label: strings.history.link, icon: 'history' } as NavDestination]
+      : []),
     { to: '/grupo', label: strings.family.title, icon: 'group', also: ['/categorias'] },
   ]
 }
@@ -27,7 +29,10 @@ export function AppShell() {
       <div className="app-shell__nav">
         <NavigationBar
           label={strings.nav.label}
-          destinations={destinations(family?.recurringEnabled !== false)}
+          destinations={destinations(
+            family?.recurringEnabled !== false,
+            family?.historyEnabled !== false,
+          )}
         />
       </div>
     </div>

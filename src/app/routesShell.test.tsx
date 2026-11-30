@@ -8,6 +8,7 @@ const fam = vi.hoisted(() => ({
   status: 'none' as string,
   auth: 'signedIn' as string,
   off: false,
+  historyOff: false,
   name: 'Ana Souza' as string | null,
 }))
 vi.mock('@/app/AuthProvider', () => ({
@@ -17,7 +18,11 @@ vi.mock('@/app/FamilyProvider', () => ({
   FamilyProvider: ({ children }: { children: React.ReactNode }) => children,
   useFamily: () => ({
     status: fam.status,
-    family: fam.off ? { id: 'f', recurringEnabled: false } : null,
+    family: fam.off
+      ? { id: 'f', recurringEnabled: false }
+      : fam.historyOff
+        ? { id: 'f', recurringEnabled: true, historyEnabled: false }
+        : null,
   }),
 }))
 vi.mock('@/data/auth', () => ({}))
@@ -111,6 +116,18 @@ describe('AppRoutes shell', () => {
       fam.off = path === '/despensa'
       at(path)
       fam.off = false
+      expect(where()).toBe('/lista')
+    },
+  )
+
+  it.each(['/historico', '/historico/2026-11', '/finalizar'])(
+    'S-171 AC4: %s redirects to /lista when the history is off',
+    (path) => {
+      fam.status = 'ready'
+      fam.auth = 'signedIn'
+      fam.historyOff = true
+      at(path)
+      fam.historyOff = false
       expect(where()).toBe('/lista')
     },
   )
