@@ -10,16 +10,16 @@
 Deploy manual: `pnpm deploy` (hosting) e `pnpm exec firebase deploy --project prod --only firestore:rules`. Sem workflows no GitHub: `pnpm ci:local` é o CI (ADR-0031). Shell e emuladores: `docs/rules/shell.md`.
 
 ## Próximo passo
-**Não publicado** (commits locais desde o último deploy): S-167..S-172 histórico desligável por grupo (ADR-0040; `firestore.rules` mudou: `historyEnabled`, S-169 com revisão adversarial aprovada), S-168 agrupar/ordenar/vibrar, S-174 lista vazia ilustrada, S-175 mostrar/ocultar marcados por categoria. Publicar exige hosting **e** regras, só sob comando do autor.
-**Aguardando o autor:** (1) deploy; (2) cinco decisões da S-173 (padrões do grupo novo, visual do formulário, textos, dobra a 375×667, boas-vindas) em `docs/backlog/stories/S-173*.md`, ainda não commitadas; (3) S-143 (bloqueada).
-Depois: S-173a (textos) e S-173b (formulário e `createFamily`). Standby: S-129, S-113, S-114, E-MCP, S-134.
+**Não publicado** (commits locais desde o último deploy): S-167..S-172 histórico desligável por grupo (ADR-0040; `firestore.rules` mudou: `historyEnabled`), S-168, S-174, S-175, **S-173a/b** (Criar grupo com "Funções do grupo"; `createFamily` grava só chaves desligadas, ADR-0034 emendada) e **S-176** (textos da landing). Publicar exige hosting **e** regras, só sob comando do autor.
+**Aguardando o autor:** (1) deploy; (2) olhar a landing e o formulário Criar grupo no `pnpm dev:local`; (3) S-143 (bloqueada).
+Standby: S-129, S-113, S-114, E-MCP, S-134.
 Regras do autor: publicar só sob comando dele; validar no browser local antes do teste dele; E2E só no fim de cada onda.
 
 ## Decisões do autor
 - Ícone atual (carrinho branco sobre verde, `scripts/gen-icons.mjs`) é suficiente para a v1. Login Google em produção funciona.
 - Textos pt-BR e en validados; es sem revisão registrada.
 - Preferências de exibição da Lista por aparelho; histórico desligável por grupo (aba Histórico oculta, preços desabilitados).
-- Criar grupo vai perguntar sobre o histórico (S-173).
+- Criar grupo mostra as três funções (Despensa, histórico, preços), tudo ligado por padrão (S-173).
 
 ## Pendências do autor (fora do código)
 - Teste em iPhone real (aviso de instalação, S-080): todo.

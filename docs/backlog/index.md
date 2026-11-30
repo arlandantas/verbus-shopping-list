@@ -187,6 +187,9 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-172 | UX | Lista com histórico desligado: marcar conclui, snackbar Desfazer, sem barra de resumo nem aviso do 1º check; E2E | done | S-171 |
 | S-167 | UX | Guarda-chuva: histórico de compras desligável por grupo (ADR-0040); feita por S-169..S-172, marcar `done` com a S-172 | done | S-172 |
 | S-168 | UX | Preferências da lista: agrupar por categoria, ordenar, vibração ao marcar | done | S-160 |
-| S-173 | UX | Criar grupo: onboarding dos toggles preços, Despensa e histórico (formulário e tela do Grupo com mesmas explicações); começa pelo architect com o autor | todo | S-170 |
+| S-173a | UX | Textos de uma frase para Despensa, histórico e preços (pt-BR/en/es) e chaves "Funções do grupo" | done | S-170 |
+| S-173b | UX | Criar grupo: três switches em "Funções do grupo" (histórico desligado desabilita preços), Grupo com o mesmo bloco, `createFamily` grava só chaves desligadas | done | S-173a |
+| S-173 | UX | Guarda-chuva: onboarding dos toggles ao criar grupo (desenho e decisões do autor); feita por S-173a..b, marcar `done` com a S-173b | done | S-173b |
 | S-174 | UX | Lista vazia: estado ilustrado centralizado (SVG translúcido, "Lista vazia", link "Adicionar item", variante "Tudo no carrinho"); componente `EmptyState` reutilizável | done | S-163 |
 | S-175 | UX | Categoria: botão "Ocultar itens no carrinho" acima dos marcados depois de mostrar (revelação reversível; reset pela preferência) | done | S-168 |
+| S-176 | UX | Landing: atualizar o conteúdo (funções opcionais por grupo, preferências da lista, passos com Criar grupo), só textos pt-BR/en/es | done | S-173b |

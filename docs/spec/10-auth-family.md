@@ -12,7 +12,7 @@
 1. Visitante sem login em `/` vê a landing: proposta de valor, benefícios, passos e aviso de uso offline.
 2. CTA principal "Criar minha conta grátis" leva a `/entrar`. CTA secundário "Recebi um convite" aceita link ou código e leva a `/convite/:code`; inválido mostra erro inline.
 3. Só tokens de cor M3: a troca da paleta vale sem mexer na landing.
-4. Funcionalidades listadas (S-119): lista compartilhada, modo mercado, Despensa, colar lista, vários grupos e categorias, histórico e preços. Rodapé: "Desenvolvido por Arlan Dantas" com link para https://arlandantas.github.io.
+4. Funcionalidades listadas (S-119, S-176): lista compartilhada, modo mercado com preferências da lista (agrupar, ordenar, ocultar no carrinho), Despensa, colar lista ou começar pela sugestão, funções escolhidas por grupo (vários grupos; Despensa, histórico e preços ligam e desligam sem apagar nada), histórico e preços opcionais. Passos: criar conta, criar grupo escolhendo as funções, convidar. Rodapé: "Desenvolvido por Arlan Dantas" com link para https://arlandantas.github.io.
 
 ## Vários grupos (E-LISTS, ADR-0024)
 1. O usuário pode criar outros grupos ou entrar em outros por convite a qualquer momento (seletor da Lista ou aba Grupo).

@@ -44,7 +44,7 @@ export const landing = {
     {
       icon: 'checklist',
       title: 'Cole sua lista',
-      text: 'Copie do WhatsApp ou das Notas e adicione vários itens de uma vez, Grupo novo ganha uma sugestão de itens para começar.',
+      text: 'Copie do WhatsApp ou das Notas e adicione vários itens de uma vez. Grupo novo ganha uma sugestão de itens para começar.',
     },
     {
       icon: 'settings',
