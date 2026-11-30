@@ -39,4 +39,4 @@
 
 ## Notas
 - Só o nome é obrigatório; quantidade padrão 1.
-- A lista agrupa itens por categoria (ver `60-categories-price.md`).
+- A lista agrupa itens por categoria (ver `60-categories-price.md`), a menos que o aparelho desligue "Agrupar por categoria" (lista plana, sem cabeçalhos). Ordem dentro de cada grupo: A–Z (padrão), ordem de adição ou por etiqueta (Urgente, Essencial, Desejo, sem etiqueta); marcados sempre ao fim. Preferências por aparelho (S-168).

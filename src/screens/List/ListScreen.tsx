@@ -94,6 +94,7 @@ export function ListScreen() {
     if (item.status === 'pending') {
       setUndo({ itemId: item.id, key: Date.now() + Math.random() })
       hint.onChecked()
+      if (prefs.vibrate) navigator.vibrate(15)
     } else setUndo(null)
   }
   const list = items ?? []
@@ -138,7 +139,9 @@ export function ListScreen() {
       )}
       {items && categories && (
         <CategorySections
-          key={String(hideBought)}
+          key={`${hideBought}${prefs.groupByCategory}`}
+          grouped={prefs.groupByCategory}
+          sort={prefs.sort}
           items={items}
           categories={categories}
           collapsed={collapsed}

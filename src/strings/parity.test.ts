@@ -22,12 +22,15 @@ const SAME_AS_PT = new Set([
   'suggest.modelOption',
   'family.invite.link',
   'checkout.total',
+  'listPrefs.sortAlpha',
   'history.total',
 ])
 
 /** es-only: Spanish cognates that legitimately equal pt-BR (S-152). */
 const SAME_AS_PT_ES = new Set([
   'listPrefs.showTags',
+  'listPrefs.sort',
+  'listPrefs.sortTag',
   'tags.title',
   'family.account.language',
   'family.account.auto',

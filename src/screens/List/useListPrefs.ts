@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocalPref } from '@/hooks/useLocalPref'
+import { isSortMode } from '@/domain/listOrder'
 
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean'
 
@@ -11,6 +12,9 @@ function legacyShowChecked(): boolean {
     return true
   }
 }
+
+export const vibrateSupported = () =>
+  typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function'
 
 export const wakeLockSupported = () => typeof navigator !== 'undefined' && 'wakeLock' in navigator
 
@@ -25,7 +29,20 @@ export function useListPrefs() {
   const [keepAwake, setKeepAwake] = useLocalPref('verbus.ui.keepAwake', false, isBool)
   const [showTags, setShowTags] = useLocalPref('verbus.ui.showTags', true, isBool)
   const [showQuantities, setShowQuantities] = useLocalPref('verbus.ui.showQuantities', true, isBool)
+  const [groupByCategory, setGroupByCategory] = useLocalPref(
+    'verbus.ui.groupByCategory',
+    true,
+    isBool,
+  )
+  const [sort, setSort] = useLocalPref('verbus.ui.sort', 'alpha', isSortMode)
+  const [vibrate, setVibrate] = useLocalPref('verbus.ui.vibrate', false, isBool)
   return {
+    groupByCategory,
+    setGroupByCategory,
+    sort,
+    setSort,
+    vibrate: vibrate && vibrateSupported(),
+    setVibrate,
     showChecked,
     setShowChecked,
     showProgress,

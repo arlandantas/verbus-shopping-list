@@ -95,3 +95,7 @@
   outline: 3px solid var(--md-sys-color-primary);
   outline-offset: -3px;
 }
+.m3-section--flat .m3-section__list > li:first-child {
+  border-top-left-radius: var(--md-sys-shape-corner-lg);
+  border-top-right-radius: var(--md-sys-shape-corner-lg);
+}

@@ -183,6 +183,6 @@ describe('S-059 AC3/AC4: hide switch and persisted prefs', () => {
     renderIt()
     openPrefs()
     expect(sw(strings.listPrefs.keepAwake)).toBeDisabled()
-    expect(screen.getByText(strings.listPrefs.keepAwakeUnavailable)).toBeInTheDocument()
+    expect(screen.getAllByText(strings.listPrefs.keepAwakeUnavailable).length).toBeGreaterThan(0)
   })
 })

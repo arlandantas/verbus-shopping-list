@@ -1,7 +1,8 @@
 import { BottomSheet } from '@/components/m3/BottomSheet'
 import { Switch } from '@/components/m3/Switch'
+import { SegmentedButton } from '@/components/m3/SegmentedButton'
 import { strings } from '@/strings'
-import { wakeLockSupported, type useListPrefs } from './useListPrefs'
+import { vibrateSupported, wakeLockSupported, type useListPrefs } from './useListPrefs'
 
 /** Bottom sheet with the per-device list preferences (S-160). */
 export function ListPrefsSheet({
@@ -13,6 +14,7 @@ export function ListPrefsSheet({
 }) {
   const t = strings.listPrefs
   const awakeOk = wakeLockSupported()
+  const vibrateOk = vibrateSupported()
   return (
     <BottomSheet open title={t.title} onClose={onClose}>
       <div className="flex flex-col gap-2 px-4 pb-4">
@@ -26,6 +28,21 @@ export function ListPrefsSheet({
           checked={prefs.showProgress}
           onChange={(e) => prefs.setShowProgress(e.target.checked)}
         />
+        <Switch
+          label={t.groupByCategory}
+          checked={prefs.groupByCategory}
+          onChange={(e) => prefs.setGroupByCategory(e.target.checked)}
+        />
+        <SegmentedButton
+          label={t.sort}
+          options={[
+            { value: 'added', label: t.sortAdded },
+            { value: 'alpha', label: t.sortAlpha },
+            { value: 'tag', label: t.sortTag },
+          ]}
+          value={prefs.sort}
+          onChange={prefs.setSort}
+        />
         <div>
           <Switch
             label={t.keepAwake}
@@ -35,6 +52,17 @@ export function ListPrefsSheet({
           />
           {!awakeOk && (
             <p className="m-0 text-sm text-on-surface-variant">{t.keepAwakeUnavailable}</p>
+          )}
+        </div>
+        <div>
+          <Switch
+            label={t.vibrate}
+            checked={prefs.vibrate}
+            disabled={!vibrateOk}
+            onChange={(e) => prefs.setVibrate(e.target.checked)}
+          />
+          {!vibrateOk && (
+            <p className="m-0 text-sm text-on-surface-variant">{t.vibrateUnavailable}</p>
           )}
         </div>
         <Switch

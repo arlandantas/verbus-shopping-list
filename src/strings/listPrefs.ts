@@ -8,5 +8,13 @@ export const listPrefs = {
   keepAwakeUnavailable: 'indisponível neste aparelho',
   showTags: 'Mostrar etiquetas',
   showQuantities: 'Mostrar quantidades',
+  groupByCategory: 'Agrupar por categoria',
+  sort: 'Ordenar',
+  sortAdded: 'Ordem de adição',
+  sortAlpha: 'A–Z',
+  sortTag: 'Por etiqueta',
+  vibrate: 'Vibrar ao marcar',
+  vibrateUnavailable: 'indisponível neste aparelho',
+  flatList: 'Lista de itens',
   deviceOnly: 'Vale só neste aparelho.',
 }

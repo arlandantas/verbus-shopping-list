@@ -4,7 +4,7 @@
 
 ## Fluxo
 1. No mercado, o usuário abre a aba Lista: itens grandes, agrupados por categoria, rolável; nenhuma digitação é necessária para marcar.
-2. Ao pegar um item, toca na linha (ou no checkbox à esquerda) e ele vai para o carrinho (riscado e movido para o fim da categoria).
+2. Ao pegar um item, toca na linha (ou no checkbox à esquerda) e ele vai para o carrinho (riscado e movido para o fim da categoria, ou da lista se o agrupamento estiver desligado).
 3. Os outros membros veem a mudança em tempo real. Cada item mostra quem marcou.
 4. Sem sinal: a marcação é salva localmente, o app mostra indicador discreto de offline e sincroniza ao reconectar.
 5. Ao marcar, aparece o snackbar "Item adicionado ao carrinho" com a ação "Desfazer" (volta o item para pendente), por ~4 s (padrão M3). Marcar outro item substitui o snackbar. Desmarcar não mostra snackbar.
@@ -25,3 +25,4 @@
 - Atualização otimista, resposta imediata ao toque.
 - "Quem marcou" usa `families/{F}/members/{uid}` (ADR-0011).
 - Ocultar e recolher são preferências locais do aparelho, não sincronizam.
+- Vibração ao marcar (`navigator.vibrate`, padrão desligado, desabilitada sem suporte) também é local (S-168).

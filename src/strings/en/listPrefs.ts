@@ -9,5 +9,13 @@ export const listPrefs: Strings['listPrefs'] = {
   keepAwakeUnavailable: 'unavailable on this device',
   showTags: 'Show tags',
   showQuantities: 'Show quantities',
+  groupByCategory: 'Group by category',
+  sort: 'Sort',
+  sortAdded: 'Order added',
+  sortAlpha: 'A–Z',
+  sortTag: 'By tag',
+  vibrate: 'Vibrate on check',
+  vibrateUnavailable: 'unavailable on this device',
+  flatList: 'Item list',
   deviceOnly: 'Applies to this device only.',
 }
