@@ -173,7 +173,7 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-156 | UX | Portas dos emuladores centralizadas (testes e scripts) | done | S-155 |
 | S-157 | UX | `Overlay.onClosed` no lugar dos timers de 500 ms; sessão órfã do emulador não trava em "Carregando…" | done | S-155 |
 | S-158 | UX | TagPicker por setas, legend sem estilo inline, remover `strings.market.counter` duplicada | done | S-155 |
-| S-159 | UX | Testes: `leaveGroup` concorrente e retry real, E2E lê `users.locale` no emulador, guarda de paleta completa | todo | S-156 |
+| S-159 | UX | Testes: `leaveGroup` concorrente e retry real, E2E lê `users.locale` no emulador, guarda de paleta completa | done | S-156 |
 | S-160 | UX | Lista: engrenagem no topo direito com bottom sheet de preferências por aparelho (ocultar marcados, barra de progresso, agrupar, ordenar, tela ligada…) | todo | S-096 |
 | S-161 | UX | Barra de progresso com trilho visível (fundo na parte vazia) | todo | S-096 |
 | S-162 | UX | Linhas de item das categorias com fundo de card e regra de raios | todo | — |

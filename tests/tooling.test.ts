@@ -94,3 +94,51 @@ describe('S-070 AC2: no fixed Tailwind palette colors in src', () => {
     expect(hits).toEqual([])
   })
 })
+
+describe('S-159 AC4: every color token family used in src/**/*.css is known', () => {
+  const known = new Set([
+    'error', 'error-container', 'inverse-on-surface', 'inverse-primary', 'inverse-surface',
+    'on-error', 'on-error-container', 'on-primary', 'on-primary-container',
+    'on-secondary-container', 'on-surface', 'on-surface-variant', 'on-tertiary-container',
+    'outline', 'outline-variant', 'primary', 'primary-container', 'scrim',
+    'secondary-container', 'surface', 'surface-container', 'surface-container-high',
+    'surface-container-highest', 'surface-container-low', 'tertiary', 'tertiary-container',
+  ]) // prettier-ignore
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+    )
+  const css = walk(join(root, 'src')).filter((f) => f.endsWith('.css'))
+  const used = new Set(
+    css
+      .filter((f) => !f.endsWith('tokens.css'))
+      .flatMap((f) =>
+        [...readFileSync(f, 'utf8').matchAll(/var\(--md-sys-color-([a-z0-9-]+)/g)].map(
+          (m) => m[1]!,
+        ),
+      ),
+  )
+  it('S-159 AC4: no color token outside the list (add new families here on purpose)', () => {
+    expect([...used].filter((u) => !known.has(u)).sort()).toEqual([])
+  })
+  it('S-159 AC4: every used family is defined in tokens.css (scrim has a CSS fallback)', () => {
+    const tokens = readFileSync(join(root, 'src/styles/tokens.css'), 'utf8')
+    for (const u of [...used].filter((x) => x !== 'scrim'))
+      expect(tokens).toContain(`--md-sys-color-${u}:`)
+  })
+  it('S-159 AC4: no raw color literals outside tokens.css (except the scrim fallback)', () => {
+    const hits = css
+      .filter((f) => !f.endsWith('tokens.css'))
+      .flatMap((f) =>
+        readFileSync(f, 'utf8')
+          .split('\n')
+          .filter(
+            (l) =>
+              /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/.test(l) &&
+              !l.includes('--md-sys-color-scrim'),
+          )
+          .map((l) => `${f.slice(root.length + 1)}: ${l.trim()}`),
+      )
+    expect(hits).toEqual([])
+  })
+})

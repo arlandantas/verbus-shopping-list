@@ -159,3 +159,65 @@ describe('S-137 AC6: reconcileGroupLedger', () => {
     expect((await profileOf(user.uid))?.groupIds).toEqual([a.familyId, b.familyId])
   })
 })
+
+/** A second SDK instance (named app: own auth state and db) so two users can act at once. */
+async function secondClient(name: string) {
+  vi.resetModules()
+  vi.doMock('@/data/firebase', async () => {
+    const { initializeApp } = await import('firebase/app')
+    const a = await import('firebase/auth')
+    const f = await import('firebase/firestore')
+    const { AUTH_URL, FIRESTORE_PORT, HOST } = await import('../support/ports.ts')
+    const app = initializeApp({ apiKey: 'k', projectId: 'demo-verbus', appId: 'demo' }, 'second')
+    const auth = a.getAuth(app)
+    const db = f.getFirestore(app)
+    a.connectAuthEmulator(auth, AUTH_URL, { disableWarnings: true })
+    f.connectFirestoreEmulator(db, HOST, FIRESTORE_PORT)
+    return { app, auth, db }
+  })
+  const fb = await import('@/data/firebase')
+  const lg = await import('@/data/leaveGroup')
+  const { signInWithEmailAndPassword } = await import('firebase/auth')
+  await signInWithEmailAndPassword(fb.auth, `${name}@example.test`, 'test-password-123')
+  vi.doUnmock('@/data/firebase')
+  return { leaveGroup: lg.leaveGroup, uid: fb.auth.currentUser?.uid }
+}
+
+describe('S-159 AC1: two members leave concurrently', () => {
+  it.each([1, 2, 3])('round %i: both out, group archived, no unhandled error', async () => {
+    const { familyId, uids } = await setup('ana', ['bia'])
+    const b = await secondClient('bia') // own SDK instance, signed in as bia
+    expect(b.uid).toBe(uids[1])
+    await logout()
+    await loginAs('ana')
+    const results = await Promise.allSettled([leaveGroup(familyId), b.leaveGroup(familyId)])
+    expect(results.map((r) => r.status)).toEqual(['fulfilled', 'fulfilled'])
+    const base = `${FIRESTORE_URL}/v1/projects/demo-verbus/databases/(default)/documents`
+    const headers = { Authorization: 'Bearer owner' }
+    const fam = await fetch(`${base}/families/${familyId}`, { headers }).then((r) => r.json())
+    expect(fam.fields.members.arrayValue.values ?? []).toEqual([])
+    expect(fam.fields.archived.booleanValue).toBe(true)
+    for (const uid of uids) {
+      const p = await fetch(`${base}/users/${uid}`, { headers }).then((r) => r.json())
+      expect(p.fields.groupIds.arrayValue.values ?? []).toEqual([])
+    }
+  })
+})
+
+describe('S-159 AC2: retry after a real partial failure', () => {
+  it('family half already done (member removed), profile still lists it: retry fixes once', async () => {
+    const { familyId, uids } = await setup('ana', ['bia', 'caio'])
+    // caio (signed in) drops from the family doc only, as a failed second half of a leave would
+    await updateDoc(doc(db, 'families', familyId), { members: arrayRemove(uids[2]!) })
+    expect((await profileOf(uids[2]!))?.groupIds).toEqual([familyId])
+    await leaveGroup(familyId)
+    await leaveGroup(familyId) // idempotent: a second retry changes nothing
+    expect((await profileOf(uids[2]!))?.groupIds).toEqual([])
+    await logout()
+    await loginAs('ana')
+    const f = await familyOf(familyId)
+    expect(f?.members).toEqual([uids[0], uids[1]])
+    expect(f?.ownerId).toBe(uids[0])
+    expect(f?.archived).toBeFalsy()
+  })
+})

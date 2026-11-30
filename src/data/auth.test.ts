@@ -1,8 +1,13 @@
-import { authErrorMessage, isSessionDead } from '@/data/auth'
+import { onAuthStateChanged, signOut as fbSignOut } from 'firebase/auth'
+import { authErrorMessage, isSessionDead, watchAuth } from '@/data/auth'
 import { devStrings, strings } from '@/strings'
 
 vi.mock('@/data/firebase', () => ({ auth: {}, db: {} }))
-vi.mock('firebase/auth', () => ({}))
+vi.mock('firebase/auth', () => ({
+  onAuthStateChanged: vi.fn(),
+  signOut: vi.fn(() => Promise.resolve()),
+}))
+vi.mock('@/data/users', () => ({ ensureUserProfile: vi.fn(() => Promise.resolve()) }))
 
 describe('authErrorMessage', () => {
   it('S-010 AC4: maps auth codes to pt-BR and hides unknown/English text', () => {
@@ -40,6 +45,7 @@ describe('isSessionDead', () => {
   it.each([
     'auth/invalid-refresh-token',
     'auth/user-token-expired',
+    'auth/invalid-user-token',
     'auth/user-not-found',
     'auth/user-disabled',
     'auth/id-token-revoked',
@@ -57,5 +63,26 @@ describe('isSessionDead', () => {
 
   it('a working token keeps the session', async () => {
     expect(await isSessionDead({ getIdToken: () => Promise.resolve('t') })).toBe(false)
+  })
+})
+
+describe('watchAuth with a dead session', () => {
+  it('S-159 AC5: signs out and reports null', async () => {
+    let listener: (u: unknown) => void = () => undefined
+    vi.mocked(onAuthStateChanged).mockImplementation(((_a: unknown, l: (u: unknown) => void) => {
+      listener = l
+      return () => undefined
+    }) as never)
+    const cb = vi.fn()
+    watchAuth(cb)
+    listener({
+      uid: 'u1',
+      displayName: 'A',
+      email: 'a@x.test',
+      getIdToken: () => Promise.reject({ code: 'auth/invalid-user-token' }),
+    })
+    await vi.waitFor(() => expect(cb).toHaveBeenCalledWith(null))
+    expect(fbSignOut).toHaveBeenCalledTimes(1)
+    expect(cb).toHaveBeenCalledTimes(1)
   })
 })
