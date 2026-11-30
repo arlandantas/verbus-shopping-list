@@ -174,11 +174,12 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-157 | UX | `Overlay.onClosed` no lugar dos timers de 500 ms; sessão órfã do emulador não trava em "Carregando…" | done | S-155 |
 | S-158 | UX | TagPicker por setas, legend sem estilo inline, remover `strings.market.counter` duplicada | done | S-155 |
 | S-159 | UX | Testes: `leaveGroup` concorrente e retry real, E2E lê `users.locale` no emulador, guarda de paleta completa | done | S-156 |
-| S-160 | UX | Lista: engrenagem no topo direito com bottom sheet de preferências por aparelho (ocultar marcados, barra de progresso, agrupar, ordenar, tela ligada…) | todo | S-096 |
+| S-160 | UX | Lista: engrenagem com bottom sheet de preferências por aparelho (marcados, barra de progresso, tela ligada, etiquetas, quantidades) | todo | S-163 |
 | S-161 | UX | Barra de progresso com trilho visível (fundo na parte vazia) | done | S-096 |
 | S-162 | UX | Linhas de item das categorias com fundo de card e regra de raios | done | — |
-| S-163 | UX | Barra de resumo no topo com botão "Finalizar" (desabilitado sem marcados), fundida com a barra de progresso; decisão B do autor | todo | S-161 |
+| S-163 | UX | Barra de resumo no topo com botão "Finalizar" (desabilitado sem marcados), fundida com a barra de progresso; decisão B do autor | done | S-161 |
 | S-164 | UX | Aviso (dialog) no primeiro check explicando Finalizar, uma vez por aparelho | todo | S-163 |
 | S-165 | UX | Checkbox: ícone de check torto | done | — |
 | S-166 | UX | Switch: folga do polegar igual nos quatro lados | done | — |
 | S-167 | UX | Histórico de compras desligável por grupo (conclui ao marcar, aba oculta, preços desabilitado); exige ADR e regras adversariais | todo | S-164 |
+| S-168 | UX | Preferências da lista: agrupar por categoria, ordenar, vibração ao marcar | todo | S-160 |
