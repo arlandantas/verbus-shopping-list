@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '@/components/m3/Icon'
 import { CollapsibleSection } from '@/components/m3/CollapsibleSection'
 import { cartCount, groupByCategory, type CategoryLike } from '@/domain/categories'
@@ -36,8 +36,29 @@ export function CategorySections<
   grouped?: boolean
   sort?: SortMode
 }) {
-  // Categories whose hidden rows were revealed by tapping their last row; not persisted.
-  const [revealed, setRevealed] = useState<readonly string[]>([])
+  // Categories whose checked items were revealed by the toggle row; not persisted (S-175).
+  const [state, setState] = useState<{ pref: boolean; ids: readonly string[] }>({
+    pref: hideBought,
+    ids: [],
+  })
+  // The preference changing in the gear resets every per-category reveal.
+  if (state.pref !== hideBought) setState({ pref: hideBought, ids: [] })
+  const revealed = state.pref === hideBought ? state.ids : []
+  const focusId = useRef<string | null>(null)
+  // The toggle moves in the DOM (end <-> between pending and checked); keep focus on it.
+  useLayoutEffect(() => {
+    if (focusId.current === null) return
+    const id = focusId.current
+    focusId.current = null
+    document.querySelector<HTMLElement>(`[data-hidden-toggle="${CSS.escape(id)}"]`)?.focus()
+  })
+  const toggle = (id: string) => {
+    focusId.current = id
+    setState({
+      pref: hideBought,
+      ids: revealed.includes(id) ? revealed.filter((x) => x !== id) : [...revealed, id],
+    })
+  }
   // Bought ones stay at the end of their section (S-028), whatever the sort (S-168).
   const sorted = sortItems(items, sort)
   const sections = grouped
@@ -51,19 +72,35 @@ export function CategorySections<
         const id = section.id ?? 'none'
         const { done, total } = cartCount(section.items)
         const open = !collapsed.includes(id)
-        const hiding = hideBought && !revealed.includes(id)
-        const visible = hiding ? section.items.filter((i) => i.status !== 'bought') : section.items
-        const hiddenRow = hiding && done > 0 && (
-          <li>
+        const isRevealed = hideBought && revealed.includes(id)
+        const hiding = hideBought && !isRevealed
+        const pending = section.items.filter((i) => i.status !== 'bought')
+        const bought = section.items.filter((i) => i.status === 'bought')
+        const toggleRow = hideBought && done > 0 && (
+          <li key="hidden-toggle">
             <button
               type="button"
               className="m3-section__hidden-row"
-              onClick={() => setRevealed([...revealed, id])}
+              data-hidden-toggle={id}
+              aria-expanded={isRevealed}
+              onClick={() => toggle(id)}
             >
-              <Icon name="shopping_cart" />
-              <span>{strings.market.hiddenRow(done)}</span>
+              <Icon name={isRevealed ? 'visibility_off' : 'shopping_cart'} />
+              <span>{isRevealed ? strings.market.hideRow : strings.market.hiddenRow(done)}</span>
             </button>
           </li>
+        )
+        const rows = isRevealed ? (
+          <>
+            {pending.map(renderItem)}
+            {toggleRow}
+            {bought.map(renderItem)}
+          </>
+        ) : (
+          <>
+            {(hiding ? pending : section.items).map(renderItem)}
+            {toggleRow}
+          </>
         )
         if (!grouped)
           return (
@@ -72,10 +109,7 @@ export function CategorySections<
               aria-label={strings.listPrefs.flatList}
               className="m3-section m3-section--flat"
             >
-              <ul className="m3-section__list">
-                {visible.map(renderItem)}
-                {hiddenRow}
-              </ul>
+              <ul className="m3-section__list">{rows}</ul>
             </section>
           )
         return (
@@ -87,8 +121,7 @@ export function CategorySections<
             open={open}
             onToggle={() => onToggleCollapsed(id)}
           >
-            {visible.map(renderItem)}
-            {hiddenRow}
+            {rows}
           </CollapsibleSection>
         )
       })}

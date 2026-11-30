@@ -124,3 +124,69 @@ describe('S-059 AC3: hide bought', () => {
     expect(screen.getAllByText(strings.market.hiddenRow(1))).toHaveLength(1)
   })
 })
+
+describe('S-175: reversible reveal', () => {
+  const three = [
+    { id: 'a', name: 'arroz', categoryId: 'mer', status: 'bought' },
+    { id: 'b', name: 'feijão', categoryId: 'mer', status: 'pending' },
+    { id: 'c', name: 'leite', categoryId: 'lat', status: 'bought' },
+    { id: 'd', name: 'iogurte', categoryId: 'lat', status: 'pending' },
+  ]
+  const ui = (hideBought: boolean) => (
+    <CategorySections
+      items={three}
+      categories={categories}
+      renderItem={(i) => <li key={i.id}>{i.name}</li>}
+      {...noop}
+      hideBought={hideBought}
+    />
+  )
+  const order = (name: string) =>
+    Array.from(screen.getByRole('region', { name }).querySelectorAll('li')).map((l) =>
+      l.textContent?.trim(),
+    )
+
+  it('AC1-3: hide -> show -> hide, toggle sits between pending and checked, focus stays', () => {
+    render(ui(true))
+    expect(order('Mercearia')).toEqual(['feijão', strings.market.hiddenRow(1)])
+    fireEvent.click(screen.getAllByText(strings.market.hiddenRow(1))[0]!)
+    expect(order('Mercearia')).toEqual(['feijão', strings.market.hideRow, 'arroz'])
+    const btn = screen.getByRole('button', { name: strings.market.hideRow })
+    expect(btn).toHaveAttribute('aria-expanded', 'true')
+    expect(btn).toHaveFocus()
+    // other category unaffected
+    expect(order('Laticínios')).toEqual(['iogurte', strings.market.hiddenRow(1)])
+    fireEvent.click(btn)
+    expect(order('Mercearia')).toEqual(['feijão', strings.market.hiddenRow(1)])
+    const back = screen.getAllByRole('button', { name: strings.market.hiddenRow(1) })[0]!
+    expect(back).toHaveAttribute('aria-expanded', 'false')
+    expect(back).toHaveFocus()
+  })
+
+  it('AC4: no checked items -> no row, even revealed', () => {
+    const { rerender } = render(ui(true))
+    fireEvent.click(screen.getAllByText(strings.market.hiddenRow(1))[0]!)
+    const none = three.map((i) => ({ ...i, status: 'pending' }))
+    rerender(
+      <CategorySections
+        items={none}
+        categories={categories}
+        renderItem={(i) => <li key={i.id}>{i.name}</li>}
+        {...noop}
+        hideBought
+      />,
+    )
+    expect(screen.queryByRole('button', { name: strings.market.hideRow })).toBeNull()
+  })
+
+  it('AC5/6: preference change resets reveal; shown preference has no row', () => {
+    const { rerender } = render(ui(true))
+    fireEvent.click(screen.getAllByText(strings.market.hiddenRow(1))[0]!)
+    rerender(ui(false))
+    expect(screen.queryByText(strings.market.hideRow)).toBeNull()
+    expect(screen.queryByText(strings.market.hiddenRow(1))).toBeNull()
+    rerender(ui(true))
+    expect(screen.queryByText('arroz')).toBeNull()
+    expect(screen.getAllByText(strings.market.hiddenRow(1))).toHaveLength(2)
+  })
+})
