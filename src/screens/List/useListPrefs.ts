@@ -47,11 +47,16 @@ export function useWakeLock(on: boolean) {
     let dead = false
     const acquire = () => {
       if (dead || document.visibilityState !== 'visible') return
+      if (lock && !lock.released) return
       navigator.wakeLock
         .request('screen')
         .then((l) => {
           if (dead) void l.release()
-          else lock = l
+          else {
+            const prev = lock
+            lock = l
+            void prev?.release().catch(() => undefined)
+          }
         })
         .catch(() => undefined)
     }
