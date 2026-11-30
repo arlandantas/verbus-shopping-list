@@ -22,6 +22,8 @@ export interface Family {
   recurringEnabled: boolean
   /** ADR-0034: absent in the document counts as on. */
   pricesEnabled: boolean
+  /** ADR-0040: absent in the document counts as on. */
+  historyEnabled: boolean
   createdAt: Date
 }
 
@@ -51,6 +53,7 @@ export const familyConverter: FirestoreDataConverter<Family> = {
     inviteCode: f.inviteCode,
     recurringEnabled: f.recurringEnabled,
     pricesEnabled: f.pricesEnabled,
+    historyEnabled: f.historyEnabled,
     createdAt: f.createdAt,
   }),
   fromFirestore(snap, options) {
@@ -63,6 +66,7 @@ export const familyConverter: FirestoreDataConverter<Family> = {
       inviteCode: d.inviteCode,
       recurringEnabled: d.recurringEnabled !== false,
       pricesEnabled: d.pricesEnabled !== false,
+      historyEnabled: d.historyEnabled !== false,
       createdAt: d.createdAt.toDate(),
     }
   },

@@ -99,3 +99,11 @@ describe('S-094 groupForPantry', () => {
     expect(groupForPantry([e('arroz', null), e('ovo', 'ghost')], cats, same)).toBeNull()
   })
 })
+
+describe('S-170 AC7: pantry after concluding an item', () => {
+  it('recurring concluded: atHome; non-recurring stays out of the recurring rows', () => {
+    const catalog = [entry('Arroz', 'arroz', true), entry('Sal', 'sal')]
+    const rows = pantryState(catalog, [])
+    expect(rows.map((r) => [r.entry.nameKey, r.state])).toEqual([['arroz', 'atHome']])
+  })
+})

@@ -71,6 +71,7 @@ const group = (id: string, age = 0): Family => ({
   inviteCode: 'ABCD2345',
   recurringEnabled: true,
   pricesEnabled: true,
+  historyEnabled: true,
   createdAt: new Date(2026, 0, 1 + age),
 })
 

@@ -1,4 +1,4 @@
-import { itemConverter, userConverter } from './converters'
+import { familyConverter, itemConverter, userConverter } from './converters'
 
 const snap = (data: Record<string, unknown>) =>
   ({ id: 'i1', data: () => data, metadata: { hasPendingWrites: false } }) as never
@@ -24,5 +24,28 @@ describe('S-153 AC1: userConverter locale', () => {
   it('valid value is returned', () => expect(readUser({ locale: 'es' }).locale).toBe('es'))
   it('invalid values read as null', () => {
     for (const v of ['fr', 'EN', '', 1, {}]) expect(readUser({ locale: v }).locale).toBeNull()
+  })
+})
+
+describe('S-170 AC1: historyEnabled in familyConverter', () => {
+  const read = (extra: Record<string, unknown>) =>
+    familyConverter.fromFirestore(
+      {
+        id: 'F',
+        data: () => ({
+          name: 'Casa',
+          members: ['u'],
+          ownerId: 'u',
+          inviteCode: 'ABCD2345',
+          createdAt: { toDate: () => new Date(0) },
+          ...extra,
+        }),
+      } as never,
+      {},
+    )
+  it('absent is true; stored value otherwise', () => {
+    expect(read({}).historyEnabled).toBe(true)
+    expect(read({ historyEnabled: false }).historyEnabled).toBe(false)
+    expect(read({ historyEnabled: true }).historyEnabled).toBe(true)
   })
 })

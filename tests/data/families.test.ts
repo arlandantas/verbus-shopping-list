@@ -10,6 +10,7 @@ import {
   getInvitePreview,
   joinFamilyByCode,
   renameFamily,
+  setHistoryEnabled,
   setPricesEnabled,
   rotateInviteCode,
   watchFamily,
@@ -339,5 +340,19 @@ describe('S-118 AC3: renameFamily', () => {
     await expect(renameFamily(familyId, inviteCode, 'Do Beto')).rejects.toMatchObject({
       code: 'permission-denied',
     })
+  })
+})
+
+describe('S-170 AC2: historyEnabled', () => {
+  it('createFamily writes the key only when false; setHistoryEnabled flips only that key', async () => {
+    await signUp('his')
+    const a = await createFamily('A')
+    const b = await createFamily('B', { historyEnabled: false })
+    const ref = (id: string) => doc(db, 'families', id)
+    expect('historyEnabled' in ((await getDoc(ref(a.familyId))).data() ?? {})).toBe(false)
+    expect((await getDoc(ref(b.familyId))).data()?.historyEnabled).toBe(false)
+    const before = (await getDoc(ref(a.familyId))).data()
+    await setHistoryEnabled(a.familyId, false)
+    expect((await getDoc(ref(a.familyId))).data()).toEqual({ ...before, historyEnabled: false })
   })
 })

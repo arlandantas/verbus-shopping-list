@@ -70,7 +70,8 @@ export async function createFamily(
   {
     recurringEnabled = true,
     pricesEnabled = true,
-  }: { recurringEnabled?: boolean; pricesEnabled?: boolean } = {},
+    historyEnabled = true,
+  }: { recurringEnabled?: boolean; pricesEnabled?: boolean; historyEnabled?: boolean } = {},
 ): Promise<{ familyId: string; inviteCode: string }> {
   const uid = currentUid()
   const inviteCode = await freshInviteCode()
@@ -85,6 +86,7 @@ export async function createFamily(
     inviteCode,
     recurringEnabled,
     pricesEnabled,
+    ...(historyEnabled ? {} : { historyEnabled: false }), // on = absent (ADR-0040)
     createdAt: serverTimestamp(),
   })
   batch.set(doc(db, 'invites', inviteCode), {
@@ -109,6 +111,11 @@ export function setRecurringEnabled(familyId: string, enabled: boolean): Promise
 /** Turns price/market recording on or off for the group (ADR-0034). Optimistic; never awaited by the UI. */
 export function setPricesEnabled(familyId: string, enabled: boolean): Promise<void> {
   return updateDoc(doc(db, 'families', familyId), { pricesEnabled: enabled })
+}
+
+/** Turns the purchase history on or off for the group (ADR-0040). Optimistic; never awaited by the UI. */
+export function setHistoryEnabled(familyId: string, enabled: boolean): Promise<void> {
+  return updateDoc(doc(db, 'families', familyId), { historyEnabled: enabled })
 }
 
 /** Owner-only rename (ADR-0030): group and its invite in one batch so the invite preview matches. Optimistic; never awaited by the UI. */
