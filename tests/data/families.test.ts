@@ -195,13 +195,31 @@ describe('S-088: multi-group create, limit and watchMyGroups', () => {
 })
 
 describe('S-140: pricesEnabled', () => {
-  it('AC2: createFamily writes it explicitly; setPricesEnabled flips only that key', async () => {
+  it('AC2: createFamily writes only the off keys; setPricesEnabled flips only that key', async () => {
     await signUp('pri')
     const a = await createFamily('A')
-    const b = await createFamily('B', { pricesEnabled: false })
+    const b = await createFamily('B', {
+      recurringEnabled: false,
+      historyEnabled: false,
+      pricesEnabled: false,
+    })
     const ref = (id: string) => doc(db, 'families', id)
-    expect((await getDoc(ref(a.familyId))).data()?.pricesEnabled).toBe(true)
-    expect((await getDoc(ref(b.familyId))).data()?.pricesEnabled).toBe(false)
+    const da = (await getDoc(ref(a.familyId))).data()
+    expect(da).not.toHaveProperty('recurringEnabled')
+    expect(da).not.toHaveProperty('pricesEnabled')
+    expect(da).not.toHaveProperty('historyEnabled')
+    expect((await getDoc(ref(b.familyId))).data()).toMatchObject({
+      recurringEnabled: false,
+      historyEnabled: false,
+      pricesEnabled: false,
+    })
+    const seen = await new Promise<unknown[]>((resolve) => {
+      const off = watchFamily(b.familyId, (f) => {
+        off()
+        resolve([f?.recurringEnabled, f?.historyEnabled, f?.pricesEnabled])
+      })
+    })
+    expect(seen).toEqual([false, false, false])
     const before = (await getDoc(ref(a.familyId))).data()
     await setPricesEnabled(a.familyId, false)
     expect((await getDoc(ref(a.familyId))).data()).toEqual({ ...before, pricesEnabled: false })

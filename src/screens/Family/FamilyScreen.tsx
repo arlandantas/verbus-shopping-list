@@ -135,19 +135,21 @@ export function FamilyScreen() {
             name={family.family.name}
           />
         )}
-        <RecurringToggle
-          asRow
-          checked={family.family.recurringEnabled}
-          onChange={(v) => fireAndForget(setRecurringEnabled(family.family.id, v))}
-        />
-        <HistoryToggle familyId={family.family.id} checked={family.family.historyEnabled} />
-        <PricesToggle
-          asRow
-          checked={family.family.pricesEnabled && family.family.historyEnabled}
-          disabled={!family.family.historyEnabled}
-          note={family.family.historyEnabled ? undefined : t.historyToggle.pricesNeedHistory}
-          onChange={(v) => fireAndForget(setPricesEnabled(family.family.id, v))}
-        />
+        <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+          <legend className="mb-2 p-0 font-medium">{t.features.title}</legend>
+          <RecurringToggle
+            checked={family.family.recurringEnabled}
+            onChange={(v) => fireAndForget(setRecurringEnabled(family.family.id, v))}
+          />
+          <HistoryToggle familyId={family.family.id} checked={family.family.historyEnabled} />
+          <PricesToggle
+            checked={family.family.pricesEnabled && family.family.historyEnabled}
+            disabled={!family.family.historyEnabled}
+            note={family.family.historyEnabled ? undefined : t.historyToggle.pricesNeedHistory}
+            onChange={(v) => fireAndForget(setPricesEnabled(family.family.id, v))}
+          />
+        </fieldset>
+        <p className="m-0 text-sm text-on-surface-variant">{t.features.groupNote}</p>
         <InviteCard
           familyId={family.family.id}
           code={family.family.inviteCode}

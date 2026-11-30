@@ -60,15 +60,7 @@ describe('HistoryToggle (S-171)', () => {
   })
   it('S-171 AC3: prices switch disabled with the explanation', () => {
     const onChange = vi.fn()
-    render(
-      <PricesToggle
-        asRow
-        checked={false}
-        disabled
-        note={t.pricesNeedHistory}
-        onChange={onChange}
-      />,
-    )
+    render(<PricesToggle checked={false} disabled note={t.pricesNeedHistory} onChange={onChange} />)
     const p = screen.getByRole('switch', { name: strings.family.prices.label })
     expect(p).toBeDisabled()
     expect(p).not.toBeChecked()

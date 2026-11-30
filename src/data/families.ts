@@ -84,9 +84,10 @@ export async function createFamily(
     members: [uid],
     ownerId: uid,
     inviteCode,
-    recurringEnabled,
-    pricesEnabled,
-    ...(historyEnabled ? {} : { historyEnabled: false }), // on = absent (ADR-0040)
+    // on = absent (ADR-0028/0034/0040): only the off keys are written
+    ...(recurringEnabled ? {} : { recurringEnabled: false }),
+    ...(pricesEnabled ? {} : { pricesEnabled: false }),
+    ...(historyEnabled ? {} : { historyEnabled: false }),
     createdAt: serverTimestamp(),
   })
   batch.set(doc(db, 'invites', inviteCode), {

@@ -56,24 +56,63 @@ describe('PricesToggle (S-140)', () => {
   beforeEach(() => {
     fam.prices = true
   })
-  it('S-140 AC3: create form has the prices switch (default on); off sends false', async () => {
+  async function openForm() {
     const { createFamily } = await import('@/data/families')
-    vi.mocked(createFamily).mockResolvedValueOnce({ familyId: 'f9', inviteCode: 'X' })
+    vi.mocked(createFamily).mockClear()
+    vi.mocked(createFamily).mockResolvedValue({ familyId: 'f9', inviteCode: 'X' })
     renderIt()
     fireEvent.click(screen.getByRole('button', { name: strings.groups.createNew }))
     const form = screen.getByLabelText(strings.family.nameLabel).closest('form')!
-    const sw = within(form).getByRole('switch', { name: strings.family.prices.label })
-    expect(sw).toBeChecked()
-    expect(within(form).getByText(strings.family.prices.explain)).toBeInTheDocument()
-    fireEvent.click(sw)
-    fireEvent.change(screen.getByLabelText(strings.family.nameLabel), { target: { value: 'Sem' } })
+    return { createFamily, form }
+  }
+  async function submit(name: string) {
+    fireEvent.change(screen.getByLabelText(strings.family.nameLabel), { target: { value: name } })
     fireEvent.click(screen.getByRole('button', { name: strings.family.create }))
+  }
+  it('S-173b AC1: form has the features group with three checked switches and the note', async () => {
+    const { form } = await openForm()
+    const group = within(form).getByRole('group', { name: strings.family.features.title })
+    const sws = within(group).getAllByRole('switch')
+    expect(sws).toHaveLength(3)
+    sws.forEach((s) => expect(s).toBeChecked())
+    for (const t of [strings.family.recurring, strings.family.historyToggle, strings.family.prices])
+      expect(within(group).getByText(t.explain)).toBeInTheDocument()
+    expect(within(form).getByText(strings.family.features.createNote)).toBeInTheDocument()
+  })
+  it('S-173b AC2: history off disables prices and religar restores the stored value', async () => {
+    const { form } = await openForm()
+    const hist = within(form).getByRole('switch', { name: strings.family.historyToggle.label })
+    const pr = () => within(form).getByRole('switch', { name: strings.family.prices.label })
+    fireEvent.click(hist)
+    expect(pr()).not.toBeChecked()
+    expect(pr()).toBeDisabled()
+    expect(within(form).getByText(strings.family.historyToggle.pricesNeedHistory)).toBeVisible()
+    fireEvent.click(hist)
+    expect(pr()).toBeChecked()
+    fireEvent.click(pr())
+    fireEvent.click(hist)
+    fireEvent.click(hist)
+    expect(pr()).not.toBeChecked()
+  })
+  it('S-173b AC3: create sends the stored state of the three switches', async () => {
+    const { createFamily, form } = await openForm()
+    fireEvent.click(within(form).getByRole('switch', { name: strings.family.prices.label }))
+    fireEvent.click(within(form).getByRole('switch', { name: strings.family.historyToggle.label }))
+    fireEvent.click(within(form).getByRole('switch', { name: strings.family.recurring.label }))
+    await submit('Sem')
     await waitFor(() =>
       expect(createFamily).toHaveBeenCalledWith('Sem', {
-        recurringEnabled: true,
+        recurringEnabled: false,
+        historyEnabled: false,
         pricesEnabled: false,
       }),
     )
+  })
+  it('S-173b AC5: Grupo screen groups the rows under the title with the note', () => {
+    renderIt()
+    const group = screen.getByRole('group', { name: strings.family.features.title })
+    expect(within(group).getAllByRole('switch')).toHaveLength(3)
+    expect(screen.getByText(strings.family.features.groupNote)).toBeInTheDocument()
   })
   it('S-140 AC4: Grupo screen switch reflects the group and toggles optimistically', async () => {
     fam.prices = false

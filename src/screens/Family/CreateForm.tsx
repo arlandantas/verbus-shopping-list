@@ -5,6 +5,7 @@ import { TextField } from '@/components/m3/TextField'
 import { GroupLimitReached, createFamily } from '@/data/families'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { strings } from '@/strings'
+import { HistoryRow } from './HistoryToggle'
 import { PricesToggle } from './PricesToggle'
 import { RecurringToggle } from './RecurringToggle'
 import '../auth.css'
@@ -15,6 +16,7 @@ export function CreateForm({ onCreated }: { onCreated?: (familyId: string) => vo
   const online = useOnlineStatus()
   const [name, setName] = useState('')
   const [recurring, setRecurring] = useState(true)
+  const [history, setHistory] = useState(true)
   const [prices, setPrices] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -29,6 +31,7 @@ export function CreateForm({ onCreated }: { onCreated?: (familyId: string) => vo
       requestWelcome()
       const { familyId } = await createFamily(trimmed, {
         recurringEnabled: recurring,
+        historyEnabled: history,
         pricesEnabled: prices,
       })
       onCreated?.(familyId)
@@ -49,8 +52,18 @@ export function CreateForm({ onCreated }: { onCreated?: (familyId: string) => vo
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      <RecurringToggle checked={recurring} onChange={setRecurring} />
-      <PricesToggle checked={prices} onChange={setPrices} />
+      <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+        <legend className="mb-2 p-0 font-medium">{t.features.title}</legend>
+        <RecurringToggle checked={recurring} onChange={setRecurring} />
+        <HistoryRow checked={history} onChange={setHistory} />
+        <PricesToggle
+          checked={prices && history}
+          disabled={!history}
+          note={history ? undefined : t.historyToggle.pricesNeedHistory}
+          onChange={setPrices}
+        />
+      </fieldset>
+      <p className="m-0 text-sm text-on-surface-variant">{t.features.createNote}</p>
       {!online && <p className="auth-warning">{t.offlineWarning}</p>}
       {error && (
         <p role="alert" className="auth-error">

@@ -202,6 +202,7 @@ describe('FamilyScreen extra groups (S-091)', () => {
     await waitFor(() =>
       expect(createFamily).toHaveBeenCalledWith('Novo', {
         recurringEnabled: false,
+        historyEnabled: true,
         pricesEnabled: true,
       }),
     )

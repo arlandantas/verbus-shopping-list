@@ -6,6 +6,34 @@ import { useItems } from '@/screens/List/useItems'
 import { strings } from '@/strings'
 import { GroupRow } from './GroupRow'
 
+interface RowProps {
+  checked: boolean
+  onChange: (value: boolean) => void
+  disabled?: boolean
+}
+
+/** Presentation of the history row; used by the create form and by `HistoryToggle`. */
+export function HistoryRow({ checked, onChange, disabled }: RowProps) {
+  const t = strings.family.historyToggle
+  return (
+    <GroupRow
+      icon="history"
+      title={t.label}
+      supporting={t.explain}
+      asLabel
+      trailing={
+        <Switch
+          label=""
+          aria-label={t.label}
+          checked={checked}
+          disabled={disabled}
+          onChange={(e) => onChange(e.target.checked)}
+        />
+      }
+    />
+  )
+}
+
 interface Props {
   familyId: string
   checked: boolean
@@ -27,21 +55,7 @@ export function HistoryToggle({ familyId, checked }: Props) {
   }
   return (
     <>
-      <GroupRow
-        icon="history"
-        title={t.label}
-        supporting={t.explain}
-        asLabel
-        trailing={
-          <Switch
-            label=""
-            aria-label={t.label}
-            checked={checked}
-            disabled={checked && items === null}
-            onChange={(e) => change(e.target.checked)}
-          />
-        }
-      />
+      <HistoryRow checked={checked} disabled={checked && items === null} onChange={change} />
       {blocked && (
         <p role="alert" className="auth-error">
           {t.blocked}
