@@ -31,11 +31,9 @@ Regras do autor: publicar só sob comando dele; validar no browser local antes d
 ## Dívidas conhecidas
 - Testes lentos sob carga: `tests/tooling.test.ts` (S-002 AC3, timeout 5 s) e a suíte `rules` (hook de 10 s) falharam ao rodar junto de outros processos; passam isolados. Subir os timeouts.
 - Conferência visual (Despensa agrupada, 'Colar lista', aviso iOS, telas largas) só por E2E. Em 2026-11-29 só a Lista foi vista no browser (375 px, tema escuro).
-- Wake Lock: caminho com suporte coberto só por mock; sem teste em aparelho real.
-- Sem teste para `localStorage` indisponível no aviso do primeiro check (S-164).
+- Wake Lock só testado por mock; aviso do primeiro check (S-164) sem teste de `localStorage` indisponível.
 - Teste de concorrência de `leaveGroup` recria um app Firebase secundário por rodada sem limpar.
-- Riscos aceitos de regras (ADR-0016/0025).
-- Grupos novos nascem sem categorias; grupos legados mantêm as 6 padrão com cadeado.
+- Riscos aceitos de regras (ADR-0016/0025). Grupos novos nascem sem categorias; legados mantêm as 6 padrão com cadeado.
 - Portas 4400/4500/9150 do hub de emuladores ainda literais em `scripts/dev-local.mjs`.
 
 ## Ambiente
