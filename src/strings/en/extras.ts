@@ -5,6 +5,8 @@ export const progress: Strings['progress'] = {
   label: 'Items in cart',
   text: (inCart, total) => `${inCart} of ${total} in cart`,
   allDone: 'Everything in the cart',
+  finish: 'Finish',
+  finishLabel: 'Finish shopping',
 }
 
 export const tags: Strings['tags'] = {

@@ -1,17 +1,34 @@
+import { Button } from '@/components/m3/Button'
 import { cartProgress } from '@/domain/cartProgress'
 import { strings } from '@/strings'
 import './cart-progress.css'
 
-/** Sticky "N de M no carrinho" bar at the top of the list (S-096, ADR-0037). */
-export function CartProgress({ items }: { items: readonly { status: string }[] }) {
+/** Sticky summary bar at the top of the list: counter, track and Finalizar (S-096, S-163). */
+export function CartProgress({
+  items,
+  onFinish,
+}: {
+  items: readonly { status: string }[]
+  onFinish?: () => void
+}) {
   const { inCart, total } = cartProgress(items)
   if (total === 0) return null
   const text = inCart === total ? strings.progress.allDone : strings.progress.text(inCart, total)
   return (
     <div className="cart-progress">
-      <p className="cart-progress__text" aria-live="polite">
-        {text}
-      </p>
+      <div className="cart-progress__head">
+        <p className="cart-progress__text" aria-live="polite">
+          {text}
+        </p>
+        <Button
+          variant="filled"
+          disabled={inCart === 0}
+          aria-label={strings.progress.finishLabel}
+          onClick={onFinish}
+        >
+          {strings.progress.finish}
+        </Button>
+      </div>
       <div
         className="cart-progress__track"
         role="progressbar"

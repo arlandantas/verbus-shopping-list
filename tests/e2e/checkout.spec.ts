@@ -9,7 +9,8 @@ test.beforeEach(async () => {
 })
 
 const row = (page: Page, name: string) => page.getByRole('checkbox', { name: new RegExp(name) })
-const finalizeLink = (page: Page) => page.getByRole('link', { name: strings.checkout.link })
+const finalizeLink = (page: Page) =>
+  page.getByRole('button', { name: strings.progress.finishLabel })
 const finish = (page: Page) =>
   page.getByRole('button', { name: strings.checkout.finish, exact: true })
 

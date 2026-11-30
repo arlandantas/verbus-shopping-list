@@ -3,4 +3,6 @@ export const progress = {
   label: 'Itens no carrinho',
   text: (inCart: number, total: number) => `${inCart} de ${total} no carrinho`,
   allDone: 'Tudo no carrinho',
+  finish: 'Finalizar',
+  finishLabel: 'Finalizar compra',
 } as const

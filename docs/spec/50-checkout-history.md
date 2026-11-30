@@ -3,7 +3,7 @@
 > Modelo: compras e linhas (ADR-0012); edição de linhas passadas (ADR-0021); ciclo = mês civil local, retorno automático dos recorrentes removido (ADR-0030, emenda 0013). Histórias S-039…S-049, E-UX S-063, S-065…S-068.
 
 ## Fechamento
-1. Usuário toca em "Finalizar compra" (na Lista, com ≥1 item no carrinho).
+1. Usuário toca em "Finalizar" (botão rótulo "Finalizar compra", na barra de resumo no topo da Lista; desabilitado sem itens no carrinho, S-163).
 2. Itens comprados são arquivados no histórico do mês. Itens não comprados permanecem pendentes.
 3. Itens da Despensa não voltam sozinhos: o usuário os marca como "falta" (ADR-0030).
 4. Pergunta opcional, só com a função de preços ligada (ADR-0034): em qual mercado foi feita (lista dos já usados); registra a data (ver `60-`).

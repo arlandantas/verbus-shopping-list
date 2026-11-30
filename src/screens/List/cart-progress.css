@@ -5,8 +5,15 @@
   padding: 8px 16px;
   background: var(--md-sys-color-surface);
 }
+.cart-progress__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
 .cart-progress__text {
-  margin: 0 0 4px;
+  margin: 0;
   font: var(--md-sys-typescale-label-large, inherit);
   color: var(--md-sys-color-on-surface);
 }

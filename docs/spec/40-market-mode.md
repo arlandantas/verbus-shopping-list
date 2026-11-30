@@ -15,7 +15,7 @@
 - Contador "N de M no carrinho".
 - Chave "Ocultar itens no carrinho": quando ativa, cada categoria esconde os itens no carrinho e mostra só "N itens já adicionados" (singular: "1 item já adicionado").
 - Categorias colapsáveis: o cabeçalho mostra nome, "no carrinho/total" (ex.: 2/5) e ícone de recolher. Estado lembrado no aparelho.
-- "Finalizar compra" aparece com ≥1 item no carrinho (ver `50-`).
+- Botão "Finalizar" na barra de resumo (junto do contador e do trilho), desabilitado até haver ≥1 item no carrinho (S-163; ver `50-`).
 
 ## Notas
 - Conflitos: atualização por campo, a última marcação vence.

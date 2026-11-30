@@ -20,7 +20,8 @@ test('S-096 AC7: progress bar stays at the top after scrolling to the last item'
   await ana.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await expect(bar).toBeVisible()
   const box = (await bar.boundingBox())!
-  expect(box.y).toBeLessThan(40)
+  const finish = await ana.getByRole('button', { name: 'Finalizar compra' }).boundingBox()
+  expect(finish!.y).toBeLessThan(40) // summary bar (button row) pinned at the top
   const first = await ana.getByRole('listitem').first().boundingBox()
   expect(first!.y + first!.height).toBeLessThanOrEqual(box.y) // first row scrolled away, not covered
   await expect(ana.getByRole('listitem').filter({ hasText: 'item16' })).toBeVisible()
@@ -50,8 +51,5 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(await css(rows.first(), 'background-color')).not.toBe(pageBg)
     expect(await css(rows.nth(1), 'border-bottom-left-radius')).toBe('0px')
     expect(parseFloat(await css(rows.last(), 'border-bottom-left-radius'))).toBeGreaterThan(0)
-    await ana.screenshot({
-      path: `/tmp/claude-1000/-home-arlan-ai-tests-shopping-list/14a79db0-513a-4e8c-8629-01a6a6772724/scratchpad/list-${scheme}.png`,
-    })
   })
 }

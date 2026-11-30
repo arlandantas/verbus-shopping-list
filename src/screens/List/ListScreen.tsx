@@ -1,10 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { useNavigate } from 'react-router'
 import { useAuth } from '@/app/AuthProvider'
 import { useFamily } from '@/app/FamilyProvider'
 import { Snackbar } from '@/components/m3/Snackbar'
 import { Button } from '@/components/m3/Button'
-import { Icon } from '@/components/m3/Icon'
 import { TopAppBar } from '@/components/m3/TopAppBar'
 import { CategorySections } from '@/components/CategorySections'
 import { EditItemSheet } from '@/components/EditItemSheet'
@@ -31,6 +30,7 @@ const isStrings = (v: unknown): v is string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string')
 
 export function ListScreen() {
+  const navigate = useNavigate()
   const { family, groups } = useFamily()
   const familyId = family?.id ?? ''
   const items = useItems(familyId)
@@ -96,16 +96,8 @@ export function ListScreen() {
         title={family.name}
         titleLabel={strings.groups.switchLabel}
         onTitleClick={groups.length > 1 ? () => setSwitching(true) : undefined}
-        actions={
-          done > 0 ? (
-            <Link to="/finalizar" className="m3-top-bar__action">
-              <Icon name="shopping_cart_checkout" />
-              {strings.checkout.link}
-            </Link>
-          ) : undefined
-        }
       />
-      <CartProgress items={list} />
+      <CartProgress items={list} onFinish={() => navigate('/finalizar')} />
       {list.length > 0 && done === list.length && (
         <p className="px-4 pb-2 text-on-surface-variant">{strings.market.allDone}</p>
       )}

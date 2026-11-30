@@ -8,8 +8,13 @@ import { ListScreen } from './ListScreen'
 const addItem = vi.hoisted(() => vi.fn())
 const toggleItemStatus = vi.hoisted(() => vi.fn())
 const setItemStatus = vi.hoisted(() => vi.fn())
+const navigateMock = vi.hoisted(() => vi.fn())
 const itemsState = vi.hoisted(() => ({ items: [] as unknown[] }))
 const groupsState = vi.hoisted(() => ({ groups: [{ id: 'f1', name: 'Casa' }] }))
+vi.mock('react-router', async (orig) => ({
+  ...(await orig<typeof import('react-router')>()),
+  useNavigate: () => navigateMock,
+}))
 vi.mock('@/data/items', () => ({ addItem, toggleItemStatus, setItemStatus }))
 vi.mock('@/app/FamilyProvider', () => ({
   useFamily: () => ({
@@ -55,6 +60,7 @@ beforeEach(() => {
   addItem.mockReset()
   setItemStatus.mockReset()
   toggleItemStatus.mockReset()
+  navigateMock.mockReset()
 })
 const renderIt = () =>
   render(
@@ -136,28 +142,32 @@ describe('S-058 AC3: bought rows', () => {
   })
 })
 
-describe('S-058 AC4: top bar counter and Finalizar compra', () => {
-  it('no checkout action and no counter on an empty list', () => {
+describe('S-163: summary bar with Finalizar', () => {
+  const finalizar = () => screen.queryByRole('button', { name: strings.progress.finishLabel })
+
+  it('S-163 AC3: no bar and no Finalizar on an empty list', () => {
     renderIt()
     expect(screen.getByRole('heading', { level: 1, name: 'Casa' })).toBeInTheDocument()
+    expect(finalizar()).toBeNull()
     expect(screen.queryByRole('link', { name: strings.checkout.link })).toBeNull()
   })
 
-  it('counter without bought: no Finalizar', () => {
+  it('S-163 AC2: nothing checked: Finalizar is disabled', () => {
     itemsState.items = [mk(), mk({ id: 'i2', name: 'leite' })]
     renderIt()
     expect(screen.getByText(strings.progress.text(0, 2))).toHaveAttribute('aria-live', 'polite')
-    expect(screen.queryByRole('link', { name: strings.checkout.link })).toBeNull()
+    expect(finalizar()).toBeDisabled()
+    expect(finalizar()).toHaveTextContent(strings.progress.finish)
   })
 
-  it('with a bought item: Finalizar links to /finalizar', () => {
+  it('S-163 AC1/AC2: with a bought item Finalizar is enabled and goes to /finalizar', () => {
     itemsState.items = [mk({ status: 'bought' }), mk({ id: 'i2', name: 'leite' })]
     renderIt()
     expect(screen.getByText(strings.progress.text(1, 2))).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: strings.checkout.link })).toHaveAttribute(
-      'href',
-      '/finalizar',
-    )
+    expect(finalizar()).toBeEnabled()
+    expect(screen.queryByRole('link', { name: strings.checkout.link })).toBeNull()
+    fireEvent.click(finalizar()!)
+    expect(navigateMock).toHaveBeenCalledWith('/finalizar')
     expect(screen.queryByText(strings.market.allDone)).toBeNull()
   })
 
