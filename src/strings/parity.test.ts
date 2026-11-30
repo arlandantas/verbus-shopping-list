@@ -27,6 +27,7 @@ const SAME_AS_PT = new Set([
 
 /** es-only: Spanish cognates that legitimately equal pt-BR (S-152). */
 const SAME_AS_PT_ES = new Set([
+  'listPrefs.showTags',
   'tags.title',
   'family.account.language',
   'family.account.auto',

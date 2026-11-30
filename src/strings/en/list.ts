@@ -31,13 +31,11 @@ export const markedBy: Strings['markedBy'] = {
 
 export const market: Strings['market'] = {
   allDone: 'List complete! Everything is in the cart.',
-  hideInCart: 'Hide in cart',
   hiddenRow: (n) => `${n} ${n === 1 ? 'item' : 'items'} in cart · show`,
 }
 
 export const checkout: Strings['checkout'] = {
   ...checkoutExtra,
-  link: 'Finish shopping',
   title: 'Finish shopping',
   summary: (n) => (n === 1 ? '1 item in cart' : `${n} items in cart`),
   marketLabel: 'Store',

@@ -1,3 +1,4 @@
+import { setListPref } from './support/listPrefs'
 import { devices, expect, test, type Page } from '@playwright/test'
 import { skipWelcome } from './support/welcome'
 import { strings } from '../../src/strings/pt-BR'
@@ -154,7 +155,7 @@ test('S-070 AC3: every visible text meets contrast in light and dark across scre
   await page.getByRole('button', { name: strings.item.save }).click()
   await expect(page).toHaveURL(/\/lista$/)
   await page.getByRole('listitem').filter({ hasText: 'leite' }).click()
-  await page.getByRole('button', { name: strings.market.hideInCart }).click()
+  await setListPref(page, strings.listPrefs.showChecked, false)
   await expect(page.getByText(strings.market.hiddenRow(1))).toBeVisible()
 
   const results: Record<string, Bad[]> = {}

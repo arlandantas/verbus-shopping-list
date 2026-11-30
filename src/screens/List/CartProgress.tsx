@@ -7,9 +7,11 @@ import './cart-progress.css'
 export function CartProgress({
   items,
   onFinish,
+  showTrack = true,
 }: {
   items: readonly { status: string }[]
   onFinish?: () => void
+  showTrack?: boolean
 }) {
   const { inCart, total } = cartProgress(items)
   if (total === 0) return null
@@ -29,17 +31,19 @@ export function CartProgress({
           {strings.progress.finish}
         </Button>
       </div>
-      <div
-        className="cart-progress__track"
-        role="progressbar"
-        aria-label={strings.progress.label}
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={inCart}
-        aria-valuetext={text}
-      >
-        <div className="cart-progress__fill" style={{ width: `${(inCart / total) * 100}%` }} />
-      </div>
+      {showTrack && (
+        <div
+          className="cart-progress__track"
+          role="progressbar"
+          aria-label={strings.progress.label}
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={inCart}
+          aria-valuetext={text}
+        >
+          <div className="cart-progress__fill" style={{ width: `${(inCart / total) * 100}%` }} />
+        </div>
+      )}
     </div>
   )
 }

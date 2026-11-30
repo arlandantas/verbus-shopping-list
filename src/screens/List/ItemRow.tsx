@@ -17,17 +17,21 @@ export function ItemRow({
   onEdit,
   names,
   uid,
+  showTags = true,
+  showQuantities = true,
 }: {
   item: Item
   onToggle: (item: Item) => void
   onEdit: (item: Item) => void
   names: Record<string, string> | null
   uid: string | undefined
+  showTags?: boolean
+  showQuantities?: boolean
 }) {
   const { family } = useFamily()
   const bought = item.status === 'bought'
   const parts = [
-    <Fragment key="q">{formatQuantity(item.quantity, item.unit)}</Fragment>,
+    showQuantities && <Fragment key="q">{formatQuantity(item.quantity, item.unit)}</Fragment>,
     item.note && <Fragment key="n">{item.note}</Fragment>,
     bought && (
       <MarkedBy key="m" status={item.status} markedBy={item.markedBy} names={names} uid={uid} />
@@ -42,7 +46,7 @@ export function ItemRow({
       headline={
         <>
           {item.name}
-          {item.tag && <TagChip tag={item.tag} />}
+          {showTags && item.tag && <TagChip tag={item.tag} />}
         </>
       }
       supporting={parts.map((p, i) => (

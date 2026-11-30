@@ -138,12 +138,10 @@ export const strings = {
   },
   market: {
     allDone: 'Lista completa! Tudo no carrinho.',
-    hideInCart: 'Ocultar no carrinho',
     hiddenRow: (n: number) => `${n} ${n === 1 ? 'item' : 'itens'} no carrinho · mostrar`,
   },
   checkout: {
     ...checkoutExtra,
-    link: 'Finalizar compra',
     title: 'Finalizar compra',
     summary: (n: number) => (n === 1 ? '1 item no carrinho' : `${n} itens no carrinho`),
     marketLabel: 'Mercado',

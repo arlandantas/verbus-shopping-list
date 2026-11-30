@@ -1,5 +1,6 @@
 import type { ItemTag } from '@/domain/tags'
 import type { Strings } from '..'
+import { listPrefs } from './listPrefs'
 
 export const progress: Strings['progress'] = {
   label: 'Items in cart',
@@ -22,4 +23,4 @@ export const historyRemoved: Strings['historyRemoved'] = {
   allRemoved: 'Items removed. The amount still counts toward the total.',
 }
 
-export const extras = { progress, tags, historyRemoved }
+export const extras = { listPrefs, progress, tags, historyRemoved }

@@ -7,7 +7,7 @@ import { Button } from '@/components/m3/Button'
 import { TopAppBar } from '@/components/m3/TopAppBar'
 import { CategorySections } from '@/components/CategorySections'
 import { EditItemSheet } from '@/components/EditItemSheet'
-import { Chip } from '@/components/m3/Chip'
+import { IconButton } from '@/components/m3/IconButton'
 import { useLocalPref } from '@/hooks/useLocalPref'
 import { useCategories } from '@/hooks/useCategories'
 import { useMemberNames } from '@/hooks/useMemberNames'
@@ -21,11 +21,12 @@ import { GroupSwitcher } from './GroupSwitcher'
 import { AddItemBar } from './AddItemBar'
 import { CartProgress } from './CartProgress'
 import { ItemRow } from './ItemRow'
+import { ListPrefsSheet } from './ListPrefsSheet'
 import { PasteListSheet } from './PasteListSheet'
 import { useCatalog } from './useCatalog'
 import { useItems } from './useItems'
+import { useListPrefs, useWakeLock } from './useListPrefs'
 
-const isBool = (v: unknown): v is boolean => typeof v === 'boolean'
 const isStrings = (v: unknown): v is string[] =>
   Array.isArray(v) && v.every((x) => typeof x === 'string')
 
@@ -45,7 +46,10 @@ export function ListScreen() {
   const [pasted, setPasted] = useState<PasteResult | null>(null)
   const [added, setAdded] = useState<{ count: number; key: number } | null>(null)
   const [collapsed, setCollapsed] = useLocalPref<string[]>('verbus.ui.collapsed', [], isStrings)
-  const [hideBought, setHideBought] = useLocalPref('verbus.ui.hideBought', false, isBool)
+  const prefs = useListPrefs()
+  const [prefsOpen, setPrefsOpen] = useState(false)
+  useWakeLock(prefs.keepAwake)
+  const hideBought = !prefs.showChecked
   const pendingKeys = useMemo(
     () => new Set((items ?? []).filter((i) => i.status === 'pending').map((i) => i.nameKey)),
     [items],
@@ -96,8 +100,20 @@ export function ListScreen() {
         title={family.name}
         titleLabel={strings.groups.switchLabel}
         onTitleClick={groups.length > 1 ? () => setSwitching(true) : undefined}
+        actions={
+          <IconButton
+            icon="settings"
+            label={strings.listPrefs.open}
+            aria-haspopup="dialog"
+            onClick={() => setPrefsOpen(true)}
+          />
+        }
       />
-      <CartProgress items={list} onFinish={() => navigate('/finalizar')} />
+      <CartProgress
+        items={list}
+        showTrack={prefs.showProgress}
+        onFinish={() => navigate('/finalizar')}
+      />
       {list.length > 0 && done === list.length && (
         <p className="px-4 pb-2 text-on-surface-variant">{strings.market.allDone}</p>
       )}
@@ -109,17 +125,6 @@ export function ListScreen() {
         onPasteList={setPasted}
         inputRef={addRef}
       />
-      {list.length > 0 && (
-        <div className="flex justify-end px-4 py-2">
-          <Chip
-            icon="visibility_off"
-            aria-pressed={hideBought}
-            onClick={() => setHideBought(!hideBought)}
-          >
-            {strings.market.hideInCart}
-          </Chip>
-        </div>
-      )}
       {items?.length === 0 && (
         <div className="p-4">
           <p>{strings.list.empty}</p>
@@ -146,6 +151,8 @@ export function ListScreen() {
               onEdit={(i) => setEditingId(i.id)}
               names={names}
               uid={uid}
+              showTags={prefs.showTags}
+              showQuantities={prefs.showQuantities}
             />
           )}
         />
@@ -175,6 +182,7 @@ export function ListScreen() {
           onClose={() => setPasted(null)}
         />
       )}
+      {prefsOpen && <ListPrefsSheet prefs={prefs} onClose={() => setPrefsOpen(false)} />}
       {switching && <GroupSwitcher onClose={() => setSwitching(false)} />}
       {editing && categories && (
         <EditItemSheet

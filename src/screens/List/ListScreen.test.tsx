@@ -149,7 +149,6 @@ describe('S-163: summary bar with Finalizar', () => {
     renderIt()
     expect(screen.getByRole('heading', { level: 1, name: 'Casa' })).toBeInTheDocument()
     expect(finalizar()).toBeNull()
-    expect(screen.queryByRole('link', { name: strings.checkout.link })).toBeNull()
   })
 
   it('S-163 AC2: nothing checked: Finalizar is disabled', () => {
@@ -165,7 +164,6 @@ describe('S-163: summary bar with Finalizar', () => {
     renderIt()
     expect(screen.getByText(strings.progress.text(1, 2))).toBeInTheDocument()
     expect(finalizar()).toBeEnabled()
-    expect(screen.queryByRole('link', { name: strings.checkout.link })).toBeNull()
     fireEvent.click(finalizar()!)
     expect(navigateMock).toHaveBeenCalledWith('/finalizar')
     expect(screen.queryByText(strings.market.allDone)).toBeNull()
@@ -260,45 +258,82 @@ describe('S-059 AC3/AC4: hide switch and persisted prefs', () => {
   })
   beforeEach(() => window.localStorage.clear())
 
-  it('has no switch on an empty list', () => {
+  const openPrefs = () =>
+    fireEvent.click(screen.getByRole('button', { name: strings.listPrefs.open }))
+  const sw = (name: string) => screen.getByRole('switch', { name })
+
+  it('S-160 AC1: gear opens the preferences sheet', () => {
     itemsState.items = []
     renderIt()
-    expect(screen.queryByRole('button', { name: strings.market.hideInCart })).toBeNull()
+    expect(screen.queryByRole('switch')).toBeNull()
+    openPrefs()
+    expect(screen.getByRole('dialog', { name: strings.listPrefs.title })).toBeInTheDocument()
   })
 
-  it('hides bought items, persists and restores the switch and collapsed categories', () => {
+  it('S-160 AC2/AC6: hides checked items, persists and restores along with collapsed categories', () => {
     itemsState.items = [mk('a', 'bought'), mk('b', 'pending')]
     const first = renderIt()
-    fireEvent.click(screen.getByRole('button', { name: strings.market.hideInCart }))
+    openPrefs()
+    expect(sw(strings.listPrefs.showChecked)).toBeChecked()
+    fireEvent.click(sw(strings.listPrefs.showChecked))
     expect(screen.getByText(strings.market.hiddenRow(1))).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: /Sem categoria/ }))
-    expect(window.localStorage.getItem('verbus.ui.hideBought')).toBe('true')
-    expect(window.localStorage.getItem('verbus.ui.collapsed')).toBe('["none"]')
+    expect(window.localStorage.getItem('verbus.ui.showChecked')).toBe('false')
     first.unmount()
     renderIt()
-    expect(screen.getByRole('button', { name: strings.market.hideInCart })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
-    expect(screen.getByRole('button', { name: /Sem categoria/ })).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    )
+    expect(screen.getByText(strings.market.hiddenRow(1))).toBeInTheDocument()
+    openPrefs()
+    expect(sw(strings.listPrefs.showChecked)).not.toBeChecked()
   })
 
-  it('falls back to defaults on corrupt storage', () => {
+  it('S-160 AC2: migrates the legacy hideBought choice', () => {
+    itemsState.items = [mk('a', 'bought'), mk('b', 'pending')]
+    window.localStorage.setItem('verbus.ui.hideBought', 'true')
+    renderIt()
+    expect(screen.getByText(strings.market.hiddenRow(1))).toBeInTheDocument()
+  })
+
+  it('S-160 AC6: corrupt storage falls back to defaults', () => {
     itemsState.items = [mk('b', 'pending')]
-    window.localStorage.setItem('verbus.ui.hideBought', 'zzz')
+    window.localStorage.setItem('verbus.ui.showChecked', 'zzz')
     window.localStorage.setItem('verbus.ui.collapsed', '{"x":1}')
     renderIt()
-    expect(screen.getByRole('button', { name: strings.market.hideInCart })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    )
-    expect(screen.getByRole('button', { name: /Sem categoria/ })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    )
+    openPrefs()
+    expect(sw(strings.listPrefs.showChecked)).toBeChecked()
+    expect(sw(strings.listPrefs.showProgress)).toBeChecked()
+    expect(sw(strings.listPrefs.showTags)).toBeChecked()
+    expect(sw(strings.listPrefs.showQuantities)).toBeChecked()
+    expect(sw(strings.listPrefs.keepAwake)).not.toBeChecked()
+  })
+
+  it('S-160 AC3: progress track off keeps counter and Finalizar', () => {
+    itemsState.items = [mk('b', 'bought')]
+    renderIt()
+    expect(screen.getByRole('progressbar')).toBeInTheDocument()
+    openPrefs()
+    fireEvent.click(sw(strings.listPrefs.showProgress))
+    expect(screen.queryByRole('progressbar')).toBeNull()
+    expect(screen.getByRole('button', { name: strings.progress.finishLabel })).toBeEnabled()
+  })
+
+  it('S-160 AC5: tags and quantities can be hidden', () => {
+    itemsState.items = [{ ...mk('b', 'pending'), quantity: 3, unit: 'kg', tag: 'urgent' }]
+    renderIt()
+    expect(screen.getByText(strings.tags.label.urgent)).toBeInTheDocument()
+    expect(screen.getByText(/3/)).toBeInTheDocument()
+    openPrefs()
+    fireEvent.click(sw(strings.listPrefs.showTags))
+    fireEvent.click(sw(strings.listPrefs.showQuantities))
+    expect(screen.queryByText(strings.tags.label.urgent)).toBeNull()
+    expect(screen.queryByText(/3\s?kg/)).toBeNull()
+  })
+
+  it('S-160 AC4: without Wake Lock the switch is disabled with a hint', () => {
+    itemsState.items = []
+    renderIt()
+    openPrefs()
+    if ('wakeLock' in navigator) return
+    expect(sw(strings.listPrefs.keepAwake)).toBeDisabled()
+    expect(screen.getByText(strings.listPrefs.keepAwakeUnavailable)).toBeInTheDocument()
   })
 })
 

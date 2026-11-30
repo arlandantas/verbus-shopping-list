@@ -31,13 +31,11 @@ export const markedBy: Strings['markedBy'] = {
 
 export const market: Strings['market'] = {
   allDone: '¡Lista completa! Todo está en el carrito.',
-  hideInCart: 'Ocultar los del carrito',
   hiddenRow: (n) => `${n} ${n === 1 ? 'ítem' : 'ítems'} en el carrito · mostrar`,
 }
 
 export const checkout: Strings['checkout'] = {
   ...checkoutExtra,
-  link: 'Terminar compra',
   title: 'Terminar compra',
   summary: (n) => (n === 1 ? '1 ítem en el carrito' : `${n} ítems en el carrito`),
   marketLabel: 'Tienda',

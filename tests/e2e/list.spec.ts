@@ -1,3 +1,4 @@
+import { setListPref } from './support/listPrefs'
 import { devices, expect, test, type Browser, type Page } from '@playwright/test'
 import { strings } from '../../src/strings/pt-BR'
 import { setItemCategory } from './support/categorize'
@@ -106,7 +107,7 @@ test('S-124: last row closes the card; an open section with no visible rows keep
   )
 
   await page.getByRole('checkbox', { name: 'arroz' }).click()
-  await page.getByRole('button', { name: strings.market.hideInCart }).click()
+  await setListPref(page, strings.listPrefs.showChecked, false)
   await expect(section.getByRole('listitem')).toHaveCount(1)
   await expect(header).toHaveAttribute('aria-expanded', 'true')
   expect(await radius(header, 'border-bottom-left-radius')).toBe(0)
@@ -214,4 +215,44 @@ test('S-060 AC3/AC5: field sits in the lower half above the tabs; last item is n
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
   await page.getByRole('checkbox', { name: 'item14' }).click()
   await expect(page.getByRole('checkbox', { name: 'item14' })).toBeChecked()
+})
+
+test('S-160 AC1-AC6/AC8: preferences sheet toggles each option and persists after reload', async ({
+  page,
+}) => {
+  await setupFamily(page)
+  await field(page).fill('3 kg feijão')
+  await field(page).press('Enter')
+  await field(page).fill('leite')
+  await field(page).press('Enter')
+  await page.getByRole('button', { name: strings.list.edit('feijão') }).click()
+  await page.getByRole('radio', { name: strings.tags.label.urgent }).click()
+  await page.getByRole('button', { name: strings.item.save }).click()
+  await expect(page).toHaveURL(/\/lista$/)
+  await row(page, 'leite').click()
+  const gear = page.getByRole('button', { name: strings.listPrefs.open })
+  expect((await gear.boundingBox())!.width).toBeGreaterThanOrEqual(48)
+  await expect(row(page, 'feijão').getByText(strings.tags.label.urgent)).toBeVisible()
+  await expect(page.getByRole('progressbar')).toBeVisible()
+
+  await setListPref(page, strings.listPrefs.showTags, false)
+  await expect(row(page, 'feijão').getByText(strings.tags.label.urgent)).toHaveCount(0)
+  await setListPref(page, strings.listPrefs.showQuantities, false)
+  await expect(row(page, 'feijão')).not.toContainText('3 kg')
+  await setListPref(page, strings.listPrefs.showProgress, false)
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: strings.progress.finishLabel })).toBeEnabled()
+  await setListPref(page, strings.listPrefs.showChecked, false)
+  await expect(page.getByText(strings.market.hiddenRow(1))).toBeVisible()
+
+  await page.reload()
+  await expect(row(page, 'feijão')).toBeVisible()
+  await expect(page.getByText(strings.market.hiddenRow(1))).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
+  await expect(row(page, 'feijão').getByText(strings.tags.label.urgent)).toHaveCount(0)
+  await page.getByRole('button', { name: strings.listPrefs.open }).click()
+  const sheet = page.getByRole('dialog', { name: strings.listPrefs.title })
+  for (const l of ['showChecked', 'showProgress', 'showTags', 'showQuantities'] as const)
+    await expect(sheet.getByRole('switch', { name: strings.listPrefs[l] })).not.toBeChecked()
+  await expect(sheet.getByRole('switch', { name: strings.listPrefs.keepAwake })).not.toBeChecked()
 })
