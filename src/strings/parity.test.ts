@@ -40,6 +40,8 @@ const SAME_AS_PT_ES = new Set([
   'overlay.confirm',
   'login.signOutCancel',
   'landing.inviteContinue',
+  'landing.language',
+  'landing.languageAuto',
   'landing.mockItems.0',
   'landing.mockItems.2',
   'landing.mockWho',

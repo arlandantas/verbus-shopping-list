@@ -1,8 +1,11 @@
 import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
-import { describe, expect, it } from 'vitest'
-import { strings } from '@/strings'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { LocaleBoundary } from '@/app/LocaleBoundary'
+import { setLocale, strings } from '@/strings'
+import { landing as enLanding } from '@/strings/en/landing'
+import { landing as ptLanding } from '@/strings/landing'
 import { LandingScreen } from './LandingScreen'
 import { parseInvite } from './parseInvite'
 
@@ -131,5 +134,55 @@ describe('LandingScreen signed in', () => {
     expect(screen.getByText('Olá!')).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: t.openList })[0]!)
     expect(screen.getByText('at:/lista')).toBeInTheDocument()
+  })
+})
+
+describe('LandingScreen language picker (S-177)', () => {
+  afterEach(() => {
+    localStorage.clear()
+    setLocale('pt-BR')
+    vi.restoreAllMocks()
+  })
+
+  function setupBoundary(user?: { name?: string }) {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <LocaleBoundary>
+          <LandingScreen user={user} />
+        </LocaleBoundary>
+      </MemoryRouter>,
+    )
+  }
+
+  it('S-177 AC1: visitor has a language combobox with 4 options and keeps Entrar', () => {
+    setupBoundary()
+    const box = screen.getByRole('combobox', { name: 'Idioma' })
+    const names = Array.from((box as HTMLSelectElement).options).map((o) => o.textContent)
+    expect(names).toEqual(['Automático', 'Português (Brasil)', 'English', 'Español'])
+    expect(screen.getByRole('button', { name: 'Entrar' })).toBeInTheDocument()
+  })
+
+  it('S-177 AC2: choosing English swaps the UI and caches the choice', () => {
+    setupBoundary()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Idioma' }), { target: { value: 'en' } })
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(enLanding.heroTitle)
+    expect(localStorage.getItem('ns-locale')).toBe('en')
+  })
+
+  it('S-177 AC3: Automático clears the cache and follows the browser', () => {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['pt-BR'])
+    localStorage.setItem('ns-locale', 'en')
+    setLocale('en')
+    setupBoundary()
+    const box = screen.getByRole('combobox', { name: 'Language' })
+    expect((box as HTMLSelectElement).value).toBe('en')
+    fireEvent.change(box, { target: { value: '' } })
+    expect(localStorage.getItem('ns-locale')).toBeNull()
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(ptLanding.heroTitle)
+  })
+
+  it('S-177 AC4: signed-in user has no language combobox', () => {
+    setupBoundary({ name: 'Ana' })
+    expect(screen.queryByRole('combobox')).toBeNull()
   })
 })

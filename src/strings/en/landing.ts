@@ -9,6 +9,8 @@ const intro = [
 export const landing: Strings['landing'] = {
   brand: 'Nosso Carrinho',
   signIn: 'Sign in',
+  language: 'Language',
+  languageAuto: 'Automatic',
   greeting: (name) => `Hi, ${name}`,
   greetingAnon: 'Hi!',
   openList: 'Open my list',

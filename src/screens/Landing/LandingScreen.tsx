@@ -5,7 +5,14 @@ import { InstallHint } from '@/components/InstallHint'
 import { Icon, type IconName } from '@/components/m3/Icon'
 import { TextField } from '@/components/m3/TextField'
 import { LIST_PATH } from '@/app/paths'
-import { strings } from '@/strings'
+import {
+  clearLocaleCache,
+  browserLanguages,
+  readLocaleCache,
+  writeLocaleCache,
+} from '@/app/localeCache'
+import { isLocale, resolveLocale } from '@/domain/locale'
+import { LOCALES, LOCALE_NAMES, setLocale, strings } from '@/strings'
 import { parseInvite } from './parseInvite'
 import './landing.css'
 
@@ -66,6 +73,40 @@ function PhoneMock(): ReactNode {
   )
 }
 
+/** Guest-only compact language control: icon + short code over a transparent native select (S-177). */
+function LanguagePicker(): ReactNode {
+  const t = strings.landing
+  const value = readLocaleCache() ?? ''
+  const onChange = (v: string) => {
+    if (isLocale(v)) {
+      writeLocaleCache(v)
+      setLocale(v)
+    } else {
+      clearLocaleCache()
+      setLocale(resolveLocale(null, null, browserLanguages()))
+    }
+  }
+  return (
+    <span className="landing-lang">
+      <Icon name="language" size={20} />
+      {value && <span className="landing-lang__code">{value.split('-')[0]!.toUpperCase()}</span>}
+      <select
+        className="landing-lang__select"
+        aria-label={t.language}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">{t.languageAuto}</option>
+        {LOCALES.map((l) => (
+          <option key={l} value={l}>
+            {LOCALE_NAMES[l]}
+          </option>
+        ))}
+      </select>
+    </span>
+  )
+}
+
 export interface LandingUser {
   name?: string
 }
@@ -98,9 +139,12 @@ export function LandingScreen({ user }: { user?: LandingUser }): ReactNode {
         {signedIn ? (
           <span className="landing-user">{user.name}</span>
         ) : (
-          <Button variant="text" onClick={toLogin}>
-            {t.signIn}
-          </Button>
+          <span className="landing-top__actions">
+            <LanguagePicker />
+            <Button variant="text" onClick={toLogin}>
+              {t.signIn}
+            </Button>
+          </span>
         )}
       </header>
       <InstallHint />

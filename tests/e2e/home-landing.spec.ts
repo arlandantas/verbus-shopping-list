@@ -1,5 +1,6 @@
 import { devices, expect, test } from '@playwright/test'
 import { strings } from '../../src/strings/pt-BR'
+import { landing as enLanding } from '../../src/strings/en/landing'
 import { clearEmulators } from './support/emulator'
 import { newMember, twoMembers } from './support/members'
 
@@ -38,4 +39,15 @@ test('S-145 AC1: standalone without a group ends in /grupo', async ({ browser })
   await ana.addInitScript(standalone)
   await ana.goto('/')
   await expect(ana).toHaveURL(/\/grupo$/)
+})
+
+test('S-177 AC6: a guest picks English on the landing and it survives a reload', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('combobox', { name: t.language }).selectOption('en')
+  const title = page.getByRole('heading', { level: 1 })
+  await expect(title).toHaveText(enLanding.heroTitle)
+  await page.reload()
+  await expect(title).toHaveText(enLanding.heroTitle)
 })
