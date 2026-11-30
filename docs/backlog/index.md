@@ -189,4 +189,4 @@ E-UX: fundação (S-051..S-055) → dados de edição (S-056) → sheet (S-057) 
 | S-168 | UX | Preferências da lista: agrupar por categoria, ordenar, vibração ao marcar | done | S-160 |
 | S-173 | UX | Criar grupo: onboarding dos toggles preços, Despensa e histórico (formulário e tela do Grupo com mesmas explicações); começa pelo architect com o autor | todo | S-170 |
 | S-174 | UX | Lista vazia: estado ilustrado centralizado (SVG translúcido, "Lista vazia", link "Adicionar item", variante "Tudo no carrinho"); componente `EmptyState` reutilizável | done | S-163 |
-| S-175 | UX | Categoria: botão "Ocultar itens no carrinho" acima dos marcados depois de mostrar (revelação reversível; reset pela preferência) | todo | S-168 |
+| S-175 | UX | Categoria: botão "Ocultar itens no carrinho" acima dos marcados depois de mostrar (revelação reversível; reset pela preferência) | done | S-168 |
