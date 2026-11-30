@@ -12,8 +12,8 @@ import { IconButton } from '@/components/m3/IconButton'
 import { useLocalPref } from '@/hooks/useLocalPref'
 import { useCategories } from '@/hooks/useCategories'
 import { useMemberNames } from '@/hooks/useMemberNames'
-import type { CatalogEntry, Item } from '@/data/converters'
-import { addItem, addItems, setItemStatus, toggleItemStatus } from '@/data/items'
+import type { CatalogEntry } from '@/data/converters'
+import { addItem, addItems } from '@/data/items'
 import { toNameKey } from '@/domain/nameKey'
 import { parseItemText, type ParsedItem } from '@/domain/itemText'
 import type { PasteResult, PasteRow } from '@/domain/pasteList'
@@ -26,6 +26,7 @@ import { ListPrefsSheet } from './ListPrefsSheet'
 import { PasteListSheet } from './PasteListSheet'
 import { useCatalog } from './useCatalog'
 import { useCheckHint } from './useCheckHint'
+import { useCheckItem } from './useCheckItem'
 import { useItems } from './useItems'
 import { useListPrefs, useWakeLock } from './useListPrefs'
 
@@ -44,7 +45,6 @@ export function ListScreen() {
   const addRef = useRef<HTMLInputElement>(null)
   const [switching, setSwitching] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [undo, setUndo] = useState<{ itemId: string; key: number } | null>(null)
   const [pasted, setPasted] = useState<PasteResult | null>(null)
   const [added, setAdded] = useState<{ count: number; key: number } | null>(null)
   const [collapsed, setCollapsed] = useLocalPref<string[]>('verbus.ui.collapsed', [], isStrings)
@@ -52,7 +52,9 @@ export function ListScreen() {
   const [prefsOpen, setPrefsOpen] = useState(false)
   useWakeLock(prefs.keepAwake)
   const hint = useCheckHint(familyId, items)
-  const hideBought = !prefs.showChecked
+  const historyOn = family?.historyEnabled !== false
+  const { onToggle, undo, dismissUndo } = useCheckItem(familyId, historyOn, prefs.vibrate, hint)
+  const hideBought = historyOn && !prefs.showChecked
   const pendingKeys = useMemo(
     () => new Set((items ?? []).filter((i) => i.status === 'pending').map((i) => i.nameKey)),
     [items],
@@ -89,20 +91,6 @@ export function ListScreen() {
     setPasted(null)
     setAdded({ count: rows.length, key: Date.now() + Math.random() })
   }
-  const onToggle = (item: Item) => {
-    toggleItemStatus(familyId, item)
-    if (item.status === 'pending') {
-      setUndo({ itemId: item.id, key: Date.now() + Math.random() })
-      hint.onChecked()
-      if (prefs.vibrate) {
-        try {
-          navigator.vibrate(15)
-        } catch {
-          // vibration is a nicety; never block checking an item
-        }
-      }
-    } else setUndo(null)
-  }
   const list = items ?? []
   const done = list.filter((i) => i.status === 'bought').length
 
@@ -121,12 +109,14 @@ export function ListScreen() {
           />
         }
       />
-      <CartProgress
-        items={list}
-        showTrack={prefs.showProgress}
-        onFinish={() => navigate('/finalizar')}
-      />
-      {list.length > 0 && done === list.length && (
+      {historyOn && (
+        <CartProgress
+          items={list}
+          showTrack={prefs.showProgress}
+          onFinish={() => navigate('/finalizar')}
+        />
+      )}
+      {historyOn && list.length > 0 && done === list.length && (
         <p className="px-4 pb-2 text-on-surface-variant">{strings.market.allDone}</p>
       )}
       <AddItemBar
@@ -174,10 +164,10 @@ export function ListScreen() {
       {undo && (
         <Snackbar
           key={undo.key}
-          message={strings.list.addedToCart}
+          message={undo.message}
           actionLabel={strings.list.undo}
-          onAction={() => setItemStatus(familyId, undo.itemId, 'pending')}
-          onDismiss={() => setUndo(null)}
+          onAction={undo.onAction}
+          onDismiss={dismissUndo}
         />
       )}
       {added && (
@@ -208,7 +198,9 @@ export function ListScreen() {
       >
         <p>{strings.checkHint.body}</p>
       </Dialog>
-      {prefsOpen && <ListPrefsSheet prefs={prefs} onClose={() => setPrefsOpen(false)} />}
+      {prefsOpen && (
+        <ListPrefsSheet prefs={prefs} historyOn={historyOn} onClose={() => setPrefsOpen(false)} />
+      )}
       {switching && <GroupSwitcher onClose={() => setSwitching(false)} />}
       {editing && categories && (
         <EditItemSheet

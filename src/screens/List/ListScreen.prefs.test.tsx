@@ -11,6 +11,7 @@ vi.mock('react-router', async (orig) => ({
   ...(await orig<typeof import('react-router')>()),
   useNavigate: () => navigateMock,
 }))
+vi.mock('@/data/conclude', () => ({ concludeItem: vi.fn(), restoreItem: vi.fn() }))
 vi.mock('@/data/items', () => ({
   addItem: vi.fn(),
   toggleItemStatus: vi.fn(),

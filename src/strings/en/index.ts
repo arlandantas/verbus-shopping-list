@@ -7,11 +7,13 @@ import { family, groups, install, invite } from './family'
 import { landing } from './landing'
 import { categories, item, pantry } from './pantry'
 import { suggest } from './suggest'
+import { historyOff } from './historyOff'
 import { welcome } from './welcome'
 
 export const en: Strings = {
   ...extras,
   suggest,
+  historyOff,
   welcome,
   appTitle: 'Nosso Carrinho',
   offline: 'No connection',

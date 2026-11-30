@@ -33,6 +33,7 @@ vi.mock('@/data/history', () => ({
   watchPurchases: () => () => undefined,
   watchCycleLines: () => () => undefined,
 }))
+vi.mock('@/data/conclude', () => ({ concludeItem: vi.fn(), restoreItem: vi.fn() }))
 vi.mock('@/data/items', () => ({
   watchItems: () => () => undefined,
   addItem: vi.fn(),

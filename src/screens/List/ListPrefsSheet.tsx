@@ -7,9 +7,12 @@ import { vibrateSupported, wakeLockSupported, type useListPrefs } from './useLis
 /** Bottom sheet with the per-device list preferences (S-160). */
 export function ListPrefsSheet({
   prefs,
+  historyOn = true,
   onClose,
 }: {
   prefs: ReturnType<typeof useListPrefs>
+  /** History off hides the switches that only matter with a cart (ADR-0040). */
+  historyOn?: boolean
   onClose: () => void
 }) {
   const t = strings.listPrefs
@@ -18,16 +21,20 @@ export function ListPrefsSheet({
   return (
     <BottomSheet open title={t.title} onClose={onClose}>
       <div className="flex flex-col gap-2 px-4 pb-4">
-        <Switch
-          label={t.showChecked}
-          checked={prefs.showChecked}
-          onChange={(e) => prefs.setShowChecked(e.target.checked)}
-        />
-        <Switch
-          label={t.showProgress}
-          checked={prefs.showProgress}
-          onChange={(e) => prefs.setShowProgress(e.target.checked)}
-        />
+        {historyOn && (
+          <>
+            <Switch
+              label={t.showChecked}
+              checked={prefs.showChecked}
+              onChange={(e) => prefs.setShowChecked(e.target.checked)}
+            />
+            <Switch
+              label={t.showProgress}
+              checked={prefs.showProgress}
+              onChange={(e) => prefs.setShowProgress(e.target.checked)}
+            />
+          </>
+        )}
         <Switch
           label={t.groupByCategory}
           checked={prefs.groupByCategory}

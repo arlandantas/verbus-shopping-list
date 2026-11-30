@@ -5,6 +5,7 @@ import { landing } from './landing.ts'
 import { leave } from './leave.ts'
 import { account } from './locale.ts'
 import { historyToggle } from './historyToggle.ts'
+import { historyOff } from './historyOff.ts'
 import { prices } from './prices.ts'
 import { suggest } from './suggest.ts'
 import { welcome } from './welcome.ts'
@@ -12,6 +13,7 @@ import { welcome } from './welcome.ts'
 export const strings = {
   ...extras,
   suggest,
+  historyOff,
   welcome,
   appTitle: 'Nosso Carrinho',
   offline: 'Sem conexão',

@@ -16,6 +16,7 @@ import { ListScreen } from './ListScreen'
 
 const addItems = vi.hoisted(() => vi.fn())
 const itemsState = vi.hoisted(() => ({ items: [] as unknown[] }))
+vi.mock('@/data/conclude', () => ({ concludeItem: vi.fn(), restoreItem: vi.fn() }))
 vi.mock('@/data/items', () => ({
   addItem: vi.fn(),
   addItems,
